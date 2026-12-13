@@ -1,19 +1,28 @@
 [Diag] grounder started
-[Diag] pass 1: collision 645/1409, houses 8
+[Diag] pass 1: collision 612/1409, houses 8
 [Diag] barn2 at (-14, 50.838898, -18): footprint (7.6749153, 0.95851064, 7.021387), ground hits 25/25
 [Grounder] barn2 at (-14.0, -18.0): moved +0.49 m, gap below 1.49 m
 [Diag] cottage2 at (-14, 50.79921, -6): footprint (5.4307346, 0.7198901, 4.9270015), ground hits 25/25
 [Grounder] cottage2 at (-14.0, -6.0): moved +0.14 m, gap below 0.76 m
 [Diag] ruined_chapel2 at (-14, 48.734802, 6): footprint (7.968511, 1.0796785, 9.399284), ground hits 25/25
 [Grounder] ruined_chapel2 at (-14.0, 6.0): moved +0.54 m, gap below 1.95 m
-[Diag] @Node3D@314 at (-14, 47.009735, 18): footprint (7.6749153, 0.95851064, 7.021387), ground hits 25/25
-[Grounder] @Node3D@314 at (-14.0, 18.0): moved +0.29 m, gap below 1.28 m
-[Diag] @Node3D@324 at (14, 54.63437, -18): footprint (5.4307346, 0.7198901, 4.9270015), ground hits 25/25
-[Grounder] @Node3D@324 at (14.0, -18.0): moved +0.53 m, gap below 1.42 m
-[Diag] @Node3D@333 at (14, 54.06279, -6): footprint (7.968511, 1.0796785, 9.399284), ground hits 25/25
-[Grounder] @Node3D@333 at (14.0, -6.0): moved +2.06 m, gap below 4.27 m
-[Diag] @Node3D@342 at (14, 50.47824, 6): footprint (7.6749153, 0.95851064, 7.021387), ground hits 25/25
-[Grounder] @Node3D@342 at (14.0, 6.0): moved +0.42 m, gap below 1.39 m
-[Diag] @Node3D@352 at (14, 48.62805, 18): footprint (5.4307346, 0.7198901, 4.9270015), ground hits 25/25
-[Grounder] @Node3D@352 at (14.0, 18.0): moved +0.17 m, gap below 0.69 m
+[Diag] @Node3D@243 at (-14, 47.009735, 18): footprint (7.6749153, 0.95851064, 7.021387), ground hits 25/25
+[Grounder] @Node3D@243 at (-14.0, 18.0): moved +0.29 m, gap below 1.28 m
+[Diag] @Node3D@253 at (14, 54.63437, -18): footprint (5.4307346, 0.7198901, 4.9270015), ground hits 25/25
+[Grounder] @Node3D@253 at (14.0, -18.0): moved +0.53 m, gap below 1.42 m
+[Diag] @Node3D@262 at (14, 54.06279, -6): footprint (7.968511, 1.0796785, 9.399284), ground hits 25/25
+[Grounder] @Node3D@262 at (14.0, -6.0): moved +2.06 m, gap below 4.27 m
+[Diag] @Node3D@271 at (14, 50.47824, 6): footprint (7.6749153, 0.95851064, 7.021387), ground hits 25/25
+[Grounder] @Node3D@271 at (14.0, 6.0): moved +0.42 m, gap below 1.39 m
+[Diag] @Node3D@281 at (14, 48.62805, 18): footprint (5.4307346, 0.7198901, 4.9270015), ground hits 25/25
+[Grounder] @Node3D@281 at (14.0, 18.0): moved +0.17 m, gap below 0.69 m
+[Diag] pass 2: collision 645/1409, houses 8
+[Diag] barn2 at (-14, 51.331585, -18): footprint (7.6749153, 0.95851064, 7.021387), ground hits 25/25
+[Diag] cottage2 at (-14, 50.941055, -6): footprint (5.4307346, 0.7198901, 4.9270015), ground hits 25/25
+[Diag] ruined_chapel2 at (-14, 49.275646, 6): footprint (7.968511, 1.0796785, 9.399284), ground hits 25/25
+[Diag] @Node3D@243 at (-14, 47.29954, 18): footprint (7.6749153, 0.95851064, 7.021387), ground hits 25/25
+[Diag] @Node3D@253 at (14, 55.163296, -18): footprint (5.4307346, 0.7198901, 4.9270015), ground hits 25/25
+[Diag] @Node3D@262 at (14, 56.120327, -6): footprint (7.968511, 1.0796785, 9.399284), ground hits 25/25
+[Diag] @Node3D@271 at (14, 50.897152, 6): footprint (7.6749153, 0.95851064, 7.021387), ground hits 25/25
+[Diag] @Node3D@281 at (14, 48.793713, 18): footprint (5.4307346, 0.7198901, 4.9270015), ground hits 25/25
 [Grounder] Done. foundations: 8

@@ -357,7 +357,7 @@ public partial class ThirdPersonPlayer : Node
     // ------------------------------------------------------------ movement
     public override void _PhysicsProcess(double delta)
     {
-        if (!_started) return;
+        if (!_started || !_body.CanProcess()) return;   // change4: editor mein body band hoti hai
         float d = (float)delta;
 
         if (_groundPending)

@@ -15,3 +15,5 @@ __MACOSX/
 cleanup.ps1
 
 .godot/
+
+*.log

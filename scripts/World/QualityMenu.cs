@@ -129,7 +129,7 @@ public partial class QualityMenu : Node
 
     static string Renderer()
     {
-        try { return Engine.GetSingleton("RenderingServer").Call("get_current_rendering_method").AsString(); }
+        try { return ProjectSettings.GetSetting("rendering/renderer/rendering_method").AsString(); }
         catch { return "?"; }
     }
 

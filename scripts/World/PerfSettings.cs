@@ -128,13 +128,19 @@ public partial class PerfSettings : Node
         return img == null ? null : ImageTexture.CreateFromImage(img);
     }
 
+    static string[] _iconFiles;   // change1: cache
+
     // finds an icon in assets/ui/icons by words in the file name (white icons are preferred)
     static Texture2D Icon(params string[] words)
     {
         string root = ProjectSettings.GlobalizePath("res://assets/ui/icons");
         if (!System.IO.Directory.Exists(root)) return null;
-        var all = System.IO.Directory.GetFiles(root, "*.png", System.IO.SearchOption.AllDirectories);
-        Array.Sort(all, StringComparer.OrdinalIgnoreCase);
+        if (_iconFiles == null)
+        {
+            _iconFiles = System.IO.Directory.GetFiles(root, "*.png", System.IO.SearchOption.AllDirectories);
+            Array.Sort(_iconFiles, StringComparer.OrdinalIgnoreCase);
+        }
+        var all = _iconFiles;
         foreach (var w in words)
         {
             string best = null; int bestScore = int.MaxValue;

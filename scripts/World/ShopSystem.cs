@@ -515,6 +515,7 @@ public partial class ShopSystem : Node
     public override void _Input(InputEvent e)
     {
         if (!_ready || !GameplayOn) return;
+        if (Input.MouseMode != Input.MouseModeEnum.Captured) return;   // change1
         if (e is InputEventKey k && k.Pressed && !k.Echo)
         {
             if (k.PhysicalKeycode == Key.E && (_menu || NearShop())) _menu = !_menu;

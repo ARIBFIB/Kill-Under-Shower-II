@@ -285,6 +285,7 @@ public partial class WeaponShop : Node
             var target = new Vector3(x + sz.X * 0.5f, rowTop - sz.Y * 0.5f, 0.05f + sz.Z * 0.5f);
             var h = new Node3D { Basis = basisRS };
             h.Position = target - h.Basis * p.box.GetCenter();
+            p.node.Owner = null;   // change4
             cont.RemoveChild(p.node);
             h.AddChild(p.node);
             holders[wall].AddChild(h);

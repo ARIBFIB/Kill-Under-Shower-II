@@ -202,10 +202,8 @@ public partial class CompanionKnight : Node3D
         _frames++;
         if (!_placed)
         {
-            var player = GetTree().Root.FindChild("ThirdPersonPlayer", true, false) as Node3D
-                      ?? GetTree().Root.FindChild("Player", true, false) as Node3D
-                      ?? GetTree().Root.FindChild("PlayerController", true, false) as Node3D;
-            if (player != null || _frames > 120)
+            var player = GetTree().Root.FindChild("HeroBody", true, false) as Node3D;
+            if (player != null || _frames > 1200)
             {
                 GlobalPosition = (player != null ? player.GlobalPosition : Vector3.Zero) + SpawnOffset;
                 _placed = true;

@@ -152,9 +152,7 @@ public partial class KnightArmory : Node3D
 
     Node3D FindPlayer()
     {
-        return GetTree().Root.FindChild("ThirdPersonPlayer", true, false) as Node3D
-            ?? GetTree().Root.FindChild("Player", true, false) as Node3D
-            ?? GetTree().Root.FindChild("PlayerController", true, false) as Node3D;
+        return GetTree().Root.FindChild("HeroBody", true, false) as Node3D;
     }
 
     // Har 0.5 sec: zameen dhoondo (400m upar se neeche). Mil jaye to wahin rakho.

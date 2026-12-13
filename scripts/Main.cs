@@ -4,10 +4,7 @@ public partial class Main : Node3D
 {
     private WorldLoader _world;
     private FreeCamera _cam;
-    private PlayerController _player;
     private Label _hud;
-    private double _tryTimer = 0;
-    private int _tries = 0;
 
     public override void _Ready()
     {
@@ -17,7 +14,6 @@ public partial class Main : Node3D
         LoadWorld();
         SetupOverviewCamera();
         SetupHud();
-        AddChild(new PerfSettings { Name = "PerfSettings" });
         AddChild(new KingdomMap { Name = "KingdomMap" });
         AddChild(new FrontierTerrain { Name = "Frontier" });
         AddChild(new KingdomBuilder { Name = "Kingdoms" });
@@ -91,66 +87,15 @@ public partial class Main : Node3D
     public override void _Process(double delta)
     {
         if (_hud == null || _world == null) return;
-        string state = _player == null ? "ground dhoond raha hai..." : (_player.Fly ? "FLY mode" : "OK");
-        _hud.Text = "Collision: " + _world.Built + " / " + _world.Total + "   [" + state + "]";
+        _hud.Visible = !_world.CollisionReady;
+        _hud.Text = "Collision: " + _world.Built + " / " + _world.Total;
     }
 
+    // change1: player sirf ThirdPersonPlayer banata hai, yahan bas overview camera hatate hain
     public override void _PhysicsProcess(double delta)
     {
-        if (_player != null || !_world.Loaded) return;
-
-        _tryTimer -= delta;
-        if (_tryTimer > 0) return;
-        _tryTimer = 0.5;
-
-        TrySpawn();
-    }
-
-    private void TrySpawn()
-    {
-        Aabb b = _world.Bounds;
-        Vector3 c = b.Position + b.Size * 0.5f;
-        var space = GetWorld3D().DirectSpaceState;
-        var rng = new RandomNumberGenerator();
-        rng.Randomize();
-
-        Vector3? found = null;
-        for (int i = 0; i < 30 && found == null; i++)
-        {
-            float x = c.X, z = c.Z;
-            if (i > 0)
-            {
-                x += rng.RandfRange(-1f, 1f) * b.Size.X * 0.2f;
-                z += rng.RandfRange(-1f, 1f) * b.Size.Z * 0.2f;
-            }
-            var q = PhysicsRayQueryParameters3D.Create(
-                new Vector3(x, b.End.Y + 50f, z),
-                new Vector3(x, b.Position.Y - 50f, z));
-            var r = space.IntersectRay(q);
-            if (r.Count > 0) found = r["position"].AsVector3();
-        }
-
-        if (!found.HasValue)
-        {
-            if (!_world.CollisionReady) return; // abhi collision ban rahi hai, dobara try karenge
-            Vector3 fs = new Vector3(c.X, b.End.Y + 5f, c.Z);
-            CreatePlayer(fs, true);
-            GD.Print("Spawn: ground nahi mila, fly mode ON. Pos=", fs);
-            return;
-        }
-
-        Vector3 spawn = found.Value + new Vector3(0, 1.5f, 0);
-        CreatePlayer(spawn, false);
-        GD.Print("Spawn at ", spawn, " (collision built=", _world.Built, ")");
-    }
-
-    private void CreatePlayer(Vector3 pos, bool fly)
-    {
-        Aabb b = _world.Bounds;
-        _player = new PlayerController { Name = "Player", FallLimitY = b.Position.Y - 100f, Fly = fly };
-        AddChild(_player);
-        _player.GlobalPosition = pos;
-        _player.SpawnPoint = pos;
+        if (GetTree().Root.FindChild("HeroCamRig", true, false) == null) return;
         if (_cam != null) { _cam.QueueFree(); _cam = null; }
+        SetPhysicsProcess(false);
     }
 }
