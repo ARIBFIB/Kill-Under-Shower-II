@@ -42,7 +42,7 @@ public partial class Sfx
         float night = DayNight.Instance != null ? DayNight.Instance.Night : 0f;
         bool rain = DayNight.Instance != null && DayNight.Instance.Rainy;
         Toggle(_crickets, night > 0.6f && !rain);
-        Toggle(_forest, night <= 0.6f && !rain);
+        if (!_forest.Playing && _variants.TryGetValue("forest", out var fn)) _forest.Stream = _clips["forest" + GD.RandRange(1, fn)]; Toggle(_forest, night <= 0.6f && !rain);
         var hp = PlayerHealth.Instance;
         Toggle(_heart, hp != null && hp.HpRatio > 0f && hp.HpRatio < 0.3f);
 
