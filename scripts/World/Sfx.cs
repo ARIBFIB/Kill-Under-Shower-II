@@ -39,7 +39,7 @@ public partial class Sfx : Node
             p.Stream = s; p.VolumeDb = -60f;
             _music[n] = p;
         }
-        LoadExtra(); LoadNature(); _rain = Player("SFX");
+        LoadExtra(); LoadNature(); LoadSurface(); _rain = Player("SFX");
         if (_clips.TryGetValue("rain", out var r)) _rain.Stream = r;
         var c = new ConfigFile();
         if (c.Load(SavePath) == Error.Ok) { _musicLv = (int)c.GetValue("a", "music", 0); _sfxLv = (int)c.GetValue("a", "sfx", 0); }
@@ -132,7 +132,7 @@ public partial class Sfx : Node
     {
         float d = (float)delta;
         Music(d);
-        Steps(d); Extra(d); Nature(d);
+        Steps(d); Extra(d); Nature(d); Animals(d);
 
         bool rainy = DayNight.Instance != null && DayNight.Instance.Rainy;
         if (_rain.Stream != null)
@@ -187,16 +187,16 @@ public partial class Sfx : Node
         if (_hero == null || !_hero.CanProcess() || _tpp == null || !_tpp.IsPhysicsProcessing()) { _air = 0f; return; }
         if (!_hero.IsOnFloor())
         {
-            if (_air == 0f && _hero.Velocity.Y > 3f) Play("jump", null, -8f);
+            if (_air == 0f && _hero.Velocity.Y > 3f) PlayJump();
             _air += d;
             return;
         }
-        if (_air > 0.35f) Play("land", null, -8f);
+        if (_air > 0.35f) PlayLand();
         _air = 0f;
         float speed = new Vector2(_hero.Velocity.X, _hero.Velocity.Z).Length();
         _stepT -= d;
         if (speed < 0.5f || _stepT > 0f) return;
         _stepT = speed > 6f ? 0.28f : speed > 3f ? 0.36f : 0.52f;
-        Play("step", null, StepDb);
+        PlayStep(speed);
     }
 }

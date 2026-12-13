@@ -52,6 +52,6 @@ public partial class Sfx
         float speed = new Vector2(horse.Velocity.X, horse.Velocity.Z).Length();
         if (speed < 0.5f || _hoofT > 0f) return;
         _hoofT = speed > 9f ? 0.24f : 0.46f;
-        Play("hoof", null, -6f);
+        PlayHoof(horse, speed);
     }
 }
