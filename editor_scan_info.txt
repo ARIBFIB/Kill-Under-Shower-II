@@ -1,0 +1,273 @@
+﻿Main.cs:20: AddChild(new KingdomMap { Name = "KingdomMap" });
+Main.cs:22: AddChild(new KingdomBuilder { Name = "Kingdoms" });
+FrontierTerrain.cs:15: const float Home = KingdomData.HomeForestHalf;
+FrontierTerrain.cs:33: _big.Seed = KingdomData.Seed; _big.Frequency = 0.0016f;
+FrontierTerrain.cs:34: _small.Seed = KingdomData.Seed + 1; _small.Frequency = 0.009f;
+FrontierTerrain.cs:67: float KingdomGround(int i)
+FrontierTerrain.cs:69: if (!_flat.TryGetValue(i, out var y)) { var p = KingdomData.All[i].Pos; _flat[i] = y = Raw(p.X, p.Y); }
+FrontierTerrain.cs:73: // final height: kingdoms get flat ground for their buildings
+FrontierTerrain.cs:78: for (int i = 1; i < KingdomData.All.Count; i++)
+FrontierTerrain.cs:80: var k = KingdomData.All[i];
+FrontierTerrain.cs:84: if (d < reach) h = Mathf.Lerp(KingdomGround(i), h, Mathf.SmoothStep(k.Radius, reach, d));
+FrontierTerrain.cs:154: float limit = KingdomData.WorldHalf + ChunkSize;
+FrontierTerrain.cs:161: foreach (var road in KingdomData.Roads)
+FrontierTerrain.cs:193: for (int t = 1; t < KingdomData.All.Count; t++)
+FrontierTerrain.cs:195: var kd = KingdomData.All[t];
+FrontierTerrain.cs:299: string abs = ProjectSettings.GlobalizePath($"res://assets/ground_tex/{name}_color.png");
+FrontierTerrain.cs:357: if (d < bestD && Mathf.Abs(c.X + 0.5f) * ChunkSize < KingdomData.WorldHalf + ChunkSize && Mathf.Abs(c.Y + 0.5f) * ChunkSize < KingdomData.WorldHalf + ChunkSize)
+FrontierTerrain.cs:387: float edge = KingdomData.WorldHalf - 20f;
+FrontierTerrain.cs:418: float limit = KingdomData.WorldHalf - 5f;
+KingdomBuilder.cs:5: // change27 - fills the kingdoms with buildings, props, walls and trees. Only what is near gets built.
+KingdomBuilder.cs:6: public partial class KingdomBuilder : Node3D
+KingdomBuilder.cs:9: const string Shared = "res://assets/shared/";
+KingdomBuilder.cs:10: const string Castles = "res://assets/kingdom/castles/";
+KingdomBuilder.cs:12: const string War = "res://assets/kingdom/warzone/";
+KingdomBuilder.cs:14: const string BuildPack = "res://assets/kingdom/medieval/Medieval_Buildings_Sampler/Models/";
+KingdomBuilder.cs:15: const string PropPack = "res://assets/kingdom/props/Medieval_Props_Sampler/Models/";
+KingdomBuilder.cs:35: public KingdomData.Kingdom Info;
+KingdomBuilder.cs:59: catch (Exception ex) { GD.PushWarning($"[Kingdom] {path}: {ex.Message}"); }
+KingdomBuilder.cs:60: if (model == null) GD.Print("[Kingdom] model missing: " + path);
+KingdomBuilder.cs:69: bool raw = path.StartsWith("res://assets/kingdom");
+KingdomBuilder.cs:87: if (raw && path.StartsWith(Castles)) FitCastle(model); if (raw) Shrink(model, path.StartsWith(PropPack) ? PropTexture : BuildingTexture, path.StartsWith(PropPack));
+KingdomBuilder.cs:88: GD.Print($"[Kingdom] loaded {path.GetFile()} in {Time.GetTicksMsec() - start} ms");
+KingdomBuilder.cs:159: Building(town, War + file + ".glb", p, town.Rng.RandfRange(0, Mathf.Tau));
+KingdomBuilder.cs:169: Building(town, War + file + ".glb", p, yaw);
+KingdomBuilder.cs:222: // ------------------------------------------------------------ castles
+KingdomBuilder.cs:235: static string[] CastleFor(KingdomData.Style s, int i)
+KingdomBuilder.cs:239: case KingdomData.Style.Fortress:
+KingdomBuilder.cs:246: case KingdomData.Style.Market: return new[] { "fairy-tale-castle", "round-corner-tower" };
+KingdomBuilder.cs:247: case KingdomData.Style.Farm: return new[] { "motte-and-bailey" };
+KingdomBuilder.cs:248: case KingdomData.Style.Forest: return new[] { "motte-and-bailey", "square-wall-tower" };
+KingdomBuilder.cs:249: case KingdomData.Style.River: return new[] { "sea-castle", "round-corner-tower" };
+KingdomBuilder.cs:250: case KingdomData.Style.Ruins: return new[] { "ruined-castle" };
+KingdomBuilder.cs:251: case KingdomData.Style.Mining: return new[] { "desert-fortress", "square-wall-tower" };
+KingdomBuilder.cs:430: string abs = ProjectSettings.GlobalizePath("res://assets/ground_tex/sidewalk_b_color.png");
+KingdomBuilder.cs:445: var color = KingdomData.StyleColors[(int)town.Info.Style];
+KingdomBuilder.cs:455: Text = town.Info.Name + "\n" + KingdomData.StyleNames[(int)town.Info.Style],
+KingdomBuilder.cs:462: // ------------------------------------------------------------ kingdom layouts
+KingdomBuilder.cs:465: var k = KingdomData.All[index];
+KingdomBuilder.cs:466: var town = new Town { Info = k, Rng = new RandomNumberGenerator { Seed = (ulong)(KingdomData.Seed + index * 977) } };
+KingdomBuilder.cs:469: foreach (var road in KingdomData.Roads)
+KingdomBuilder.cs:488: Item(town, Shared + (style == KingdomData.Style.Ruins ? "shrine_altar.glb" : "stone_well.glb"), p, Face(p, c));
+KingdomBuilder.cs:497: // castles (Home Village ko chhor kar har kingdom me)
+KingdomBuilder.cs:500: var castleSet = CastleFor(style, index);
+KingdomBuilder.cs:501: for (int ci = 0; ci < castleSet.Length; ci++)
+KingdomBuilder.cs:503: string cp = Castles + castleSet[ci] + ".glb";
+KingdomBuilder.cs:510: string main = KingdomData.Landmark[(int)style];
+KingdomBuilder.cs:511: if (main != "") town.Jobs.Enqueue(() => PlaceBuilding(town, BuildPack + main + ".glb", 18f, R * 0.5f));
+KingdomBuilder.cs:512: else if (style == KingdomData.Style.Ruins) town.Jobs.Enqueue(() => PlaceBuilding(town, Shared + "ruined_chapel.glb", 16f, R * 0.4f));
+KingdomBuilder.cs:513: if (style == KingdomData.Style.Farm) town.Jobs.Enqueue(() => PlaceBuilding(town, Shared + "windmill.glb", R * 0.45f, R * 0.85f));
+KingdomBuilder.cs:514: if (style == KingdomData.Style.Forest || style == KingdomData.Style.Ruins) town.Jobs.Enqueue(() => PlaceBuilding(town, Shared + "watchtower.glb", R * 0.5f, R * 0.85f));
+KingdomBuilder.cs:515: if (style == KingdomData.Style.Fortress)
+KingdomBuilder.cs:516: for (int i = 0; i < 2; i++) town.Jobs.Enqueue(() => PlaceBuilding(town, BuildPack + "Granite_Legion_Watchtower_III.glb", R * 0.55f, R * 0.8f));
+KingdomBuilder.cs:519: if (style == KingdomData.Style.Market || style == KingdomData.Style.River)
+KingdomBuilder.cs:520: for (int i = 0; i < 6; i++) town.Jobs.Enqueue(() => PlaceBuilding(town, Shared + (town.Rng.Randf() < 0.75f ? "market_stall.glb" : "fair_tent.glb"), 10f, 28f, 3.5f));
+KingdomBuilder.cs:525: KingdomData.Style.Fortress => new[] { BuildPack + "Avonmere_House_II.glb", Shared + "cottage.glb", Shared + "cottage.glb", Shared + "barn.glb" },
+KingdomBuilder.cs:526: KingdomData.Style.Market => new[] { BuildPack + "Avonmere_House_II.glb", BuildPack + "Avonmere_House_II.glb", Shared + "cottage.glb" },
+KingdomBuilder.cs:527: KingdomData.Style.Farm => new[] { Shared + "cottage.glb", Shared + "barn.glb", Shared + "chicken_coop.glb" },
+KingdomBuilder.cs:528: KingdomData.Style.Highland => new[] { Shared + "cottage.glb", Shared + "cottage.glb", Shared + "barn.glb", BuildPack + "Wolfhold_Barracks_II.glb" },
+KingdomBuilder.cs:529: KingdomData.Style.Ruins => new[] { Shared + "ruined_chapel.glb", Shared + "cottage.glb" },
+KingdomBuilder.cs:530: KingdomData.Style.Mining => new[] { Shared + "barn.glb", Shared + "cottage.glb", Shared + "chicken_coop.glb" },
+KingdomBuilder.cs:531: _ => new[] { Shared + "cottage.glb", BuildPack + "Avonmere_House_II.glb", Shared + "chicken_coop.glb" },
+KingdomBuilder.cs:533: int houses = style == KingdomData.Style.Ruins ? Mathf.Min(k.Houses, 7) : k.Houses;
+KingdomBuilder.cs:534: float outer = style == KingdomData.Style.Fortress ? R * 0.82f : R * 0.92f;
+KingdomBuilder.cs:542: if (style == KingdomData.Style.Fortress) town.Jobs.Enqueue(() => Wall(town, R * 0.95f));
+KingdomBuilder.cs:561: Scatter(town, PropPack + "Barrel.glb", 10, 9f, R * 0.8f, 0.9f, 5.5f);
+KingdomBuilder.cs:562: Scatter(town, PropPack + "Crates.glb", 8, 9f, R * 0.8f, 1.1f, 5.5f);
+KingdomBuilder.cs:563: Scatter(town, PropPack + "Grain_Sacks.glb", 7, 9f, R * 0.8f, 0.8f, 5.5f);
+KingdomBuilder.cs:564: Scatter(town, PropPack + "Hay_Bale.glb", style == KingdomData.Style.Farm ? 18 : 4, 20f, R, 1.1f, 6f);
+KingdomBuilder.cs:572: if (gap > 5.5f && gap < 10f && Free(town, p, 0.6f, 5.5f)) { town.Taken.Add((p, 0.6f)); Item(town, Shared + "lamp_post.glb", p, 0); }
+KingdomBuilder.cs:574: Scatter(town, Shared + "bench.glb", 4, 10f, R * 0.6f, 1.2f);
+KingdomBuilder.cs:575: Scatter(town, Shared + "notice_board.glb", 1, 9f, 20f, 1.4f);
+KingdomBuilder.cs:581: case KingdomData.Style.Farm:
+KingdomBuilder.cs:582: Scatter(town, Shared + "scarecrow.glb", 3, R * 0.5f, R, 2f);
+KingdomBuilder.cs:583: Scatter(town, Shared + "wheelbarrow.glb", 4, 15f, R * 0.8f, 1.2f);
+KingdomBuilder.cs:584: Scatter(town, Shared + "fence_kit.glb", 24, R * 0.6f, R, 1.8f);
+KingdomBuilder.cs:586: case KingdomData.Style.Highland:
+KingdomBuilder.cs:587: Scatter(town, Shared + "training_dummy.glb", 8, 15f, R * 0.7f, 1.4f);
+KingdomBuilder.cs:588: Scatter(town, Shared + "standing_stones.glb", 5, R * 0.7f, R, 2.2f);
+KingdomBuilder.cs:590: case KingdomData.Style.Ruins:
+KingdomBuilder.cs:591: Scatter(town, Shared + "standing_stones.glb", 14, 12f, R, 2.2f);
+KingdomBuilder.cs:592: Scatter(town, Shared + "tree_stump.glb", 10, 15f, R, 1f);
+KingdomBuilder.cs:594: case KingdomData.Style.Mining:
+KingdomBuilder.cs:595: Scatter(town, Shared + "crystal_cluster.glb", 16, 15f, R, 1.2f);
+KingdomBuilder.cs:596: Scatter(town, Shared + "horse_cart.glb", 3, 14f, R * 0.7f, 2.2f);
+KingdomBuilder.cs:597: Scatter(town, Shared + "wheelbarrow.glb", 6, 12f, R * 0.8f, 1.2f);
+KingdomBuilder.cs:599: case KingdomData.Style.River:
+KingdomBuilder.cs:600: Scatter(town, Shared + "rowboat.glb", 5, R * 0.4f, R * 0.9f, 2.5f);
+KingdomBuilder.cs:601: Scatter(town, Shared + "sled.glb", 3, 15f, R * 0.7f, 1.4f);
+KingdomBuilder.cs:603: case KingdomData.Style.Market:
+KingdomBuilder.cs:604: Scatter(town, Shared + "horse_cart.glb", 4, 14f, R * 0.7f, 2.2f);
+KingdomBuilder.cs:605: Scatter(town, Shared + "water_trough.glb", 3, 14f, R * 0.7f, 1.4f);
+KingdomBuilder.cs:608: Scatter(town, Shared + "hedge.glb", 12, 15f, R * 0.8f, 1.8f);
+KingdomBuilder.cs:614: int count = style == KingdomData.Style.Forest ? 26 : style == KingdomData.Style.Mining || style == KingdomData.Style.Fortress ? 6 : 12;
+KingdomBuilder.cs:615: Scatter(town, Shared + (style == KingdomData.Style.Highland ? "fir_tree.glb" : "oak_tree.glb"), count / 2, R * 0.55f, R + 25f, 3.2f, 8f, true);
+KingdomBuilder.cs:616: Scatter(town, Shared + (style == KingdomData.Style.River ? "willow_tree.glb" : "birch_tree.glb"), count - count / 2, R * 0.55f, R + 25f, 3.2f, 8f, true);
+KingdomBuilder.cs:644: var rng = new RandomNumberGenerator { Seed = (ulong)(KingdomData.Seed + (cell.X + 100) * 7919 + (cell.Y + 100)) };
+KingdomBuilder.cs:648: string[] kinds = { "fir_tree.glb", "birch_tree.glb", "oak_tree.glb" };
+KingdomBuilder.cs:656: if (Mathf.Abs(p.X) > KingdomData.WorldHalf || Mathf.Abs(p.Y) > KingdomData.WorldHalf) continue;
+KingdomBuilder.cs:658: foreach (var k in KingdomData.All) if (k.Pos.DistanceTo(p) < k.Radius + 30f) { blocked = true; break; }
+KingdomBuilder.cs:660: foreach (var road in KingdomData.Roads)
+KingdomBuilder.cs:688: for (int i = 1; i < KingdomData.All.Count; i++)
+KingdomBuilder.cs:690: var k = KingdomData.All[i];
+KingdomBuilder.cs:744: catch (Exception ex) { GD.PushWarning($"[Kingdom] {next.Info.Name}: {ex.Message}"); }
+KingdomData.cs:4: // change25 - the world plan. Map, terrain, roads and kingdoms all read from here.
+KingdomData.cs:5: public static class KingdomData
+KingdomData.cs:13: public static readonly string[] StyleNames = { "Qila shehar", "Bazaar town", "Kisan gaon", "Jungle basti", "Darya kinare", "Khandar", "Mining town", "Pahari kingdom" };
+KingdomData.cs:19: // main building from the Literock pack (used when kingdoms are built)
+KingdomData.cs:28: public class Kingdom
+KingdomData.cs:53: public static readonly List<Kingdom> All = new();
+KingdomData.cs:56: static KingdomData() { Generate(); }
+KingdomData.cs:61: All.Add(new Kingdom { Name = "Home Village", Style = Style.Farm, Pos = Vector2.Zero, Radius = 80, Houses = 8, People = 4 });
+KingdomData.cs:63: // 7 x 7 cells, the middle 3 x 3 belong to the home forest: 40 kingdoms around it
+KingdomData.cs:80: All.Add(new Kingdom
+KingdomData.cs:92: // every kingdom is connected (shortest tree), plus some extra loops
+KingdomMap.cs:4: public partial class KingdomMap : Node
+KingdomMap.cs:31: GD.Print($"[Map] kingdoms {KingdomData.All.Count}, roads {KingdomData.Roads.Count}");
+KingdomMap.cs:89: // fast travel to the selected kingdom, otherwise to the marker
+KingdomMap.cs:92: Vector2? target = _big._selected >= 0 ? KingdomData.All[_big._selected].Pos : MapView.Marker;
+KingdomMap.cs:139: Zoom = (Mathf.Min(screen.X, screen.Y) - 60f) / (KingdomData.WorldHalf * 2f);
+KingdomMap.cs:153: for (int i = 0; i < KingdomData.All.Count; i++)
+KingdomMap.cs:154: if (ToScreen(KingdomData.All[i].Pos).DistanceTo(at) < Mathf.Max(14f, KingdomData.All[i].Radius * Zoom)) _selected = i;
+KingdomMap.cs:166: // change30 - rails, stations, legend and kingdom details
+KingdomMap.cs:225: DrawLine(new Vector2(x0, y), new Vector2(x0 + 30, y), KingdomData.RoadColors[r], 2.5f);
+KingdomMap.cs:235: Write(new Vector2(x0, y + 6), "L: rail on/off  |  Kingdom par click: tafseel", 11, new Color(0.8f, 0.8f, 0.8f));
+KingdomMap.cs:237: // ---- details of the selected kingdom (bottom right)
+KingdomMap.cs:239: var k = KingdomData.All[_selected];
+KingdomMap.cs:241: rows.Add($"{k.Name}  -  {KingdomData.StyleNames[(int)k.Style]}");
+KingdomMap.cs:243: foreach (var s in RailNetwork.Stations) if (s.Kingdom == _selected) stations++;
+KingdomMap.cs:250: rows.Add($"  rail > {KingdomData.All[other].Name}   {l.Length / 1000f:0.0} km   ({RailNetwork.Stations[sid].Name})");
+KingdomMap.cs:252: if (RailNetwork.Degree(_selected) == 0) rows.Add("  (is kingdom tak rail nahi)");
+KingdomMap.cs:255: foreach (var rd in KingdomData.Roads)
+KingdomMap.cs:259: if (roadTo.Count < 4) roadTo.Add(KingdomData.All[rd.A == _selected ? rd.B : rd.A].Name);
+KingdomMap.cs:266: Write(new Vector2(Size.X - w2 - 4, Size.Y - h2 + 4 + i * 18f), rows[i], 12, i == 0 ? KingdomData.StyleColors[(int)k.Style] : Colors.White);
+KingdomMap.cs:272: float half = KingdomData.WorldHalf, home = KingdomData.HomeForestHalf;
+KingdomMap.cs:277: foreach (var road in KingdomData.Roads)
+KingdomMap.cs:280: DrawPolyline(line, KingdomData.RoadColors[(int)road.Kind], Big ? 2.5f : 2f);
+KingdomMap.cs:284: for (int i = 0; i < KingdomData.All.Count; i++)
+KingdomMap.cs:286: var k = KingdomData.All[i];
+KingdomMap.cs:289: var color = KingdomData.StyleColors[(int)k.Style];
+KingdomMap.cs:316: for (int i = 1; i < KingdomData.All.Count; i++)
+KingdomMap.cs:317: if (Player.DistanceTo(KingdomData.All[i].Pos) < Player.DistanceTo(KingdomData.All[near].Pos)) near = i;
+KingdomMap.cs:318: Write(new Vector2(8, Size.Y - 8), $"{KingdomData.All[near].Name}  {Player.DistanceTo(KingdomData.All[near].Pos):0} m   [M]", 12, Colors.White);
+KingdomMap.cs:322: Write(new Vector2(16, 28), $"WORLD MAP  -  {KingdomData.All.Count - 1} kingdoms", 20, Colors.White);
+KingdomMap.cs:324: Write(new Vector2(16, 70), "T: chuni hui kingdom (ya marker) par jayein | C: meri jagah | M ya Esc: band | L: rail on/off", 13, Colors.White);
+KingdomMap.cs:325: for (int s = 0; s < KingdomData.StyleNames.Length; s++)
+KingdomMap.cs:327: DrawCircle(new Vector2(24, 100 + s * 22), 6f, KingdomData.StyleColors[s]);
+KingdomMap.cs:328: Write(new Vector2(38, 105 + s * 22), KingdomData.StyleNames[s], 13, Colors.White);
+KingdomMap.cs:332: var k = KingdomData.All[_selected];
+KingdomMap.cs:335: Write(new Vector2(20, y), k.Name, 20, KingdomData.StyleColors[(int)k.Style]);
+KingdomMap.cs:336: Write(new Vector2(20, y + 24), KingdomData.StyleNames[(int)k.Style], 14, Colors.White);
+RailBuilder.cs:9: const string PieceModel = "res://assets/wildwest/sm_rail_straight_4m.glb";
+RailBuilder.cs:14: const float Home = KingdomData.HomeForestHalf;
+RailBuilder.cs:32: // ------------------------------------------------------------ used by KingdomBuilder: keep trees off the rails
+RailBuilder.cs:221: var k = KingdomData.All[st.Kingdom];
+RailBuilder.cs:234: root.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.2f, 0.7f, 0.06f) }, MaterialOverride = Paint(KingdomData.StyleColors[(int)k.Style]), Position = new Vector3(pPole.X, py + 6.9f, pPole.Y), Rotation = new Vector3(0, yaw + Mathf.Pi * 0.5f, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+RailMap.cs:4: // change29 - F9: rail network map. Click two kingdoms to see the route between them.
+RailMap.cs:85: Zoom = (Mathf.Min(screen.X, screen.Y) - 60f) / (KingdomData.WorldHalf * 2f);
+RailMap.cs:102: for (int i = 0; i < KingdomData.All.Count; i++)
+RailMap.cs:104: float d = ToScreen(KingdomData.All[i].Pos).DistanceTo(at);
+RailMap.cs:105: float rad = Mathf.Max(14f, KingdomData.All[i].Radius * Zoom);
+RailMap.cs:126: float half = KingdomData.WorldHalf, home = KingdomData.HomeForestHalf;
+RailMap.cs:131: foreach (var road in KingdomData.Roads)
+RailMap.cs:173: // kingdoms
+RailMap.cs:174: for (int i = 0; i < KingdomData.All.Count; i++)
+RailMap.cs:176: var k = KingdomData.All[i];
+RailMap.cs:181: DrawCircle(at, r, KingdomData.StyleColors[(int)k.Style]);
+RailMap.cs:196: if (_from >= 0) rows.Add("Shuru: " + KingdomData.All[_from].Name);
+RailMap.cs:197: else rows.Add("Kisi kingdom par click karein (shuru)");
+RailMap.cs:200: rows.Add("Manzil: " + KingdomData.All[_to].Name);
+RailMap.cs:204: rows.Add($"Faasla: {_route.Length / 1000f:0.0} km   |   beech ke station: {Mathf.Max(0, _route.Kingdoms.Count - 2)}");
+RailMap.cs:206: foreach (int k in _route.Kingdoms) names.Add(KingdomData.All[k].Name);
+RailMap.cs:211: else if (_from >= 0) rows.Add("Ab manzil kingdom par click karein");
+RailNetwork.cs:5: // change29 - rail network between all kingdoms (data only; rails are built in later steps)
+RailNetwork.cs:6: // Every rail line has its own station at the edge of each kingdom (facing the other end of the line).
+RailNetwork.cs:10: public const float RingGap = 95f;          // station distance beyond the kingdom radius (m)
+RailNetwork.cs:11: public const float ClearOther = 95f;       // rails stay this far (beyond radius) from every other kingdom
+RailNetwork.cs:13: public const float MinStationAngle = 0.4f; // two lines leaving one kingdom are at least this far apart (rad)
+RailNetwork.cs:19: public class Station { public int Id, Kingdom, Line; public Vector2 Pos; public float Angle; public string Name; }
+RailNetwork.cs:27: public readonly List<int> Kingdoms = new();
+RailNetwork.cs:55: public static int Degree(int kingdom) => kingdom >= 0 && kingdom < Adj.Count ? Adj[kingdom].Count : 0;
+RailNetwork.cs:61: var all = KingdomData.All;
+RailNetwork.cs:62: var rng = new RandomNumberGenerator { Seed = (ulong)(KingdomData.Seed + 31337) };
+RailNetwork.cs:76: GD.Print($"[Rail] kingdoms {all.Count}, lines {Lines.Count}, stations {Stations.Count}, {TotalLength / 1000f:0.0} km, road crossings {Crossings.Count}, dead ends {DeadEnds}, tightest curve {minR:0} m");
+RailNetwork.cs:110: // ------------------------------------------------------------ topology (which kingdom connects to which)
+RailNetwork.cs:113: var all = KingdomData.All;
+RailNetwork.cs:143: var all = KingdomData.All;
+RailNetwork.cs:160: // 1) shortest tree (every kingdom reachable)
+RailNetwork.cs:172: // 2) every kingdom gets at least 2 lines
+RailNetwork.cs:226: var all = KingdomData.All;
+RailNetwork.cs:243: var all = KingdomData.All;
+RailNetwork.cs:296: var all = KingdomData.All;
+RailNetwork.cs:313: var sa = new Station { Id = Stations.Count, Kingdom = e.a, Line = li, Pos = line.Points[0], Angle = (line.Points[0] - all[e.a].Pos).Angle() };
+RailNetwork.cs:315: var sb = new Station { Id = Stations.Count, Kingdom = e.b, Line = li, Pos = line.Points[line.Points.Length - 1], Angle = (line.Points[line.Points.Length - 1] - all[e.b].Pos).Angle() };
+RailNetwork.cs:324: var all = KingdomData.All;
+RailNetwork.cs:331: string name = $"{all[s.Kingdom].Name} {Compass[idx]} Station";
+RailNetwork.cs:341: var roads = KingdomData.Roads;
+RailNetwork.cs:370: // shortest way between two kingdoms along the rails: which kingdoms, which lines, how long
+RailNetwork.cs:374: int n = KingdomData.All.Count;
+RailNetwork.cs:403: r.Kingdoms.AddRange(ks);
+RailNetwork.cs:418: var all = KingdomData.All;
+RailNetwork.cs:424: st.Add(new Godot.Collections.Dictionary { ["id"] = s.Id, ["name"] = s.Name, ["kingdom"] = s.Kingdom, ["line"] = s.Line, ["x"] = s.Pos.X, ["z"] = s.Pos.Y });
+RailNetwork.cs:428: var root = new Godot.Collections.Dictionary { ["kingdoms"] = ks, ["stations"] = st, ["lines"] = ln, ["road_crossings"] = Crossings.Count, ["total_km"] = TotalLength / 1000f };
+ThirdPersonPlayer.cs:7: const string PlayerDir = "res://assets/player";
+ThirdPersonPlayer.cs:111: foreach (var d in DirAccess.GetDirectoriesAt(dir)) Scan($"{dir}/{d}", found);
+ThirdPersonPlayer.cs:112: foreach (var raw in DirAccess.GetFilesAt(dir))
+AssetCatalog.cs:16: static readonly string[] Folders = { "res://assets/kingdom", "res://assets/shared", "res://assets/player", "res://assets/mine" };
+AssetCatalog.cs:45: if (ext == ".glb" || ext == ".gltf" || ext == ".fbx") files.Add(f.Replace('\\', '/'));
+AssetCatalog.cs:55: string root = ProjectSettings.GlobalizePath("res://assets/").Replace('\\', '/');
+GroundPainter.cs:147: string abs = ProjectSettings.GlobalizePath($"res://assets/ground_tex/{file}");
+HorseHerd.cs:7: const string Dir = "res://assets/vehicles/horses/";
+HorseHerd.cs:14: ("war-horse.glb",        "War Horse",    2.5f, 6f,   15f, true),
+HorseHerd.cs:15: ("race-horse.glb",       "Race Horse",   2.4f, 8f,   22f, true),
+HorseHerd.cs:16: ("bay-horse.glb",        "Bay Horse",    2.3f, 6f,   15f, true),
+HorseHerd.cs:17: ("arabian-horse.glb",    "Arabian",      2.2f, 7f,   18f, true),
+HorseHerd.cs:18: ("draft-horse.glb",      "Draft Horse",  2.7f, 5f,   12f, true),
+HorseHerd.cs:19: ("friesian-horse.glb",   "Friesian",     2.4f, 6f,   15f, true),
+HorseHerd.cs:20: ("paint-horse.glb",      "Paint Horse",  2.3f, 6f,   15f, true),
+HorseHerd.cs:21: ("appaloosa-horse.glb",  "Appaloosa",    2.3f, 6f,   16f, true),
+HorseHerd.cs:22: ("palomino-horse.glb",   "Palomino",     2.3f, 6f,   16f, true),
+HorseHerd.cs:23: ("western-horse.glb",    "Western Horse",2.3f, 6f,   15f, true),
+HorseHerd.cs:24: ("shetland-pony.glb",    "Shetland Pony",1.5f, 4f,   9f,  false),
+HorseHerd.cs:25: ("foal.glb",             "Foal",         1.4f, 4f,   9f,  false),
+HorseMount.cs:7: public string ModelPath = "res://assets/vehicles/warhorse/Warhorse_Lite/Warhorse_Lite.glb";
+MineInspector.cs:8: const string MineDir = "res://assets/mine";
+PerfSettings.cs:134: string root = ProjectSettings.GlobalizePath("res://assets/ui/icons");
+PerfSettings.cs:159: var tex = Tex("res://assets/ui/skin/" + file + ".png");
+PerfSettings.cs:227: _gear.Icon = Icon("setting", "gear", "cog") ?? Tex("res://assets/ui/skin/gear.png");
+QualityMenu.cs:10: const string UiDir = "res://assets/ui/bluestyle";
+QualityMenu.cs:11: const string IconDir = "res://assets/icons";
+QualityMenu.cs:396: if (!DirAccess.DirExistsAbsolute(dir)) return;
+QualityMenu.cs:397: foreach (var d in DirAccess.GetDirectoriesAt(dir)) IndexIcons($"{dir}/{d}");
+QualityMenu.cs:399: foreach (var raw in DirAccess.GetFilesAt(dir))
+RoadBuilder.cs:8: const string TexDir = "res://assets/road_tex";
+RoadBuilder.cs:9: const string PropDir = "res://assets/shared";
+RoadBuilder.cs:86: foreach (var d in DirAccess.GetDirectoriesAt(dir)) ScanImages($"{dir}/{d}", found);
+RoadBuilder.cs:88: foreach (var raw in DirAccess.GetFilesAt(dir))
+RoadBuilder.cs:164: foreach (var raw in DirAccess.GetFilesAt(PropDir))
+RoadBuilder.cs:168: if (!n.EndsWith(".glb")) continue;
+ShopSystem.cs:71: foreach (var ext in new[] { ".glb", ".gltf", ".fbx" })       // preference order
+ShopSystem.cs:198: foreach (var p in Models("res://assets/shop"))
+ShopSystem.cs:271: var stall = ResourceLoader.Load<PackedScene>("res://assets/shared/market_stall.glb");
+ShopSystem.cs:376: var files = Models("res://assets/weapons/axegun");
+ShopSystem.cs:379: FixTextures(model, "res://assets/weapons/axegun");
+StoneKit.cs:7: const string TexDir = "res://assets/road_tex";
+StoneKit.cs:23: foreach (var d in DirAccess.GetDirectoriesAt(dir)) Scan($"{dir}/{d}");
+StoneKit.cs:24: foreach (var raw in DirAccess.GetFilesAt(dir))
+WeaponShop.cs:55: foreach (var ext in new[] { ".glb", ".gltf" })
+WeaponShop.cs:189: string file = FindModel("res://assets/weapons/tools");
+WeaponShop.cs:205: Prop("res://assets/shared/barrel.glb", new Vector3(-2.3f, 0, 2.4f), 0f);
+WeaponShop.cs:206: Prop("res://assets/shared/barrel.glb", new Vector3(2.3f, 0, 2.4f), 40f);
+WeaponShop.cs:207: Prop("res://assets/shared/training_dummy.glb", new Vector3(-4.4f, 0, 4.2f), 200f);
+WeaponShop.cs:208: Prop("res://assets/shared/barrel.glb", new Vector3(4.2f, 0, 3.8f), 15f);
+WorldEditor.cs:109: string[] roots = { "res://assets/wildwest", "res://assets/shared", "res://assets/kingdom", "res://assets/vehicles", "res://assets/shop" };
+WorldEditor.cs:120: foreach (var f in DirAccess.GetFilesAt(dir))
+WorldEditor.cs:126: if (!(low.EndsWith(".glb") || low.EndsWith(".gltf"))) continue;
+WorldEditor.cs:131: foreach (var d in DirAccess.GetDirectoriesAt(dir))
+WorldEditor.cs:140: string rel = path.Substring("res://assets/".Length);
+WorldEditor.cs:143: if (c == "kingdom" && parts.Length > 2) c = "kingdom/" + parts[1];
+WorldLoader.cs:7: [Export] public string GlbPath = "res://assets/world/world_forest_hq_5.glb";
+WorldPopulator.cs:4: // Auto-generated by change2.ps1 - builds a village from assets/shared/*.glb
+WorldPopulator.cs:7: const string AssetDir = "res://assets/shared";
+WorldPopulator.cs:36: foreach (var raw in DirAccess.GetFilesAt(AssetDir))
+WorldPopulator.cs:41: if (!n.EndsWith(".glb")) continue;

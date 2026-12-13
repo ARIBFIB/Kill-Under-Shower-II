@@ -1,0 +1,5 @@
+﻿assets\vehicles\warhorse\Warhorse_Lite\LICENSE.txt  (1 KB)
+assets\vehicles\warhorse\Warhorse_Lite\preview.png  (2192 KB)
+assets\vehicles\warhorse\Warhorse_Lite\README.md  (1 KB)
+assets\vehicles\warhorse\Warhorse_Lite\Warhorse_Lite.fbx  (11692 KB)
+assets\vehicles\warhorse\Warhorse_Lite\Warhorse_Lite.glb  (12108 KB)

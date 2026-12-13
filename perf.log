@@ -1,0 +1,24 @@
+GPU: Intel(R) UHD Graphics 620 | CPU: Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
+scan: 9 ms, changed 400
+scan: 45 ms, changed 128
+46s VERY LOW fps=17 drawcalls=796 tris=5183458 vramMB=2107 ramMB=381 worstMs=9441 freezes=14
+54s VERY LOW fps=10 drawcalls=708 tris=3376293 vramMB=2192 ramMB=142 worstMs=832 freezes=6
+62s VERY LOW fps=13 drawcalls=622 tris=2920420 vramMB=2262 ramMB=266 worstMs=1320 freezes=5
+scan: 56 ms, changed 128
+68s VERY LOW fps=16 drawcalls=586 tris=3172635 vramMB=2292 ramMB=274 worstMs=342 freezes=2
+scan: 45 ms, changed 0
+loading finished
+73s VERY LOW fps=22 drawcalls=579 tris=3048968 vramMB=2292 ramMB=228 worstMs=78 freezes=0
+79s VERY LOW fps=23 drawcalls=581 tris=3090596 vramMB=2292 ramMB=184 worstMs=66 freezes=0
+84s VERY LOW fps=19 drawcalls=568 tris=2823386 vramMB=2292 ramMB=200 worstMs=69 freezes=0
+89s VERY LOW fps=16 drawcalls=942 tris=2282770 vramMB=2292 ramMB=213 worstMs=110 freezes=0
+95s VERY LOW fps=21 drawcalls=605 tris=3348963 vramMB=2292 ramMB=153 worstMs=196 freezes=0
+100s VERY LOW fps=19 drawcalls=565 tris=2116591 vramMB=2292 ramMB=168 worstMs=67 freezes=0
+105s VERY LOW fps=18 drawcalls=554 tris=3644102 vramMB=2292 ramMB=182 worstMs=69 freezes=0
+111s VERY LOW fps=20 drawcalls=561 tris=3134910 vramMB=2292 ramMB=155 worstMs=79 freezes=0
+116s VERY LOW fps=22 drawcalls=536 tris=1894908 vramMB=2292 ramMB=169 worstMs=61 freezes=0
+121s VERY LOW fps=17 drawcalls=530 tris=1434343 vramMB=2292 ramMB=176 worstMs=69 freezes=0
+126s VERY LOW fps=15 drawcalls=600 tris=3274367 vramMB=2292 ramMB=183 worstMs=88 freezes=0
+132s VERY LOW fps=19 drawcalls=597 tris=3204783 vramMB=2292 ramMB=186 worstMs=74 freezes=0
+137s VERY LOW fps=20 drawcalls=605 tris=3507437 vramMB=2292 ramMB=188 worstMs=63 freezes=0
+142s VERY LOW fps=18 drawcalls=605 tris=3507437 vramMB=2292 ramMB=178 worstMs=80 freezes=0

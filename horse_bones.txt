@@ -1,0 +1,40 @@
+SKELETON Skeleton3D bones=32
+0 Root parent=-1
+1 Hips parent=0
+2 Spine parent=1
+3 Chest parent=2
+4 Neck1 parent=3
+5 Neck2 parent=4
+6 Neck3 parent=5
+7 Head parent=6
+8 Jaw parent=7
+9 Ear_L parent=7
+10 Ear_R parent=7
+11 Front_Upper_L parent=3
+12 Front_Lower_L parent=11
+13 Front_Cannon_L parent=12
+14 Front_Hoof_L parent=13
+15 Front_Upper_R parent=3
+16 Front_Lower_R parent=15
+17 Front_Cannon_R parent=16
+18 Front_Hoof_R parent=17
+19 Tail1 parent=1
+20 Tail2 parent=19
+21 Tail3 parent=20
+22 Tail4 parent=21
+23 Tail5 parent=22
+24 Hind_Upper_L parent=1
+25 Hind_Lower_L parent=24
+26 Hind_Cannon_L parent=25
+27 Hind_Hoof_L parent=26
+28 Hind_Upper_R parent=1
+29 Hind_Lower_R parent=28
+30 Hind_Cannon_R parent=29
+31 Hind_Hoof_R parent=30
+ANIM Gallop
+ANIM Graze
+ANIM Idle
+ANIM Rear
+ANIM Trot
+ANIM Walk
+done

@@ -1,0 +1,63 @@
+SKELETON Skeleton3D bones=52
+0 Hips parent=-1
+1 Spine parent=0
+2 Spine1 parent=1
+3 Spine2 parent=2
+4 Neck parent=3
+5 Head parent=4
+6 LeftShoulder parent=3
+7 LeftArm parent=6
+8 LeftForeArm parent=7
+9 LeftHand parent=8
+10 LeftHandIndex1 parent=9
+11 LeftHandIndex2 parent=10
+12 LeftHandIndex3 parent=11
+13 LeftHandMiddle1 parent=9
+14 LeftHandMiddle2 parent=13
+15 LeftHandMiddle3 parent=14
+16 LeftHandRing1 parent=9
+17 LeftHandRing2 parent=16
+18 LeftHandRing3 parent=17
+19 LeftHandPinky1 parent=9
+20 LeftHandPinky2 parent=19
+21 LeftHandPinky3 parent=20
+22 LeftHandThumb1 parent=9
+23 LeftHandThumb2 parent=22
+24 LeftHandThumb3 parent=23
+25 RightShoulder parent=3
+26 RightArm parent=25
+27 RightForeArm parent=26
+28 RightHand parent=27
+29 RightHandIndex1 parent=28
+30 RightHandIndex2 parent=29
+31 RightHandIndex3 parent=30
+32 RightHandMiddle1 parent=28
+33 RightHandMiddle2 parent=32
+34 RightHandMiddle3 parent=33
+35 RightHandRing1 parent=28
+36 RightHandRing2 parent=35
+37 RightHandRing3 parent=36
+38 RightHandPinky1 parent=28
+39 RightHandPinky2 parent=38
+40 RightHandPinky3 parent=39
+41 RightHandThumb1 parent=28
+42 RightHandThumb2 parent=41
+43 RightHandThumb3 parent=42
+44 LeftUpLeg parent=0
+45 LeftLeg parent=44
+46 LeftFoot parent=45
+47 LeftToeBase parent=46
+48 RightUpLeg parent=0
+49 RightLeg parent=48
+50 RightFoot parent=49
+51 RightToeBase parent=50
+ANIM combat_idle
+ANIM death_sword
+ANIM hit
+ANIM idle
+ANIM jog
+ANIM jump_over
+ANIM kick
+ANIM point_cast
+ANIM salute
+ANIM walk

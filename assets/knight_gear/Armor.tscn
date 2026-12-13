@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/World/GearFit.cs" id="1"]
+[ext_resource type="PackedScene" path="res://assets/knight_gear/Armor.Asset/Armor.fbx" id="2"]
+
+[node name="Armor" type="Node3D"]
+script = ExtResource("1")
+TargetSize = 2.1
+TexturePath = "res://assets/knight_gear/Armor.Asset/Armor.png"
+
+[node name="Model" parent="." instance=ExtResource("2")]

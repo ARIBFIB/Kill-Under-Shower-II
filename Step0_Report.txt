@@ -1,0 +1,3554 @@
+﻿
+======================================================================
+STEP 0 REPORT - generated 2026-12-01 14:01:40
+======================================================================
+Project: D:\Rozmarrah-CUST\me\AutoJobFiller\Games\Kill-Under-Shower-II
+
+======================================================================
+FILE: project.godot
+======================================================================
+(size: 786 bytes)
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Kill Under Shower II"
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.3", "C#", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[dotnet]
+
+project/assembly_name="KillUnderShowerII"
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2
+
+[autoload]
+WorldEditor="*res://scripts/World/WorldEditor.cs"
+RailBuilder="*res://scripts/Kingdoms/RailBuilder.cs"
+RailMap="*res://scripts/Kingdoms/RailMap.cs"
+QualityMenu="*res://scripts/World/QualityMenu.cs"
+ThirdPersonPlayer="*res://scripts/Player/ThirdPersonPlayer.cs"
+RoadBuilder="*res://scripts/World/RoadBuilder.cs"
+
+WorldPopulator="*res://scripts/World/WorldPopulator.cs"
+
+
+======================================================================
+FILE: scripts\Main.cs
+======================================================================
+(size: 5221 bytes)
+using Godot;
+
+public partial class Main : Node3D
+{
+    private WorldLoader _world;
+    private FreeCamera _cam;
+    private PlayerController _player;
+    private Label _hud;
+    private double _tryTimer = 0;
+    private int _tries = 0;
+
+    public override void _Ready()
+    {
+		CompanionKnight.Spawn(this);
+        SetupEnvironment();
+        SetupSun();
+        LoadWorld();
+        SetupOverviewCamera();
+        SetupHud();
+        AddChild(new PerfSettings { Name = "PerfSettings" });
+        AddChild(new KingdomMap { Name = "KingdomMap" });
+        AddChild(new FrontierTerrain { Name = "Frontier" });
+        AddChild(new KingdomBuilder { Name = "Kingdoms" });
+        AddChild(new HorseMount { Name = "Horse" });
+        AddChild(new HorseHerd { Name = "Herd" });
+    }
+
+    private void SetupEnvironment()
+    {
+        var sky = new ProceduralSkyMaterial();
+        sky.SkyTopColor = new Color(0.25f, 0.45f, 0.75f);
+        sky.SkyHorizonColor = new Color(0.65f, 0.75f, 0.85f);
+        sky.GroundHorizonColor = new Color(0.55f, 0.6f, 0.55f);
+
+        var env = new Godot.Environment();
+        env.BackgroundMode = Godot.Environment.BGMode.Sky;
+        env.Sky = new Sky { SkyMaterial = sky };
+        env.AmbientLightSource = Godot.Environment.AmbientSource.Sky;
+        env.TonemapMode = Godot.Environment.ToneMapper.Filmic;
+        env.FogEnabled = true;
+        env.FogLightColor = new Color(0.7f, 0.78f, 0.85f);
+        env.FogDensity = 0.0008f;
+
+        AddChild(new WorldEnvironment { Environment = env, Name = "WorldEnv" });
+    }
+
+    private void SetupSun()
+    {
+        var sun = new DirectionalLight3D();
+        sun.Name = "Sun";
+        sun.RotationDegrees = new Vector3(-50, -30, 0);
+        sun.ShadowEnabled = true;
+        sun.DirectionalShadowMaxDistance = 300f;
+        sun.LightEnergy = 1.2f;
+        AddChild(sun);
+    }
+
+    private void LoadWorld()
+    {
+        _world = new WorldLoader { Name = "World" };
+        AddChild(_world);
+    }
+
+    private void SetupOverviewCamera()
+    {
+        Aabb b = _world.Bounds;
+        Vector3 center = b.Position + b.Size * 0.5f;
+        float diag = Mathf.Max(b.Size.Length(), 20f);
+
+        _cam = new FreeCamera { Name = "FreeCam", Far = 10000f, Near = 0.1f };
+        AddChild(_cam);
+        _cam.Speed = Mathf.Max(5f, diag * 0.05f);
+        _cam.GlobalPosition = center + new Vector3(0, Mathf.Max(b.Size.Y, 10f) + diag * 0.1f, diag * 0.3f);
+        _cam.LookAt(center, Vector3.Up);
+        _cam.SyncAnglesFromRotation();
+        _cam.Current = true;
+    }
+
+    private void SetupHud()
+    {
+        var layer = new CanvasLayer();
+        _hud = new Label { Position = new Vector2(12, 8), Text = "Collision: ..." };
+        _hud.AddThemeColorOverride("font_color", Colors.White);
+        _hud.AddThemeColorOverride("font_outline_color", Colors.Black);
+        _hud.AddThemeConstantOverride("outline_size", 6);
+        layer.AddChild(_hud);
+        AddChild(layer);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_hud == null || _world == null) return;
+        string state = _player == null ? "ground dhoond raha hai..." : (_player.Fly ? "FLY mode" : "OK");
+        _hud.Text = "Collision: " + _world.Built + " / " + _world.Total + "   [" + state + "]";
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        if (_player != null || !_world.Loaded) return;
+
+        _tryTimer -= delta;
+        if (_tryTimer > 0) return;
+        _tryTimer = 0.5;
+
+        TrySpawn();
+    }
+
+    private void TrySpawn()
+    {
+        Aabb b = _world.Bounds;
+        Vector3 c = b.Position + b.Size * 0.5f;
+        var space = GetWorld3D().DirectSpaceState;
+        var rng = new RandomNumberGenerator();
+        rng.Randomize();
+
+        Vector3? found = null;
+        for (int i = 0; i < 30 && found == null; i++)
+        {
+            float x = c.X, z = c.Z;
+            if (i > 0)
+            {
+                x += rng.RandfRange(-1f, 1f) * b.Size.X * 0.2f;
+                z += rng.RandfRange(-1f, 1f) * b.Size.Z * 0.2f;
+            }
+            var q = PhysicsRayQueryParameters3D.Create(
+                new Vector3(x, b.End.Y + 50f, z),
+                new Vector3(x, b.Position.Y - 50f, z));
+            var r = space.IntersectRay(q);
+            if (r.Count > 0) found = r["position"].AsVector3();
+        }
+
+        if (!found.HasValue)
+        {
+            if (!_world.CollisionReady) return; // abhi collision ban rahi hai, dobara try karenge
+            Vector3 fs = new Vector3(c.X, b.End.Y + 5f, c.Z);
+            CreatePlayer(fs, true);
+            GD.Print("Spawn: ground nahi mila, fly mode ON. Pos=", fs);
+            return;
+        }
+
+        Vector3 spawn = found.Value + new Vector3(0, 1.5f, 0);
+        CreatePlayer(spawn, false);
+        GD.Print("Spawn at ", spawn, " (collision built=", _world.Built, ")");
+    }
+
+    private void CreatePlayer(Vector3 pos, bool fly)
+    {
+        Aabb b = _world.Bounds;
+        _player = new PlayerController { Name = "Player", FallLimitY = b.Position.Y - 100f, Fly = fly };
+        AddChild(_player);
+        _player.GlobalPosition = pos;
+        _player.SpawnPoint = pos;
+        if (_cam != null) { _cam.QueueFree(); _cam = null; }
+    }
+}
+
+
+======================================================================
+FILE: scripts\Player\ThirdPersonPlayer.cs
+======================================================================
+(size: 20085 bytes)
+using Godot;
+using System.Collections.Generic;
+
+// change_player1 - fixed third-person player (same node names: HeroBody / Visual / HeroCamRig, HorseMount compatible)
+public partial class ThirdPersonPlayer : Node
+{
+    const string PlayerDir = "res://assets/player";
+
+    // >>> EDIT THESE <<<
+    const string PreferName = "knight";      // is naam wali model file ko character banao (baqi files load hi nahi hongi)
+    const float PlayerHeight = 1.8f;
+    const float ModelYawOffsetDeg = 0f;      // 180 karo agar character ulta chalta ha
+    const float WalkSpeed = 2.0f;            // Ctrl
+    const float RunSpeed = 5.0f;             // default
+    const float SprintSpeed = 8.0f;          // Shift
+    const float JumpVelocity = 7.0f;
+    const float Gravity = 22f;
+    const float CoyoteTime = 0.12f;          // kinare se girne ke baad bhi itni der jump chal jata ha
+    const float JumpBuffer = 0.12f;          // landing se pehle space daba do to jump yaad rehta ha
+    const float JumpAnimSeconds = 0.8f;      // jump animation itne seconds ma khatam
+    const bool StripRootMotion = true;       // animation ka Hips aage/peeche khisakna band (in-place)
+    const float CamDistance = 3.6f;
+    const float CamHeight = 1.6f;
+    const float ShoulderX = 0.45f;
+    const float MouseSens = 0.0025f;
+    const bool DisableOldPlayer = true;
+    static readonly Vector3 VillageSpawn = new Vector3(0, 0, 25);
+
+    CharacterBody3D _body;
+    Node3D _visual, _model, _rig, _pitchNode;
+    SpringArm3D _arm;
+    Camera3D _cam;
+    AnimationPlayer _ap;
+    float _yaw, _pitch = -0.25f;
+    string _idle, _walk, _run, _jump, _fall;
+    string _cur = "";
+    bool _jumpHeld, _justJumped, _started, _groundPending, _jumpFlag;
+    float _coyote, _jumpBuf, _airT, _pendT, _jumpSpeed = 1f;
+    Vector3 _spawn;
+
+    public override async void _Ready()
+    {
+        await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
+
+        var cs = GetTree().CurrentScene;
+        if (cs != null && cs.SceneFilePath.Contains("AssetCatalog")) return;   // catalog tool ma hero nahi chahiye
+
+        Vector3? oldPos = null;
+        if (DisableOldPlayer) DisableOld(GetTree().Root, ref oldPos);
+
+        var parent = cs ?? GetTree().Root;
+        _body = new CharacterBody3D
+        {
+            Name = "HeroBody",
+            FloorSnapLength = 0.5f,
+            FloorMaxAngle = Mathf.DegToRad(55f),
+            FloorConstantSpeed = true
+        };
+        _body.AddChild(new CollisionShape3D
+        {
+            Position = new Vector3(0, 0.9f, 0),
+            Shape = new CapsuleShape3D { Radius = 0.35f, Height = 1.8f }
+        });
+        _visual = new Node3D { Name = "Visual" };
+        _body.AddChild(_visual);
+        parent.AddChild(_body);
+
+        // spawn: terrain ready hone ka intezar (10 sec tak), phir purana player ki jagah, warna "ground pending" mode
+        var g = FindGround(VillageSpawn.X, VillageSpawn.Z);
+        for (int i = 0; i < 20 && !g.HasValue; i++)
+        {
+            await ToSignal(GetTree().CreateTimer(0.5), SceneTreeTimer.SignalName.Timeout);
+            g = FindGround(VillageSpawn.X, VillageSpawn.Z);
+        }
+        if (g.HasValue) _spawn = g.Value + Vector3.Up * 0.2f;
+        else if (oldPos.HasValue) _spawn = oldPos.Value + Vector3.Up * 0.2f;
+        else
+        {
+            _spawn = new Vector3(VillageSpawn.X, 60f, VillageSpawn.Z);
+            _groundPending = true;
+            GD.Print("[Player] ground abhi nahi mila - hero ruka hua ha, terrain banne par neeche aayega");
+        }
+        _body.GlobalPosition = _spawn;
+
+        BuildModel();
+        BuildCamera(parent);
+        Input.MouseMode = Input.MouseModeEnum.Captured;
+        _started = true;
+        GD.Print($"[Player] Ready at {_spawn}");
+    }
+
+    Vector3? FindGround(float x, float z)
+    {
+        var space = _body.GetWorld3D().DirectSpaceState;
+        var q = PhysicsRayQueryParameters3D.Create(new Vector3(x, 1500, z), new Vector3(x, -500, z));
+        q.Exclude = new Godot.Collections.Array<Rid> { _body.GetRid() };
+        var hit = space.IntersectRay(q);
+        if (hit.Count > 0) return (Vector3)hit["position"];
+        return null;
+    }
+
+    // ------------------------------------------------------------ old player
+    void DisableOld(Node n, ref Vector3? pos)
+    {
+        var sv = n.GetScript();
+        if (sv.VariantType == Variant.Type.Object)
+        {
+            var s = sv.As<Script>();
+            string rp = s?.ResourcePath ?? "";
+            if (rp.Contains("PlayerController") || rp.Contains("FreeCamera"))
+            {
+                n.SetProcess(false);
+                n.SetPhysicsProcess(false);
+                n.SetProcessInput(false);
+                n.SetProcessUnhandledInput(false);
+                n.SetProcessUnhandledKeyInput(false);
+                if (n is Node3D n3)
+                {
+                    if (!pos.HasValue && rp.Contains("PlayerController")) pos = n3.GlobalPosition;
+                    n3.Visible = false;
+                }
+                if (n is CollisionObject3D co) { co.CollisionLayer = 0; co.CollisionMask = 0; }
+                if (n is Camera3D oc) oc.Current = false;
+                GD.Print($"[Player] disabled old node {n.Name} ({rp})");
+            }
+        }
+        foreach (var c in n.GetChildren()) DisableOld(c, ref pos);
+    }
+
+    // ------------------------------------------------------------ model
+    static int Rank(string ext) => ext switch { "glb" => 0, "gltf" => 1, "fbx" => 2, "dae" => 3, "obj" => 4, _ => 9 };
+
+    void Scan(string dir, Dictionary<string, string> found)
+    {
+        foreach (var d in DirAccess.GetDirectoriesAt(dir)) Scan($"{dir}/{d}", found);
+        foreach (var raw in DirAccess.GetFilesAt(dir))
+        {
+            var n = raw;
+            if (n.EndsWith(".import")) n = n[..^7];
+            if (n.EndsWith(".remap")) n = n[..^6];
+            int dot = n.LastIndexOf('.');
+            if (dot < 0) continue;
+            var ext = n[(dot + 1)..].ToLower();
+            if (Rank(ext) > 4) continue;
+            var key = n[..dot].ToLower();
+            if (key.Contains("lod")) continue;
+            var path = $"{dir}/{n}";
+            if (found.TryGetValue(key, out var old) && Rank(old[(old.LastIndexOf('.') + 1)..]) <= Rank(ext)) continue;
+            found[key] = path;
+        }
+    }
+
+    void BuildModel()
+    {
+        var cands = new Dictionary<string, string>();
+        Scan(PlayerDir, cands);
+        GD.Print($"[Player] model files: {cands.Count}");
+
+        string mainKey = null;
+        if (PreferName != "")
+        {
+            string pn = PreferName.ToLower();
+            foreach (var kv in cands)
+                if (kv.Key.Contains(pn) && (mainKey == null || kv.Key.Length < mainKey.Length)) mainKey = kv.Key;
+        }
+        if (mainKey == null)
+        {
+            int best = 0;
+            foreach (var kv in cands)
+            {
+                var ps = ResourceLoader.Load<PackedScene>(kv.Value);
+                if (ps == null) { GD.PushWarning($"[Player] cannot load {kv.Value}"); continue; }
+                var inst = ps.Instantiate();
+                int meshes = inst.FindChildren("*", "MeshInstance3D", true, false).Count;
+                inst.Free();
+                GD.Print($"  {kv.Key}: {meshes} meshes");
+                if (meshes > best) { best = meshes; mainKey = kv.Key; }
+            }
+        }
+        if (mainKey == null) { GD.PushWarning("[Player] No character model with meshes found."); return; }
+        GD.Print($"[Player] Character = {mainKey}");
+
+        _model = ResourceLoader.Load<PackedScene>(cands[mainKey]).Instantiate<Node3D>();
+        _visual.AddChild(_model);
+
+        var aps = _model.FindChildren("*", "AnimationPlayer", true, false);
+        if (aps.Count > 0) _ap = (AnimationPlayer)aps[0];
+        else { _ap = new AnimationPlayer { Name = "HeroAnim" }; _model.AddChild(_ap); }
+        if (!_ap.HasAnimationLibrary(""))
+            _ap.AddAnimationLibrary("", new AnimationLibrary());
+        var lib = _ap.GetAnimationLibrary("");
+
+        // dusri files se animation sirf tab lo jab model ki apni animations na hon
+        bool ownAnims = false;
+        foreach (var a in _ap.GetAnimationList()) if (a.ToString() != "RESET") { ownAnims = true; break; }
+        if (!ownAnims)
+        {
+            foreach (var kv in cands)
+            {
+                if (kv.Key == mainKey) continue;
+                var ps = ResourceLoader.Load<PackedScene>(kv.Value);
+                if (ps == null) continue;
+                var inst = ps.Instantiate();
+                foreach (var n in inst.FindChildren("*", "AnimationPlayer", true, false))
+                {
+                    var src = (AnimationPlayer)n;
+                    foreach (var name in src.GetAnimationList())
+                    {
+                        string nm = name.ToString();
+                        if (nm == "RESET") continue;
+                        string l = nm.ToLower();
+                        bool generic = l == "" || l.Contains("mixamo") || l.Contains("take") || l.Contains("default");
+                        string key = generic ? kv.Key : nm;
+                        if (lib.HasAnimation(key)) key = key + "_" + kv.Key;
+                        lib.AddAnimation(key, (Animation)src.GetAnimation(nm).Duplicate());
+                    }
+                }
+                inst.Free();
+            }
+        }
+
+        if (StripRootMotion)
+            foreach (var an in _ap.GetAnimationList())
+                if (an.ToString() != "RESET") StripRoot(_ap.GetAnimation(an));
+
+        FitModel();
+        MapAnimations();
+    }
+
+    // Hips ki X/Z position pehle frame par lock (animation jagah par rahe, body physics se chale)
+    static void StripRoot(Animation a)
+    {
+        for (int t = 0; t < a.GetTrackCount(); t++)
+        {
+            if (a.TrackGetType(t) != Animation.TrackType.Position3D) continue;
+            if (!a.TrackGetPath(t).ToString().EndsWith("Hips")) continue;
+            int n = a.TrackGetKeyCount(t);
+            if (n < 2) continue;
+            var first = a.TrackGetKeyValue(t, 0).AsVector3();
+            for (int k = 1; k < n; k++)
+            {
+                var v = a.TrackGetKeyValue(t, k).AsVector3();
+                a.TrackSetKeyValue(t, k, new Vector3(first.X, v.Y, first.Z));
+            }
+        }
+    }
+
+    void FitModel()
+    {
+        Aabb box = new Aabb();
+        bool first = true;
+        foreach (var n in _model.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)n;
+            if (mi.Mesh == null) continue;
+            var t = Transform3D.Identity;
+            Node p = mi;
+            while (p != null && p != _model) { if (p is Node3D p3) t = p3.Transform * t; p = p.GetParent(); }
+            var a = t * mi.Mesh.GetAabb();
+            box = first ? a : box.Merge(a);
+            first = false;
+        }
+        if (first) return;
+        float s = box.Size.Y > 0.01f ? PlayerHeight / box.Size.Y : 1f;
+        _model.Scale = Vector3.One * s;
+        var c = box.GetCenter();
+        _model.Position = new Vector3(-c.X * s, -box.Position.Y * s, -c.Z * s);
+        GD.Print($"[Player] model height {box.Size.Y:0.00} -> scaled x{s:0.000}");
+    }
+
+    static string Pick(List<string> all, string[] keys, string[] avoid)
+    {
+        string best = null;
+        foreach (var a in all)
+        {
+            string l = a.ToLower();
+            bool ok = false;
+            foreach (var k in keys) if (l.Contains(k)) { ok = true; break; }
+            if (!ok) continue;
+            foreach (var v in avoid) if (l.Contains(v)) { ok = false; break; }
+            if (ok && (best == null || a.Length < best.Length)) best = a;
+        }
+        return best;
+    }
+
+    void MapAnimations()
+    {
+        var all = new List<string>();
+        foreach (var a in _ap.GetAnimationList()) { var s = a.ToString(); if (s != "RESET") all.Add(s); }
+        GD.Print("[Player] animations: " + (all.Count == 0 ? "NONE" : string.Join(", ", all)));
+        var moveAvoid = new[] { "turn", "jump", "back", "left", "right", "strafe", "stop", "start", "combat" };
+        _idle = Pick(all, new[] { "idle", "stand", "breath", "rest" }, new[] { "walk", "run", "combat" });
+        if (_idle == null) _idle = Pick(all, new[] { "idle", "stand", "breath", "rest" }, new[] { "walk", "run" });
+        _walk = Pick(all, new[] { "walk" }, moveAvoid);
+        _run  = Pick(all, new[] { "run", "jog", "sprint" }, moveAvoid);
+        _jump = Pick(all, new[] { "jump", "leap" }, new string[0]);
+        _fall = Pick(all, new[] { "fall" }, new string[0]);
+        if (_idle == null && all.Count > 0) _idle = all[0];
+        if (_run == null) _run = _walk;
+        if (_walk == null) _walk = _run;
+        foreach (var n in new[] { _idle, _walk, _run, _fall })
+            if (n != null) _ap.GetAnimation(n).LoopMode = Animation.LoopModeEnum.Linear;
+        if (_jump != null)
+        {
+            var ja = _ap.GetAnimation(_jump);
+            ja.LoopMode = Animation.LoopModeEnum.None;
+            _jumpSpeed = Mathf.Max(1f, ja.Length / JumpAnimSeconds);
+        }
+        GD.Print($"[Player] idle={_idle} walk={_walk} run={_run} jump={_jump} fall={_fall}");
+    }
+
+    // ------------------------------------------------------------ camera
+    void BuildCamera(Node parent)
+    {
+        _rig = new Node3D { Name = "HeroCamRig", TopLevel = true };
+        _pitchNode = new Node3D { Name = "Pitch", Position = new Vector3(ShoulderX, 0, 0) };
+        _arm = new SpringArm3D
+        {
+            SpringLength = CamDistance,
+            Margin = 0.25f,
+            CollisionMask = 1,
+            Shape = new SphereShape3D { Radius = 0.25f }   // camera patli deewar/pillar ke andar nahi ghusta
+        };
+        _cam = new Camera3D { Fov = 70f, Near = 0.05f, Far = 2000f };
+        _arm.AddChild(_cam);
+        _pitchNode.AddChild(_arm);
+        _rig.AddChild(_pitchNode);
+        parent.AddChild(_rig);
+        _rig.GlobalPosition = _spawn + new Vector3(0, CamHeight, 0);
+        _arm.AddExcludedObject(_body.GetRid());
+        _cam.MakeCurrent();
+    }
+
+    // ------------------------------------------------------------ input (UI ne jo click kha liya wo camera ko nahi chhune dega)
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (!_started) return;
+        if (e is InputEventMouseMotion mm && Input.MouseMode == Input.MouseModeEnum.Captured)
+        {
+            _yaw -= mm.Relative.X * MouseSens;
+            _pitch = Mathf.Clamp(_pitch - mm.Relative.Y * MouseSens, -1.2f, 0.5f);
+        }
+        else if (e is InputEventMouseButton mb && mb.Pressed)
+        {
+            bool cap = Input.MouseMode == Input.MouseModeEnum.Captured;
+            if (cap && mb.ButtonIndex == MouseButton.WheelUp) _arm.SpringLength = Mathf.Clamp(_arm.SpringLength - 0.3f, 1.2f, 8f);
+            else if (cap && mb.ButtonIndex == MouseButton.WheelDown) _arm.SpringLength = Mathf.Clamp(_arm.SpringLength + 0.3f, 1.2f, 8f);
+            else if (mb.ButtonIndex == MouseButton.Left && !cap) Input.MouseMode = Input.MouseModeEnum.Captured;
+        }
+        else if (e is InputEventKey k && k.Pressed && !k.Echo && k.Keycode == Key.Escape)
+        {
+            Input.MouseMode = Input.MouseMode == Input.MouseModeEnum.Captured
+                ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+        }
+    }
+
+    // ------------------------------------------------------------ movement
+    public override void _PhysicsProcess(double delta)
+    {
+        if (!_started) return;
+        float d = (float)delta;
+
+        if (_groundPending)
+        {
+            _pendT += d;
+            if (_pendT > 0.5f)
+            {
+                _pendT = 0;
+                var g = FindGround(_spawn.X, _spawn.Z);
+                if (g.HasValue)
+                {
+                    _spawn = g.Value + Vector3.Up * 0.2f;
+                    _body.GlobalPosition = _spawn;
+                    _body.Velocity = Vector3.Zero;
+                    _groundPending = false;
+                    GD.Print($"[Player] ground mil gaya, spawn {_spawn}");
+                }
+            }
+            return;
+        }
+
+        var v = _body.Velocity;
+        bool floor = _body.IsOnFloor();
+        if (floor && v.Y <= 0f) _jumpFlag = false;
+        if (floor) { _coyote = CoyoteTime; _airT = 0f; }
+        else { _coyote -= d; _airT += d; }
+
+        if (!floor) v.Y -= Gravity * d;
+        else if (v.Y < 0) v.Y = 0;
+
+        float x = (Input.IsPhysicalKeyPressed(Key.D) ? 1 : 0) - (Input.IsPhysicalKeyPressed(Key.A) ? 1 : 0);
+        float z = (Input.IsPhysicalKeyPressed(Key.S) ? 1 : 0) - (Input.IsPhysicalKeyPressed(Key.W) ? 1 : 0);
+        var dir = new Basis(Vector3.Up, _yaw) * new Vector3(x, 0, z);
+        if (dir.LengthSquared() > 1f) dir = dir.Normalized();
+
+        float spd = Input.IsPhysicalKeyPressed(Key.Shift) ? SprintSpeed
+                  : Input.IsPhysicalKeyPressed(Key.Ctrl) ? WalkSpeed : RunSpeed;
+        float acc = floor ? 45f : 12f;
+        v.X = Mathf.MoveToward(v.X, dir.X * spd, acc * d);
+        v.Z = Mathf.MoveToward(v.Z, dir.Z * spd, acc * d);
+
+        bool jh = Input.IsPhysicalKeyPressed(Key.Space);
+        if (jh && !_jumpHeld) _jumpBuf = JumpBuffer;
+        _jumpHeld = jh;
+        if (_jumpBuf > 0f && _coyote > 0f)
+        {
+            v.Y = JumpVelocity;
+            _justJumped = true; _jumpFlag = true;
+            _jumpBuf = 0f; _coyote = 0f;
+        }
+        if (_jumpBuf > 0f) _jumpBuf -= d;
+
+        _body.Velocity = v;
+        _body.MoveAndSlide();
+
+        if (dir.LengthSquared() > 0.01f)
+        {
+            float target = Mathf.Atan2(dir.X, dir.Z) + Mathf.DegToRad(ModelYawOffsetDeg);
+            float yawNow = Mathf.LerpAngle(_visual.Rotation.Y, target, 1f - Mathf.Exp(-14f * d));
+            _visual.Rotation = new Vector3(0, yawNow, 0);
+        }
+
+        // spawn ki height ke hisab se (terrain y~47 par ha, purana -80 galat tha)
+        if (_body.GlobalPosition.Y < _spawn.Y - 200f) { _body.GlobalPosition = _spawn; _body.Velocity = Vector3.Zero; }
+    }
+
+    public override void _Process(double delta)
+    {
+        if (!_started) return;
+        float d = (float)delta;
+        var target = _body.GlobalPosition + new Vector3(0, CamHeight, 0);
+        _rig.GlobalPosition = _rig.GlobalPosition.Lerp(target, 1f - Mathf.Exp(-20f * d));
+        _rig.Rotation = new Vector3(0, _yaw, 0);
+        _pitchNode.Rotation = new Vector3(_pitch, 0, 0);
+        UpdateAnim();
+    }
+
+    void PlayAnim(string name, float speed)
+    {
+        if (name == null) return;
+        if (_cur != name) { _ap.Play(name, 0.2); _cur = name; }
+        _ap.SpeedScale = speed;
+    }
+
+    void UpdateAnim()
+    {
+        if (_ap == null) return;
+        if (_justJumped) { _cur = ""; _justJumped = false; }
+        bool floor = _body.IsOnFloor();
+        if (!floor)
+        {
+            // chhote step/dhalan par 0.15s tak air animation nahi (flicker band)
+            if (_airT > 0.15f || _jumpFlag)
+            {
+                if (_jump != null && (_jumpFlag || _fall == null || _body.Velocity.Y > -2f)) PlayAnim(_jump, _jumpSpeed);
+                else if (_fall != null) PlayAnim(_fall, 1f);
+            }
+            return;
+        }
+        float sp = new Vector2(_body.Velocity.X, _body.Velocity.Z).Length();
+        if (sp > 0.3f)
+        {
+            if (sp > WalkSpeed * 1.3f && _run != null) PlayAnim(_run, Mathf.Clamp(sp / RunSpeed, 0.7f, 1.6f));
+            else if (_walk != null) PlayAnim(_walk, Mathf.Clamp(sp / WalkSpeed, 0.6f, 1.5f));
+        }
+        else PlayAnim(_idle, 1f);
+    }
+}
+
+======================================================================
+FILE: scripts\Player\PlayerController.cs
+======================================================================
+(size: 3191 bytes)
+using Godot;
+
+public partial class PlayerController : CharacterBody3D
+{
+    [Export] public float WalkSpeed = 5f;
+    [Export] public float SprintSpeed = 9f;
+    [Export] public float JumpVelocity = 6.5f;
+    [Export] public float Gravity = 20f;
+    [Export] public float MouseSensitivity = 0.0025f;
+
+    public Vector3 SpawnPoint = Vector3.Zero;
+    public float FallLimitY = -1000f;
+    public bool Fly = false;
+
+    private Camera3D _cam;
+    private float _pitch;
+
+    public override void _Ready()
+    {
+        var capsule = new CapsuleShape3D { Radius = 0.4f, Height = 1.8f };
+        AddChild(new CollisionShape3D { Shape = capsule, Position = new Vector3(0, 0.9f, 0) });
+
+        _cam = new Camera3D { Position = new Vector3(0, 1.65f, 0), Near = 0.05f, Far = 10000f };
+        AddChild(_cam);
+        _cam.Current = true;
+
+        FloorMaxAngle = Mathf.DegToRad(55f);
+        FloorSnapLength = 0.4f;
+        Input.MouseMode = Input.MouseModeEnum.Captured;
+    }
+
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (e is InputEventMouseMotion mm && Input.MouseMode == Input.MouseModeEnum.Captured)
+        {
+            RotateY(-mm.Relative.X * MouseSensitivity);
+            _pitch = Mathf.Clamp(_pitch - mm.Relative.Y * MouseSensitivity, -1.5f, 1.5f);
+            _cam.Rotation = new Vector3(_pitch, 0, 0);
+        }
+        else if (e is InputEventMouseButton mb && mb.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured)
+        {
+            Input.MouseMode = Input.MouseModeEnum.Captured;
+        }
+        else if (e is InputEventKey k && k.Pressed && !k.Echo)
+        {
+            if (k.Keycode == Key.Escape) Input.MouseMode = Input.MouseModeEnum.Visible;
+            else if (k.Keycode == Key.F) { Fly = !Fly; Velocity = Vector3.Zero; GD.Print("Fly = ", Fly); }
+        }
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        float dt = (float)delta;
+
+        if (GlobalPosition.Y < FallLimitY)
+        {
+            GlobalPosition = SpawnPoint;
+            Velocity = Vector3.Zero;
+        }
+
+        Vector3 input = Vector3.Zero;
+        if (Input.IsKeyPressed(Key.W)) input.Z -= 1;
+        if (Input.IsKeyPressed(Key.S)) input.Z += 1;
+        if (Input.IsKeyPressed(Key.A)) input.X -= 1;
+        if (Input.IsKeyPressed(Key.D)) input.X += 1;
+
+        Vector3 dir = (GlobalTransform.Basis * input);
+        dir.Y = 0;
+        if (dir.LengthSquared() > 0) dir = dir.Normalized();
+
+        float speed = Input.IsKeyPressed(Key.Shift) ? SprintSpeed : WalkSpeed;
+        Vector3 v = Velocity;
+
+        if (Fly)
+        {
+            speed *= 3f;
+            float up = 0;
+            if (Input.IsKeyPressed(Key.E) || Input.IsKeyPressed(Key.Space)) up += 1;
+            if (Input.IsKeyPressed(Key.Q) || Input.IsKeyPressed(Key.Ctrl)) up -= 1;
+            v = dir * speed + Vector3.Up * up * speed;
+        }
+        else
+        {
+            v.X = dir.X * speed;
+            v.Z = dir.Z * speed;
+            if (!IsOnFloor()) v.Y -= Gravity * dt;
+            else if (Input.IsKeyPressed(Key.Space)) v.Y = JumpVelocity;
+            else v.Y = Mathf.Min(v.Y, 0f);
+        }
+
+        Velocity = v;
+        MoveAndSlide();
+    }
+}
+
+======================================================================
+FILE: scripts\Player\FreeCamera.cs
+======================================================================
+(size: 2080 bytes)
+
+======================================================================
+FILE: scripts\World\CompanionKnight.cs
+======================================================================
+(size: 8919 bytes)
+using Godot;
+using System.Collections.Generic;
+
+// Sathi knight: body + Sword (right hand) + Shield (left hand).
+// Abhi sirf world mein add hota hai. Orders/follow logic baad mein.
+public partial class CompanionKnight : Node3D
+{
+    const string Pack = "res://assets/knight_gear/";
+
+    // Pehla maujood path use hoga
+    static readonly string[] BodyPaths = {
+        "res://assets/kingdom/knights/knight-paladin-fixed.tscn",
+        "res://assets/player/knight.glb",
+        "res://assets/shared/knight.glb",
+    };
+
+    // ---- Tweak yahan (agar sword/shield ulta ya tirchha lage) ----
+    static readonly Vector3 SwordRotDeg  = new Vector3(0, 0, 0);
+    static readonly Vector3 SwordOffset  = new Vector3(0, 0, 0);
+    static readonly Vector3 ShieldRotDeg = new Vector3(0, 90, 0);
+    static readonly Vector3 ShieldOffset = new Vector3(0, 0, 0);
+    const float SwordLength  = 1.0f;   // meter
+    const float ShieldSize   = 0.65f;  // meter
+    const float BodyScale    = 1.0f;
+    static readonly Vector3 SpawnOffset = new Vector3(2f, 0f, 0f);
+
+    public bool AutoPlace;
+    int _frames;
+    bool _placed;
+
+    public static void Spawn(Node parent)
+    {
+        // Agar editor se place karke save ho chuka hai to auto-spawn nahi
+        if (FileAccess.FileExists("res://world_edits.json") && FileAccess.GetFileAsString("res://world_edits.json").Contains("knight_companion.tscn")) return;
+        var k = new CompanionKnight { Name = "KnightCompanion", AutoPlace = true };
+        parent.AddChild(k);
+    }
+
+    public override void _Ready()
+    {
+        AddToGroup("companion");
+        BuildBody();
+    }
+
+    void BuildBody()
+    {
+        Node3D body = null;
+        foreach (var p in BodyPaths)
+        {
+            if (!ResourceLoader.Exists(p)) continue;
+            var ps = GD.Load<PackedScene>(p);
+            if (ps == null) continue;
+            body = ps.Instantiate() as Node3D;
+            if (body != null) { GD.Print("[Companion] body: " + p); break; }
+        }
+        if (body == null) { GD.PushWarning("[Companion] knight body nahi mila"); return; }
+        body.Scale = Vector3.One * BodyScale;
+        AddChild(body);
+
+        var skel = FindFirst<Skeleton3D>(body);
+        if (skel == null)
+        {
+            GD.PushWarning("[Companion] Skeleton3D nahi mila, gear body par rakha");
+            AddGearFree(body);
+        }
+        else
+        {
+            var rb = FindBone(skel, true);
+            var lb = FindBone(skel, false);
+            GD.Print("[Companion] right bone=" + rb + " left bone=" + lb);
+            if (rb != null)
+                Attach(skel, rb, MakeGear("Sword.Asset/Sword.obj", "Sword.Asset/Sword.png", SwordLength), SwordRotDeg, SwordOffset);
+            if (lb != null)
+                Attach(skel, lb, MakeGear("Shield.Asset/Shield.obj", "Shield.Asset/Shield.png", ShieldSize), ShieldRotDeg, ShieldOffset);
+        }
+
+        PlayIdle(body);
+    }
+
+    void AddGearFree(Node3D body)
+    {
+        var s = MakeGear("Sword.Asset/Sword.obj", "Sword.Asset/Sword.png", SwordLength);
+        if (s != null) { s.Position = new Vector3(0.4f, 1.0f, 0.2f); body.AddChild(s); }
+        var sh = MakeGear("Shield.Asset/Shield.obj", "Shield.Asset/Shield.png", ShieldSize);
+        if (sh != null) { sh.Position = new Vector3(-0.4f, 1.1f, 0.2f); body.AddChild(sh); }
+    }
+
+    void Attach(Skeleton3D skel, string bone, Node3D gear, Vector3 rotDeg, Vector3 off)
+    {
+        if (gear == null) return;
+        var att = new BoneAttachment3D { BoneName = bone };
+        skel.AddChild(att);
+        gear.RotationDegrees = rotDeg;
+        gear.Position = off;
+        att.AddChild(gear);
+    }
+
+    // Mesh/scene load, texture lagao, size nap kar scale karo
+    Node3D MakeGear(string rel, string texRel, float targetSize)
+    {
+        string path = Pack + rel;
+        if (!ResourceLoader.Exists(path)) { GD.PushWarning("[Companion] missing " + path); return null; }
+        var res = GD.Load(path);
+        Node3D inner;
+        if (res is PackedScene ps) inner = ps.Instantiate() as Node3D;
+        else if (res is Mesh m) inner = new MeshInstance3D { Mesh = m };
+        else return null;
+        if (inner == null) return null;
+
+        var holder = new Node3D { Name = "Gear" };
+        holder.AddChild(inner);
+
+        StandardMaterial3D mat = new StandardMaterial3D();
+        string tp = Pack + texRel;
+        if (ResourceLoader.Exists(tp)) mat.AlbedoTexture = GD.Load<Texture2D>(tp);
+        mat.Roughness = 0.7f;
+
+        bool has = false; Aabb box = new Aabb();
+        foreach (var mi in AllMeshes(inner))
+        {
+            mi.MaterialOverride = mat;
+            var a = mi.GlobalTransform * mi.GetAabb();
+            // inner abhi tree mein nahi, is liye local transform chain se
+            a = LocalAabb(mi, holder);
+            box = has ? box.Merge(a) : a; has = true;
+        }
+        if (has)
+        {
+            float longest = Mathf.Max(box.Size.X, Mathf.Max(box.Size.Y, box.Size.Z));
+            float sc = longest > 0.0001f ? targetSize / longest : 1f;
+            inner.Scale *= sc;
+            inner.Position = -(box.Position + box.Size * 0.5f) * sc;
+        }
+        return holder;
+    }
+
+    static Aabb LocalAabb(MeshInstance3D mi, Node3D upTo)
+    {
+        Transform3D t = Transform3D.Identity;
+        Node n = mi;
+        while (n != null && n != upTo)
+        {
+            if (n is Node3D n3) t = n3.Transform * t;
+            n = n.GetParent();
+        }
+        return t * mi.GetAabb();
+    }
+
+    static IEnumerable<MeshInstance3D> AllMeshes(Node n)
+    {
+        if (n is MeshInstance3D mi) yield return mi;
+        foreach (var c in n.GetChildren())
+            foreach (var x in AllMeshes(c)) yield return x;
+    }
+
+    static T FindFirst<T>(Node n) where T : Node
+    {
+        if (n is T t) return t;
+        foreach (var c in n.GetChildren())
+        {
+            var r = FindFirst<T>(c);
+            if (r != null) return r;
+        }
+        return null;
+    }
+
+    static string FindBone(Skeleton3D s, bool right)
+    {
+        string best = null;
+        for (int i = 0; i < s.GetBoneCount(); i++)
+        {
+            string n = s.GetBoneName(i);
+            string l = n.ToLowerInvariant();
+            if (!l.Contains("hand")) continue;
+            if (l.Contains("finger") || l.Contains("thumb") || l.Contains("index") ||
+                l.Contains("middle") || l.Contains("ring") || l.Contains("pinky")) continue;
+            bool isR = l.Contains("right") || l.EndsWith(".r") || l.EndsWith("_r") || l.Contains("hand_r") || l.Contains("r_hand");
+            bool isL = l.Contains("left")  || l.EndsWith(".l") || l.EndsWith("_l") || l.Contains("hand_l") || l.Contains("l_hand");
+            if (right && isR) { if (l.Contains("slot")) return n; best ??= n; }
+            if (!right && isL) { if (l.Contains("slot")) return n; best ??= n; }
+        }
+        return best;
+    }
+
+    void PlayIdle(Node body)
+    {
+        var ap = FindFirst<AnimationPlayer>(body);
+        if (ap == null) { GD.Print("[Companion] AnimationPlayer nahi"); return; }
+        string pick = null;
+        foreach (var a in ap.GetAnimationList())
+            if (a.ToString().ToLowerInvariant().Contains("idle")) { pick = a.ToString(); break; }
+        if (pick == null) { GD.Print("[Companion] idle nahi mila. anims: " + string.Join(", ", ap.GetAnimationList())); return; }
+        ap.GetAnimation(pick).LoopMode = Animation.LoopModeEnum.Linear;
+        ap.Play(pick);
+        GD.Print("[Companion] anim: " + pick);
+    }
+
+    // Player ke qareeb rakho, phir zameen par snap
+    public override void _PhysicsProcess(double delta)
+    {
+        if (!AutoPlace) { SetPhysicsProcess(false); return; }
+        _frames++;
+        if (!_placed)
+        {
+            var player = GetTree().Root.FindChild("ThirdPersonPlayer", true, false) as Node3D
+                      ?? GetTree().Root.FindChild("Player", true, false) as Node3D
+                      ?? GetTree().Root.FindChild("PlayerController", true, false) as Node3D;
+            if (player != null || _frames > 120)
+            {
+                GlobalPosition = (player != null ? player.GlobalPosition : Vector3.Zero) + SpawnOffset;
+                _placed = true;
+                _frames = 0;
+            }
+            return;
+        }
+        if (_frames < 3) return;
+
+        var space = GetWorld3D().DirectSpaceState;
+        var from = GlobalPosition + Vector3.Up * 5f;
+        var to   = GlobalPosition + Vector3.Down * 60f;
+        var hit  = space.IntersectRay(PhysicsRayQueryParameters3D.Create(from, to));
+        if (hit.Count > 0)
+            GlobalPosition = (Vector3)hit["position"];
+        SetPhysicsProcess(false);
+    }
+}
+
+
+
+
+
+======================================================================
+FILE: scripts\World\HorseMount.cs
+======================================================================
+(size: 21010 bytes)
+using Godot;
+
+// change1 (horse step 2) - Warhorse vehicle: H = ride / dismount, WASD move, Shift gallop
+public partial class HorseMount : Node
+{
+    // >>> EDIT THESE <<<
+    public string ModelPath = "res://assets/vehicles/warhorse/Warhorse_Lite/Warhorse_Lite.glb";
+    public float HorseHeight = 2.4f;          // horse (sar tak) is height tak scale hoga
+    const float ModelYawOffsetDeg = 0f;      // 180 karo agar horse ulta chalta hai
+    const float RiderY = 0.85f;               // hero ke pair ki height horse origin se (floating/sinking ho to badlo)
+    public float WalkSpeed = 6f;
+    public float GallopSpeed = 15f;           // Shift
+    const float MountRange = 3.5f;
+    const float Gravity = 22f;
+    public Vector3 SpawnOffset = new Vector3(3f, 0f, -4f);   // hero ke start point se
+
+    CharacterBody3D _horse, _hero;
+    Node3D _visual, _model, _rig;
+    Node _tpp;
+    Label _hint;
+    AnimationPlayer _ap;
+    string _idle, _walk, _run, _cur = "";
+    bool _mounted, _hDown;
+    uint _heroLayer, _heroMask;
+    float _bobT;
+
+    public override async void _Ready()
+    {
+        BuildHud();
+        for (int i = 0; i < 80 && _hero == null; i++)
+        {
+            await ToSignal(GetTree().CreateTimer(0.5), SceneTreeTimer.SignalName.Timeout);
+            _hero = GetTree().Root.FindChild("HeroBody", true, false) as CharacterBody3D;
+        }
+        if (_hero == null) { GD.PushWarning("[Horse] HeroBody nahi mila"); return; } _origin = _hero.GlobalPosition;
+        await ToSignal(GetTree().CreateTimer(1.5 + SpawnDelay), SceneTreeTimer.SignalName.Timeout);
+        _tpp = GetTree().Root.GetNodeOrNull("ThirdPersonPlayer");
+        SpawnHorse();
+    }
+
+    void BuildHud()
+    {
+        var layer = new CanvasLayer { Layer = 50 };
+        _hint = new Label { HorizontalAlignment = HorizontalAlignment.Center, CustomMinimumSize = new Vector2(500, 0) };
+        _hint.AddThemeColorOverride("font_color", Colors.White);
+        _hint.AddThemeColorOverride("font_outline_color", Colors.Black);
+        _hint.AddThemeConstantOverride("outline_size", 8);
+        _hint.AddThemeFontSizeOverride("font_size", 22);
+        layer.AddChild(_hint);
+        AddChild(layer);
+    }
+
+    // ------------------------------------------------------------ spawn
+    Vector3? Ground(Vector3 p)
+    {
+        var space = _hero.GetWorld3D().DirectSpaceState;
+        var q = PhysicsRayQueryParameters3D.Create(new Vector3(p.X, p.Y + 40f, p.Z), new Vector3(p.X, p.Y - 100f, p.Z));
+        q.Exclude = new Godot.Collections.Array<Rid> { _hero.GetRid() };
+        var hit = space.IntersectRay(q);
+        if (hit.Count > 0) return (Vector3)hit["position"];
+        return null;
+    }
+
+    void SpawnHorse()
+    {
+        Vector3 p = _origin + SpawnOffset;
+        var g = Ground(p);
+        p = g.HasValue ? g.Value + Vector3.Up * 0.3f : p + Vector3.Up * 0.5f;
+
+        _horse = new CharacterBody3D { Name = "HorseBody", FloorSnapLength = 0.4f, FloorMaxAngle = Mathf.DegToRad(55f) };
+        _horse.AddChild(new CollisionShape3D
+        {
+            Position = new Vector3(0, HorseHeight * 0.4f, 0),
+            Shape = new BoxShape3D { Size = new Vector3(0.9f, HorseHeight * 0.8f, 2.2f) }
+        });
+        _visual = new Node3D { Name = "Visual" };
+        _horse.AddChild(_visual);
+        (GetTree().CurrentScene ?? GetTree().Root).AddChild(_horse);
+        _horse.GlobalPosition = p;
+
+        BuildModel();
+        DumpHorse(); GD.Print($"[Horse] spawned at {p}");
+    }
+
+    Node3D LoadModel()
+    {
+        if (ResourceLoader.Exists(ModelPath))
+        {
+            var ps = ResourceLoader.Load<PackedScene>(ModelPath);
+            if (ps != null) return ps.Instantiate<Node3D>();
+        }
+        string abs = ProjectSettings.GlobalizePath(ModelPath);
+        if (System.IO.File.Exists(abs))
+        {
+            var doc = new GltfDocument();
+            var st = new GltfState();
+            if (doc.AppendFromFile(abs, st) == Error.Ok) return doc.GenerateScene(st) as Node3D;
+        }
+        return null;
+    }
+
+    void BuildModel()
+    {
+        _model = LoadModel();
+        if (_model == null)
+        {
+            GD.PushWarning("[Horse] model load nahi hua - box use kar raha hun");
+            var mi = new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.8f, 1.6f, 2.0f) }, Position = new Vector3(0, 0.8f, 0) };
+            _visual.AddChild(mi);
+            return;
+        }
+        _visual.AddChild(_model);
+
+        Aabb box = new Aabb();
+        bool first = true;
+        foreach (var n in _model.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)n;
+            if (mi.Mesh == null) continue;
+            var t = Transform3D.Identity;
+            Node p = mi;
+            while (p != null && p != _model) { if (p is Node3D p3) t = p3.Transform * t; p = p.GetParent(); }
+            var a = t * mi.Mesh.GetAabb();
+            box = first ? a : box.Merge(a);
+            first = false;
+        }
+        if (!first)
+        {
+            float s = box.Size.Y > 0.01f ? HorseHeight / box.Size.Y : 1f;
+            _model.Scale = Vector3.One * s;
+            var c = box.GetCenter();
+            _model.Position = new Vector3(-c.X * s, -box.Position.Y * s, -c.Z * s);
+            GD.Print($"[Horse] model height {box.Size.Y:0.00} -> x{s:0.000}");
+        }
+        _model.Rotation = new Vector3(0, Mathf.DegToRad(ModelYawOffsetDeg), 0);
+
+        var aps = _model.FindChildren("*", "AnimationPlayer", true, false);
+        if (aps.Count > 0)
+        {
+            _ap = (AnimationPlayer)aps[0];
+            _idle = Find("idle", "stand");
+            _walk = Find("walk");
+            _run = Find("gallop", "run", "canter", "trot") ?? _walk;
+            foreach (var n in new[] { _idle, _walk, _run })
+                if (n != null) _ap.GetAnimation(n).LoopMode = Animation.LoopModeEnum.Linear;
+            GD.Print($"[Horse] anims idle={_idle} walk={_walk} run={_run}");
+        }
+        else GD.Print("[Horse] model me animation nahi - halka bounce use hoga");
+    }
+
+    string Find(params string[] keys)
+    {
+        foreach (var a in _ap.GetAnimationList())
+        {
+            string l = a.ToString().ToLower();
+            foreach (var k in keys) if (l.Contains(k)) return a.ToString();
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------ mount / dismount
+    void Mount()
+    {
+        _mounted = true; Active = this;
+        _rig = GetTree().Root.FindChild("HeroCamRig", true, false) as Node3D;
+        if (_rig != null)
+        {
+            var arms = _rig.FindChildren("*", "SpringArm3D", true, false);
+            if (arms.Count > 0) ((SpringArm3D)arms[0]).AddExcludedObject(_horse.GetRid());
+        }
+        _heroLayer = _hero.CollisionLayer;
+        _heroMask = _hero.CollisionMask;
+        _hero.CollisionLayer = 0;
+        _hero.CollisionMask = 0;
+        _tpp?.SetPhysicsProcess(false);
+        _hopping = true; _hopT = 0f; _hopFrom = _hero.GlobalPosition; _sockInit = false; GD.Print("[Horse] mounted"); SetupSit();
+    }
+
+    // ------------------------------------------------------------ baithne ki pose
+    // >>> EDIT THESE <<<
+    const float ThighPitch = 75f;   // ran aage (zyada = zyada uthi hui)
+    const float Splay = 18f;        // taangein bahar ki taraf
+    const float KneeBend = 80f;     // ghutne neeche ki taraf mudte hain
+
+    Skeleton3D _sk;
+    Node3D _vis;
+    AnimationPlayer _hap;
+    Animation _origIdle;
+    static readonly string[] LegBones = { "LeftUpLeg", "LeftLeg", "LeftFoot", "LeftToeBase", "RightUpLeg", "RightLeg", "RightFoot", "RightToeBase" };
+
+    void SetupSit()
+    {
+        _vis = _hero.GetNodeOrNull<Node3D>("Visual");
+        if (_vis == null) return;
+        var sks = _vis.FindChildren("*", "Skeleton3D", true, false);
+        var aps = _vis.FindChildren("*", "AnimationPlayer", true, false);
+        if (sks.Count == 0 || aps.Count == 0) return;
+        _sk = (Skeleton3D)sks[0];
+        _hap = (AnimationPlayer)aps[0];
+
+        // idle animation ki taang wali tracks hata do taake animation hamari pose ko overwrite na kare
+        var lib = _hap.GetAnimationLibrary("");
+        if (lib == null || !lib.HasAnimation("idle")) return;
+        _origIdle = lib.GetAnimation("idle");
+        var dup = (Animation)_origIdle.Duplicate();
+        for (int i = dup.GetTrackCount() - 1; i >= 0; i--)
+        {
+            string p = dup.TrackGetPath(i).ToString();
+            string b = p.Substring(p.LastIndexOf(':') + 1);
+            if (System.Array.IndexOf(LegBones, b) >= 0) dup.RemoveTrack(i);
+        }
+        dup.LoopMode = Animation.LoopModeEnum.Linear;
+        _hap.Stop();
+        lib.RemoveAnimation("idle");
+        lib.AddAnimation("idle", dup);
+        _hap.Play("idle");
+    }
+
+    void EndSit()
+    {
+        if (_hap != null && _origIdle != null)
+        {
+            var lib = _hap.GetAnimationLibrary("");
+            _hap.Stop();
+            if (lib.HasAnimation("idle")) lib.RemoveAnimation("idle");
+            lib.AddAnimation("idle", _origIdle);
+            _hap.Play("idle");
+        }
+        if (_sk != null)
+            foreach (var b in LegBones) { int i = _sk.FindBone(b); if (i >= 0) _sk.ResetBonePose(i); }
+        _origIdle = null;
+    }
+
+    Basis Rot(Vector3 localAxis, float deg)
+    {
+        var vb = _vis.GlobalTransform.Basis.Orthonormalized();
+        var sbi = _sk.GlobalTransform.Basis.Orthonormalized().Inverse();
+        var ax = (sbi * vb * localAxis).Normalized();
+        return new Basis(ax, Mathf.DegToRad(deg));
+    }
+
+    void SitBone(string bone, Basis r)
+    {
+        int i = _sk.FindBone(bone);
+        if (i < 0) return;
+        int p = _sk.GetBoneParent(i);
+        var pg = _sk.GetBoneGlobalPose(p).Basis.Orthonormalized();
+        var lr = _sk.GetBoneRest(i).Basis.Orthonormalized();
+        var nl = pg.Inverse() * r * pg * lr;
+        _sk.SetBonePoseRotation(i, nl.GetRotationQuaternion());
+    }
+
+    void ApplySit()
+    {
+        if (_sk == null || _vis == null) return;
+        var X = new Vector3(1, 0, 0);
+        var Z = new Vector3(0, 0, 1);
+        SitBone("LeftUpLeg", Rot(X, -ThighPitch) * Rot(Z, Splay));
+        SitBone("RightUpLeg", Rot(X, -ThighPitch) * Rot(Z, -Splay));
+        _sk.ForceUpdateAllBoneTransforms();
+        SitBone("LeftLeg", Rot(X, KneeBend));
+        SitBone("RightLeg", Rot(X, KneeBend));
+        _sk.ForceUpdateAllBoneTransforms();
+    }
+
+    // ------------------------------------------------------------ gait (procedural)
+    float _bobY, _riderLean, _lastYaw, _roll, _pitchSm;
+
+    void Gait(float d, float sp)
+    {
+        float k = Mathf.Clamp(sp / GallopSpeed, 0f, 1f);
+        bool moving = sp > 0.3f;
+        _bobT += d * (moving ? Mathf.Lerp(7f, 15f, k) : 1.2f);
+        float amp = moving ? Mathf.Lerp(0.035f, 0.13f, k) : 0.006f;
+        _bobY = Mathf.Abs(Mathf.Sin(_bobT)) * amp;
+
+        float yawRate = Mathf.AngleDifference(_lastYaw, _horse.Rotation.Y) / Mathf.Max(d, 0.0001f);
+        _lastYaw = _horse.Rotation.Y;
+        float rollT = Mathf.Clamp(-yawRate * 0.05f * k, -0.18f, 0.18f);
+        _roll = Mathf.Lerp(_roll, rollT, 1f - Mathf.Exp(-6f * d));
+
+        float lean = Mathf.Lerp(0f, 0.12f, k);
+        float rock = Mathf.Sin(_bobT) * (moving ? Mathf.Lerp(0.015f, 0.05f, k) : 0.004f);
+        _pitchSm = Mathf.Lerp(_pitchSm, lean + rock, 1f - Mathf.Exp(-10f * d));
+
+        _visual.Position = new Vector3(0, _bobY, 0);
+        _visual.Rotation = new Vector3(_pitchSm, 0, _roll);
+        _riderLean = _mounted ? Mathf.Lerp(_riderLean, k * 0.14f, 1f - Mathf.Exp(-5f * d)) : 0f;
+    }
+
+    void DumpHorse()
+    {
+        if (_model == null) return;
+        var sb = new System.Text.StringBuilder();
+        foreach (var n in _model.FindChildren("*", "Skeleton3D", true, false))
+        {
+            var sk = (Skeleton3D)n;
+            sb.AppendLine("SKELETON " + sk.Name + " bones=" + sk.GetBoneCount());
+            for (int i = 0; i < sk.GetBoneCount(); i++)
+                sb.AppendLine(i + " " + sk.GetBoneName(i) + " parent=" + sk.GetBoneParent(i));
+        }
+        foreach (var a in _model.FindChildren("*", "AnimationPlayer", true, false))
+            foreach (var an in ((AnimationPlayer)a).GetAnimationList()) sb.AppendLine("ANIM " + an);
+        sb.AppendLine("done");
+        System.IO.File.WriteAllText(ProjectSettings.GlobalizePath("res://horse_bones.txt"), sb.ToString());
+    }
+
+    // ------------------------------------------------------------ rear + saddle sync + hop
+    float _rearT;
+    string _rear;
+    bool _rDown;
+    Skeleton3D _hsk;
+    int _sock = -1;
+    Vector3 _sockBase;
+    bool _sockInit;
+    bool _hopping, _dismounting;
+    float _hopT, _disT;
+    Vector3 _hopFrom, _disFrom, _disTo;
+
+    void TryRear()
+    {
+        bool r = Input.IsPhysicalKeyPressed(Key.R);
+        bool press = r && !_rDown;
+        _rDown = r;
+        if (!press || _rearT > 0f || _ap == null) return;
+        if (_rear == null) _rear = Find("rear");
+        if (_rear == null) return;
+        _rearT = (float)_ap.GetAnimation(_rear).Length;
+        _cur = "";
+    }
+
+    // saddle_socket bone ki halka-halka hilti position (walk/canter ke saath rider bhi hile)
+    Vector3 SaddleDelta(float d)
+    {
+        if (_hsk == null && _model != null)
+        {
+            var l = _model.FindChildren("*", "Skeleton3D", true, false);
+            if (l.Count > 0) { _hsk = (Skeleton3D)l[0]; _sock = _hsk.FindBone("saddle_socket"); }
+        }
+        if (_hsk == null || _sock < 0) return Vector3.Zero;
+        var world = _hsk.GlobalTransform * _hsk.GetBoneGlobalPose(_sock).Origin;
+        var local = _horse.ToLocal(world);
+        if (!_sockInit) { _sockBase = local; _sockInit = true; }
+        _sockBase = _sockBase.Lerp(local, 1f - Mathf.Exp(-0.6f * d));
+        return _horse.GlobalTransform.Basis * (local - _sockBase);
+    }
+
+    Vector3 RiderPos(float d)
+    {
+        Vector3 seat = _horse.GlobalPosition + Vector3.Up * (RiderY * HorseHeight / 2.4f) + SaddleDelta(d);
+        if (_dismounting)
+        {
+            _disT += d / 0.55f;
+            float t = Mathf.Clamp(_disT, 0f, 1f);
+            float e = 1f - (1f - t) * (1f - t);
+            var p = _disFrom.Lerp(_disTo, e) + Vector3.Up * Mathf.Sin(Mathf.Pi * t) * 0.7f;
+            if (_disT >= 1f) { _dismounting = false; Dismount(); }
+            return p;
+        }
+        if (_hopping)
+        {
+            _hopT += d / 0.7f;
+            float t = Mathf.Clamp(_hopT, 0f, 1f);
+            float e = t * t * (3f - 2f * t);
+            var p = _hopFrom.Lerp(seat, e) + Vector3.Up * Mathf.Sin(Mathf.Pi * t) * 0.9f;
+            if (_hopT >= 1f) _hopping = false;
+            return p;
+        }
+        return seat;
+    }
+
+    void StartDismount()
+    {
+        _dismounting = true;
+        _disT = 0f;
+        _disFrom = _hero.GlobalPosition;
+        Vector3 p = _horse.GlobalPosition + _horse.GlobalTransform.Basis.X * 2.0f;
+        var g = Ground(p);
+        _disTo = g.HasValue ? g.Value + Vector3.Up * 0.2f : p + Vector3.Up * 0.5f;
+    }
+
+    // ------------------------------------------------------------ multi-horse
+    public string BreedName = "Warhorse";
+    public bool Rideable = true;
+    public float SpawnDelay = 0f;
+    static HorseMount Active;
+    Vector3 _origin;
+
+    void DumpBones()
+    {
+        var vis = _hero.GetNodeOrNull<Node3D>("Visual");
+        if (vis == null) return;
+        var sb = new System.Text.StringBuilder();
+        foreach (var n in vis.FindChildren("*", "Skeleton3D", true, false))
+        {
+            var sk = (Skeleton3D)n;
+            sb.AppendLine("SKELETON " + sk.Name + " bones=" + sk.GetBoneCount());
+            for (int i = 0; i < sk.GetBoneCount(); i++)
+                sb.AppendLine(i + " " + sk.GetBoneName(i) + " parent=" + sk.GetBoneParent(i));
+        }
+        foreach (var a in vis.FindChildren("*", "AnimationPlayer", true, false))
+            foreach (var an in ((AnimationPlayer)a).GetAnimationList()) sb.AppendLine("ANIM " + an);
+        System.IO.File.WriteAllText(ProjectSettings.GlobalizePath("res://knight_bones.txt"), sb.ToString());
+    }
+
+    void Dismount()
+    {
+        _mounted = false; if (Active == this) Active = null;
+        Vector3 p = _horse.GlobalPosition + _horse.GlobalTransform.Basis.X * 2.0f;
+        var g = Ground(p);
+        _hero.GlobalPosition = g.HasValue ? g.Value + Vector3.Up * 0.2f : p + Vector3.Up * 0.5f;
+        _hero.Velocity = Vector3.Zero;
+        _hero.CollisionLayer = _heroLayer;
+        _hero.CollisionMask = _heroMask;
+        _tpp?.SetPhysicsProcess(true);
+        _dismounting = false; _hopping = false; _riderLean = 0f; EndSit(); GD.Print("[Horse] dismounted");
+    }
+
+    // ------------------------------------------------------------ loop
+    public override void _PhysicsProcess(double delta)
+    {
+        if (_horse == null || _hero == null) return;
+        float d = (float)delta;
+
+        bool h = Input.IsPhysicalKeyPressed(Key.F) || Input.IsPhysicalKeyPressed(Key.Enter) || Input.IsPhysicalKeyPressed(Key.KpEnter);
+        bool press = h && !_hDown;
+        _hDown = h;
+
+        if (_horse.GlobalPosition.Y < -80f)
+        {
+            _horse.GlobalPosition = _hero.GlobalPosition + new Vector3(2, 2, 0);
+            _horse.Velocity = Vector3.Zero;
+        }
+
+        var v = _horse.Velocity;
+        if (!_horse.IsOnFloor()) v.Y -= Gravity * d; else if (v.Y < 0) v.Y = 0;
+
+        if (!_mounted)
+        {
+            v.X = Mathf.MoveToward(v.X, 0, 30f * d);
+            v.Z = Mathf.MoveToward(v.Z, 0, 30f * d);
+            _horse.Velocity = v;
+            _horse.MoveAndSlide();
+
+            bool near = _hero.GlobalPosition.DistanceTo(_horse.GlobalPosition) < MountRange;
+            _hint.Text = (near && Active == null && Rideable) ? "F / Enter - " + BreedName + " par baitho" : "";
+            if (press && near && Active == null && Rideable) Mount();
+            return;
+        }
+
+        TryRear(); float yaw = _rig != null ? _rig.Rotation.Y : 0f;
+        float x = (Input.IsPhysicalKeyPressed(Key.D) ? 1 : 0) - (Input.IsPhysicalKeyPressed(Key.A) ? 1 : 0);
+        float z = (Input.IsPhysicalKeyPressed(Key.S) ? 1 : 0) - (Input.IsPhysicalKeyPressed(Key.W) ? 1 : 0);
+        var dir = new Basis(Vector3.Up, yaw) * new Vector3(x, 0, z);
+        if (dir.LengthSquared() > 1f) dir = dir.Normalized();
+        float spd = Input.IsPhysicalKeyPressed(Key.Shift) ? GallopSpeed : WalkSpeed; if (_rearT > 0f || _dismounting || _hopping) { dir = Vector3.Zero; }
+        v.X = Mathf.MoveToward(v.X, dir.X * spd, 30f * d);
+        v.Z = Mathf.MoveToward(v.Z, dir.Z * spd, 30f * d);
+        _horse.Velocity = v;
+        _horse.MoveAndSlide();
+
+        if (dir.LengthSquared() > 0.01f)
+        {
+            float target = Mathf.Atan2(dir.X, dir.Z);
+            float now = Mathf.LerpAngle(_horse.Rotation.Y, target, 1f - Mathf.Exp(-8f * d));
+            _horse.Rotation = new Vector3(0, now, 0);
+        }
+
+        // hero ko saddle par rakho (camera usi ko follow karta hai)
+        _hero.GlobalPosition = RiderPos(d);
+        _hero.Velocity = Vector3.Zero;
+        var hv = _hero.GetNodeOrNull<Node3D>("Visual");
+        if (hv != null) hv.Rotation = new Vector3(_riderLean, _horse.Rotation.Y, 0);
+
+        _hint.Text = "WASD chalo  |  Shift tez dauro  |  R rear  |  F / Enter utro";
+        if (press && !_dismounting && !_hopping) StartDismount();
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_horse == null) return;
+        float d = (float)delta;
+        if (_mounted) ApplySit();
+        var size = GetViewport().GetVisibleRect().Size;
+        _hint.Position = new Vector2(size.X * 0.5f - 250f, size.Y - 90f);
+
+        float sp = new Vector2(_horse.Velocity.X, _horse.Velocity.Z).Length();
+        if (_ap != null && _walk != null)
+        {
+            if (_rearT > 0f) _rearT -= d; if (_rear == null) _rear = Find("rear"); string want = (_rearT > 0f && _rear != null) ? _rear : (sp > 0.3f ? (sp > WalkSpeed * 1.3f ? _run : _walk) : _idle); _riderLean = _mounted ? Mathf.Lerp(_riderLean, _rearT > 0f ? -0.35f : (sp > WalkSpeed * 1.3f ? 0.12f : 0f), 1f - Mathf.Exp(-6f * d)) : 0f;
+            if (want != null && want != _cur) { _ap.Play(want, 0.25); _cur = want; }
+            _ap.SpeedScale = (_rearT > 0f) ? 1f : (sp > 0.3f ? (want == _run && _run != _walk ? Mathf.Clamp(sp / 12f, 0.8f, 1.5f) : Mathf.Clamp(sp / WalkSpeed, 0.6f, 1.4f)) : 1f);
+        }
+        else if (_visual != null)
+        {
+            Gait(d, sp);
+            
+        }
+    }
+}
+
+======================================================================
+FILE: scripts\World\HorseHerd.cs
+======================================================================
+(size: 2274 bytes)
+using Godot;
+
+// change1 (step 6) - alag alag nasl ke ghode: assets/vehicles/horses
+public partial class HorseHerd : Node
+{
+    // >>> EDIT THESE <<<
+    const string Dir = "res://assets/vehicles/horses/";
+    const float RowZ = -14f;       // hero ke start se kitna peeche/aage (z)
+    const float Spacing = 6f;      // ghodon ke darmiyan faasla
+
+    //   file, naam, height(m), walk speed, gallop speed, sawaari ho sakti hai?
+    static readonly (string File, string Name, float Height, float Walk, float Gallop, bool Ride)[] Breeds =
+    {
+        ("war-horse.glb",        "War Horse",    2.5f, 6f,   15f, true),
+        ("race-horse.glb",       "Race Horse",   2.4f, 8f,   22f, true),
+        ("bay-horse.glb",        "Bay Horse",    2.3f, 6f,   15f, true),
+        ("arabian-horse.glb",    "Arabian",      2.2f, 7f,   18f, true),
+        ("draft-horse.glb",      "Draft Horse",  2.7f, 5f,   12f, true),
+        ("friesian-horse.glb",   "Friesian",     2.4f, 6f,   15f, true),
+        ("paint-horse.glb",      "Paint Horse",  2.3f, 6f,   15f, true),
+        ("appaloosa-horse.glb",  "Appaloosa",    2.3f, 6f,   16f, true),
+        ("palomino-horse.glb",   "Palomino",     2.3f, 6f,   16f, true),
+        ("western-horse.glb",    "Western Horse",2.3f, 6f,   15f, true),
+        ("shetland-pony.glb",    "Shetland Pony",1.5f, 4f,   9f,  false),
+        ("foal.glb",             "Foal",         1.4f, 4f,   9f,  false),
+    };
+
+    public override void _Ready()
+    {
+        for (int i = 0; i < Breeds.Length; i++)
+        {
+            var b = Breeds[i];
+            string path = Dir + b.File;
+            if (!ResourceLoader.Exists(path) && !System.IO.File.Exists(ProjectSettings.GlobalizePath(path))) continue;
+            float x = (i - (Breeds.Length - 1) * 0.5f) * Spacing;
+            AddChild(new HorseMount
+            {
+                Name = "Horse_" + i,
+                ModelPath = path,
+                BreedName = b.Name,
+                HorseHeight = b.Height,
+                WalkSpeed = b.Walk,
+                GallopSpeed = b.Gallop,
+                Rideable = b.Ride,
+                SpawnOffset = new Vector3(x, 0f, RowZ),
+                SpawnDelay = 1.5f + i * 1.2f
+            });
+        }
+    }
+}
+
+======================================================================
+FILE: scripts\World\KnightArmory.cs
+======================================================================
+(size: 8784 bytes)
+using Godot;
+using System.Collections.Generic;
+
+// change17 - Knight Medieval Pack ka Armor + Spear + Shield world mein.
+// Player ke qareeb ek chhota "armory": armor stand, 3 spear ka rack, 1 shield.
+// Zameen milne tak ray maarta rehta hai (terrain collision der se load hoti hai).
+public partial class KnightArmory : Node3D
+{
+    const string Pack = "res://assets/knight_gear/";
+
+    // ---- Tweak yahan ----
+    static readonly Vector3 SpawnOffset = new Vector3(-4f, 0f, 4f);   // player se kitni door
+    const float ArmorHeight = 1.4f;     // meter
+    const float ArmorLift   = 0.55f;    // stand ki pole ke upar kitna uthaya
+    const float SpearLength = 2.2f;     // meter
+    const float SpearLeanDeg = 10f;
+    const float ShieldSize  = 0.7f;
+    static readonly Vector3 ShieldRotDeg = new Vector3(-15f, -25f, 0f);
+    const double GiveUpSeconds = 240.0; // itni der tak snap karta rahega
+
+    double _elapsed, _poll;
+    bool _locked;
+    Vector3 _anchor;
+    Label _msg;
+    string _built = "";
+
+    public override void _Ready()
+    {
+        AddToGroup("armory");
+        Build();
+        GlobalPosition = new Vector3(0, -1000f, 0);   // zameen milne tak chhupa rahe (neeche)
+    }
+
+    void Build()
+    {
+        var wood = new StandardMaterial3D { AlbedoColor = new Color(0.36f, 0.24f, 0.13f), Roughness = 0.9f };
+        int spears = 0;
+        bool armorOk = false, shieldOk = false;
+
+        // ---- Armor stand ----
+        var stand = new Node3D { Name = "ArmorStand", Position = new Vector3(-1.6f, 0f, 0f) };
+        AddChild(stand);
+        stand.AddChild(Box(new Vector3(0.6f, 0.06f, 0.6f), new Vector3(0, 0.03f, 0), wood));
+        stand.AddChild(Box(new Vector3(0.07f, ArmorLift, 0.07f), new Vector3(0, ArmorLift * 0.5f, 0), wood));
+        var armor = MakeGear("Armor.Asset/Armor.fbx", "Armor.Asset/Armor.png", ArmorHeight, true);
+        if (armor != null) { armor.Position = new Vector3(0, ArmorLift, 0); stand.AddChild(armor); armorOk = true; }
+
+        // ---- Spear rack ----
+        var rack = new Node3D { Name = "SpearRack" };
+        AddChild(rack);
+        rack.AddChild(Box(new Vector3(0.08f, 1.1f, 0.08f), new Vector3(-0.85f, 0.55f, 0), wood));
+        rack.AddChild(Box(new Vector3(0.08f, 1.1f, 0.08f), new Vector3( 0.85f, 0.55f, 0), wood));
+        rack.AddChild(Box(new Vector3(1.8f, 0.08f, 0.08f), new Vector3(0, 1.0f, 0), wood));
+        rack.AddChild(Box(new Vector3(1.8f, 0.08f, 0.08f), new Vector3(0, 0.45f, 0), wood));
+        float[] xs = { -0.45f, 0f, 0.45f };
+        foreach (float x in xs)
+        {
+            var spear = MakeGear("Spear.Asset/Spear.fbx", "Spear.Asset/Spear.png", SpearLength, true);
+            if (spear == null) continue;
+            var pivot = new Node3D { Position = new Vector3(x, 0f, 0.12f), RotationDegrees = new Vector3(-SpearLeanDeg, 0, 0) };
+            pivot.AddChild(spear);
+            rack.AddChild(pivot);
+            spears++;
+        }
+
+        // ---- Shield ----
+        var shield = MakeGear("Shield.Asset/Shield.obj", "Shield.Asset/Shield.png", ShieldSize, true);
+        if (shield != null)
+        {
+            var sp = new Node3D { Name = "ShieldDisplay", Position = new Vector3(1.7f, 0f, 0f), RotationDegrees = ShieldRotDeg };
+            sp.AddChild(shield);
+            AddChild(sp);
+            shieldOk = true;
+        }
+        _built = "armor=" + (armorOk ? "ok" : "MISSING") + " spears=" + spears + "/3 shield=" + (shieldOk ? "ok" : "MISSING");
+        GD.Print("[Armory] built: " + _built);
+    }
+
+    static MeshInstance3D Box(Vector3 size, Vector3 pos, Material mat)
+    {
+        return new MeshInstance3D { Mesh = new BoxMesh { Size = size }, Position = pos, MaterialOverride = mat };
+    }
+
+    // Model load, texture lagao, longest side targetSize par scale, neeche (y=0) zameen par.
+    // Agar longest side X ya Z ho to seedha (Y) ghuma deta hai.
+    Node3D MakeGear(string rel, string texRel, float targetSize, bool grounded)
+    {
+        string path = Pack + rel;
+        if (!ResourceLoader.Exists(path)) { GD.PushWarning("[Armory] missing " + path); return null; }
+        var res = GD.Load(path);
+        Node3D inner;
+        if (res is PackedScene ps) inner = ps.Instantiate() as Node3D;
+        else if (res is Mesh m) inner = new MeshInstance3D { Mesh = m };
+        else { GD.PushWarning("[Armory] load fail " + path); return null; }
+        if (inner == null) return null;
+
+        var holder = new Node3D { Name = "Gear" };
+        holder.AddChild(inner);
+
+        var mat = new StandardMaterial3D { Roughness = 0.7f };
+        string tp = Pack + texRel;
+        if (ResourceLoader.Exists(tp)) mat.AlbedoTexture = GD.Load<Texture2D>(tp);
+        foreach (var mi in AllMeshes(inner)) mi.MaterialOverride = mat;
+
+        Aabb box = Measure(inner, holder, out bool has);
+        if (!has) { GD.PushWarning("[Armory] no mesh in " + path); return holder; }
+
+        if (box.Size.X >= box.Size.Y && box.Size.X >= box.Size.Z) inner.RotationDegrees = new Vector3(0, 0, 90);
+        else if (box.Size.Z >= box.Size.Y && box.Size.Z >= box.Size.X) inner.RotationDegrees = new Vector3(90, 0, 0);
+        box = Measure(inner, holder, out has);
+
+        float longest = Mathf.Max(box.Size.X, Mathf.Max(box.Size.Y, box.Size.Z));
+        float sc = longest > 0.0001f ? targetSize / longest : 1f;
+        inner.Scale = Vector3.One * sc;
+        Vector3 c = box.Position + box.Size * 0.5f;
+        float y = grounded ? -box.Position.Y * sc : -c.Y * sc;
+        inner.Position = new Vector3(-c.X * sc, y, -c.Z * sc);
+        return holder;
+    }
+
+    static Aabb Measure(Node3D inner, Node3D holder, out bool has)
+    {
+        has = false;
+        Aabb box = new Aabb();
+        foreach (var mi in AllMeshes(inner))
+        {
+            Aabb a = LocalAabb(mi, holder);
+            box = has ? box.Merge(a) : a;
+            has = true;
+        }
+        return box;
+    }
+
+    static Aabb LocalAabb(MeshInstance3D mi, Node3D upTo)
+    {
+        Transform3D t = Transform3D.Identity;
+        Node n = mi;
+        while (n != null && n != upTo)
+        {
+            if (n is Node3D n3) t = n3.Transform * t;
+            n = n.GetParent();
+        }
+        return t * mi.GetAabb();
+    }
+
+    static IEnumerable<MeshInstance3D> AllMeshes(Node n)
+    {
+        if (n is MeshInstance3D mi) yield return mi;
+        foreach (var c in n.GetChildren())
+            foreach (var x in AllMeshes(c)) yield return x;
+    }
+
+    Node3D FindPlayer()
+    {
+        return GetTree().Root.FindChild("ThirdPersonPlayer", true, false) as Node3D
+            ?? GetTree().Root.FindChild("Player", true, false) as Node3D
+            ?? GetTree().Root.FindChild("PlayerController", true, false) as Node3D;
+    }
+
+    // Har 0.5 sec: zameen dhoondo (400m upar se neeche). Mil jaye to wahin rakho.
+    public override void _PhysicsProcess(double delta)
+    {
+        _elapsed += delta;
+        if (_elapsed > GiveUpSeconds) { SetPhysicsProcess(false); return; }
+        _poll += delta;
+        if (_poll < 0.5) return;
+        _poll = 0;
+
+        var player = FindPlayer();
+        if (!_locked)
+        {
+            if (player != null) _anchor = player.GlobalPosition + SpawnOffset;
+            else if (_elapsed > 10.0) _anchor = SpawnOffset;
+            else return;
+        }
+
+        var space = GetWorld3D().DirectSpaceState;
+        var from = new Vector3(_anchor.X, _anchor.Y + 400f, _anchor.Z);
+        var to   = new Vector3(_anchor.X, _anchor.Y - 400f, _anchor.Z);
+        var hit  = space.IntersectRay(PhysicsRayQueryParameters3D.Create(from, to));
+        if (hit.Count == 0) return;
+
+        GlobalPosition = (Vector3)hit["position"];
+        if (!_locked)
+        {
+            _locked = true;
+            string where = "(" + GlobalPosition.X.ToString("0") + ", " + GlobalPosition.Y.ToString("0") + ", " + GlobalPosition.Z.ToString("0") + ")";
+            GD.Print("[Armory] placed at " + where + "  " + _built);
+            ShowMessage("Knight Armory yahan hai: " + where + "  (player se ~5m left-peeche)");
+        }
+    }
+
+    void ShowMessage(string text)
+    {
+        var layer = new CanvasLayer { Layer = 50 };
+        _msg = new Label { Text = text, Position = new Vector2(380, 70) };
+        _msg.AddThemeColorOverride("font_color", Colors.Yellow);
+        _msg.AddThemeColorOverride("font_outline_color", Colors.Black);
+        _msg.AddThemeConstantOverride("outline_size", 6);
+        layer.AddChild(_msg);
+        AddChild(layer);
+        var t = GetTree().CreateTimer(25.0);
+        t.Timeout += () => { if (IsInstanceValid(layer)) layer.QueueFree(); };
+    }
+}
+
+======================================================================
+FILE: scripts\World\GearFit.cs
+======================================================================
+(size: 4083 bytes)
+using Godot;
+using System.Collections.Generic;
+
+// change20 - Knight gear wrapper helper.
+// Model ko TargetSize meter par laata hai, seedha (upright) karta hai, neeche (y=0) zameen par rakhta hai.
+// AutoGround: terrain collision load hone par zameen par baith jata hai (sirf jab tak aap isay hilate nahi).
+public partial class GearFit : Node3D
+{
+    [Export] public float TargetSize = 1f;
+    [Export] public string TexturePath = "";
+    [Export] public bool AutoGround = true;
+
+    double _t, _life;
+    bool _hasLast;
+    Vector3 _last;
+
+    public override void _Ready()
+    {
+        var model = GetNodeOrNull<Node3D>("Model");
+        if (model == null) { GD.PushWarning("[GearFit] Model node nahi mili: " + Name); SetPhysicsProcess(false); return; }
+
+        if (TexturePath != "" && ResourceLoader.Exists(TexturePath))
+        {
+            var mat = new StandardMaterial3D { Roughness = 0.7f, AlbedoTexture = GD.Load<Texture2D>(TexturePath) };
+            foreach (var mi in AllMeshes(model)) mi.MaterialOverride = mat;
+        }
+        Fit(model);
+        SetPhysicsProcess(AutoGround);
+    }
+
+    void Fit(Node3D model)
+    {
+        model.Transform = Transform3D.Identity;
+        Aabb box = Measure(model, out bool has);
+        if (!has) { GD.PushWarning("[GearFit] mesh nahi mila: " + Name); return; }
+
+        // sabse lamba side X ya Z ho to Y (upar) ki taraf ghumao
+        if (box.Size.X >= box.Size.Y && box.Size.X >= box.Size.Z) model.RotationDegrees = new Vector3(0, 0, 90);
+        else if (box.Size.Z >= box.Size.Y && box.Size.Z >= box.Size.X) model.RotationDegrees = new Vector3(90, 0, 0);
+        box = Measure(model, out has);
+
+        float longest = Mathf.Max(box.Size.X, Mathf.Max(box.Size.Y, box.Size.Z));
+        float sc = longest > 0.0001f ? TargetSize / longest : 1f;
+        model.Scale = Vector3.One * sc;
+        Vector3 c = box.Position + box.Size * 0.5f;
+        model.Position = new Vector3(-c.X * sc, -box.Position.Y * sc, -c.Z * sc);
+        GD.Print("[GearFit] " + Name + " longest=" + longest.ToString("0.###") + " scale=" + sc.ToString("0.####"));
+    }
+
+    Aabb Measure(Node3D model, out bool has)
+    {
+        has = false;
+        Aabb box = new Aabb();
+        foreach (var mi in AllMeshes(model))
+        {
+            Transform3D t = Transform3D.Identity;
+            Node n = mi;
+            while (n != null && n != this)
+            {
+                if (n is Node3D n3) t = n3.Transform * t;
+                n = n.GetParent();
+            }
+            Aabb a = t * mi.GetAabb();
+            box = has ? box.Merge(a) : a;
+            has = true;
+        }
+        return box;
+    }
+
+    static IEnumerable<MeshInstance3D> AllMeshes(Node n)
+    {
+        if (n is MeshInstance3D mi) yield return mi;
+        foreach (var c in n.GetChildren())
+            foreach (var x in AllMeshes(c)) yield return x;
+    }
+
+    static void CollectBodies(Node n, Godot.Collections.Array<Rid> list)
+    {
+        if (n is CollisionObject3D co) list.Add(co.GetRid());
+        foreach (var c in n.GetChildren()) CollectBodies(c, list);
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        _life += delta;
+        if (_life > 300.0) { SetPhysicsProcess(false); return; }
+        _t += delta;
+        if (_t < 1.0) return;
+        _t = 0;
+
+        // aap ne hila diya (World Editor) -> auto snap band
+        if (_hasLast && (GlobalPosition - _last).Length() > 0.05f) { SetPhysicsProcess(false); return; }
+
+        Vector3 p = GlobalPosition;
+        var q = PhysicsRayQueryParameters3D.Create(p + Vector3.Up * 30f, p + Vector3.Down * 60f);
+        var ex = new Godot.Collections.Array<Rid>();
+        CollectBodies(this, ex);
+        q.Exclude = ex;
+        var hit = GetWorld3D().DirectSpaceState.IntersectRay(q);
+        if (hit.Count == 0) return;
+
+        Vector3 g = (Vector3)hit["position"];
+        GlobalPosition = new Vector3(p.X, g.Y, p.Z);
+        _last = GlobalPosition;
+        _hasLast = true;
+    }
+}
+
+======================================================================
+FILE: scripts\World\ShopSystem.cs
+======================================================================
+(size: 26366 bytes)
+using Godot;
+using System.Collections.Generic;
+
+// change15 - village shop, coins, AxeGun (shoot + melee)
+public partial class ShopSystem : Node
+{
+    // >>> EDIT THESE <<<
+    const bool GameplayOn = false;   // true = HUD text, coins, shop menu, weapon
+    static readonly Vector3 ShopPos = new(-11f, 0f, 34f);
+    const float ShopYawDeg = 90f;
+    const float SingleShopWidth = 7f;       // used when the shop pack is one big model
+    const float ItemMedianSize = 1.0f;      // used when the shop pack has many pieces
+    const float WeaponLength = 0.75f;
+    static readonly Vector3 HandRotationDeg = new(0f, 0f, 0f);   // turn the weapon in the hand
+    static readonly Vector3 HandOffset = new(0f, 0.08f, 0f);     // move it (metres)
+    const int StartCoins = 100, CoinValue = 20;
+    const int AxeGunPrice = 150, AmmoPrice = 30, AmmoPack = 6;
+
+    int _coins = StartCoins, _ammo;
+    bool _owned, _equipped, _menu, _ready;
+    float _cooldown, _msgTime;
+    Node3D _root, _shop, _weapon, _swing;
+    CharacterBody3D _hero;
+    Label _info, _prompt, _panel;
+    readonly List<Node3D> _coinNodes = new();
+    string _logPath;
+
+    void Log(string m)
+    {
+        GD.Print(m);
+        try { System.IO.File.AppendAllText(_logPath, m + "\n"); } catch { }
+    }
+
+    public override async void _Ready()
+    {
+        _logPath = ProjectSettings.GlobalizePath("res://shop.log");
+        try { System.IO.File.WriteAllText(_logPath, ""); } catch { }
+        BuildHud();
+        _root = new Node3D { Name = "ShopArea" };
+        GetParent().AddChild(_root);
+
+        // wait until the hero exists and the ground at the shop is solid
+        while (IsInsideTree())
+        {
+            await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
+            _hero = GetTree().Root.FindChild("HeroBody", true, false) as CharacterBody3D;
+            await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+            if (_hero != null && !float.IsNaN(GroundY(ShopPos.X, ShopPos.Z))) break;
+        }
+        if (!IsInsideTree()) return;
+        try { BuildShop(); } catch (System.Exception ex) { Log("[Shop] ERROR shop: " + ex); }
+        if (GameplayOn) try { BuildCoins(); } catch (System.Exception ex) { Log("[Shop] ERROR coins: " + ex); }
+        _ready = true;
+        if (GameplayOn) Say("Dukaan gaon ke shumal mein khul gayi hai", 5f);
+    }
+
+    // ------------------------------------------------------------ helpers
+    float GroundY(float x, float z)
+    {
+        var q = PhysicsRayQueryParameters3D.Create(new Vector3(x, 300, z), new Vector3(x, -300, z));
+        if (_hero != null) q.Exclude = new Godot.Collections.Array<Rid> { _hero.GetRid() };
+        var hit = GetViewport().World3D.DirectSpaceState.IntersectRay(q);
+        return hit.Count > 0 ? hit["position"].AsVector3().Y : float.NaN;
+    }
+
+    static List<string> Models(string resDir)
+    {
+        var found = new Dictionary<string, string>();
+        string abs = ProjectSettings.GlobalizePath(resDir);
+        if (System.IO.Directory.Exists(abs))
+            foreach (var ext in new[] { ".glb", ".gltf", ".fbx" })       // preference order
+                foreach (var f in System.IO.Directory.GetFiles(abs, "*", System.IO.SearchOption.AllDirectories))
+                {
+                    if (!f.ToLower().EndsWith(ext) || f.Contains("__MACOSX")) continue;
+                    var key = System.IO.Path.GetFileNameWithoutExtension(f).ToLower();
+                    if (!found.ContainsKey(key)) found[key] = f.Replace('\\', '/');
+                }
+        var list = new List<string>(found.Values);
+        list.Sort();
+        return list;
+    }
+
+    Node3D LoadModel(string path)
+    {
+        GltfDocument doc;
+        GltfState state;
+        if (path.ToLower().EndsWith(".fbx")) { doc = new FbxDocument(); state = new FbxState(); }
+        else { doc = new GltfDocument(); state = new GltfState(); }
+        var err = doc.AppendFromFile(path, state);
+        if (err != Error.Ok) { Log($"[Shop] load failed {path}: {err}"); return null; }
+        return doc.GenerateScene(state) as Node3D;
+    }
+
+    static Aabb Bounds(Node3D root)
+    {
+        var box = new Aabb();
+        bool first = true;
+        foreach (var n in root.FindChildren("*", "MeshInstance3D", true, false))
+        {
+            var mi = (MeshInstance3D)n;
+            if (mi.Mesh == null) continue;
+            var t = Transform3D.Identity;
+            Node p = mi;
+            while (p != null && p != root) { if (p is Node3D p3) t = p3.Transform * t; p = p.GetParent(); }
+            var a = t * mi.Mesh.GetAabb();
+            box = first ? a : box.Merge(a);
+            first = false;
+        }
+        return box;
+    }
+
+    // wraps a model so that its bottom centre is at 0,0,0
+    static Node3D Wrap(Node3D model, Aabb box, float scale)
+    {
+        var w = new Node3D();
+        var inner = new Node3D { Scale = Vector3.One * scale };
+        var c = box.GetCenter();
+        inner.Position = -new Vector3(c.X, box.Position.Y, c.Z) * scale;
+        inner.AddChild(model);
+        w.AddChild(inner);
+        return w;
+    }
+
+    // if a pack ships one texture that is not linked inside the model, apply it
+    void FixTextures(Node3D model, string resDir)
+    {
+        var meshes = model.FindChildren("*", "MeshInstance3D", true, false);
+        foreach (var n in meshes)
+        {
+            var mi = (MeshInstance3D)n;
+            for (int s = 0; mi.Mesh != null && s < mi.Mesh.GetSurfaceCount(); s++)
+                if (mi.GetActiveMaterial(s) is BaseMaterial3D m && m.AlbedoTexture != null) return;
+        }
+        var images = new List<string>();
+        foreach (var f in System.IO.Directory.GetFiles(ProjectSettings.GlobalizePath(resDir), "*", System.IO.SearchOption.AllDirectories))
+        {
+            var l = f.ToLower();
+            if ((l.EndsWith(".png") || l.EndsWith(".jpg")) && !l.Contains("normal") && !l.Contains("rough")
+                && !l.Contains("metal") && !l.Contains("__macosx") && !l.Contains("preview")) images.Add(f);
+        }
+        if (images.Count != 1) { Log($"[Shop] model untextured, {images.Count} candidate images in {resDir}"); return; }
+        var mat = new StandardMaterial3D
+        {
+            AlbedoTexture = ImageTexture.CreateFromImage(Image.LoadFromFile(images[0])),
+            TextureFilter = BaseMaterial3D.TextureFilterEnum.Nearest,
+            Roughness = 0.9f
+        };
+        foreach (var n in meshes) ((MeshInstance3D)n).MaterialOverride = mat;
+        Log("[Shop] applied texture " + images[0]);
+    }
+
+    // ------------------------------------------------------------ shop
+    void BuildShop()
+    {
+        float y = GroundY(ShopPos.X, ShopPos.Z);
+        _shop = new Node3D { Name = "Shop" };
+        _root.AddChild(_shop);
+        _shop.GlobalPosition = new Vector3(ShopPos.X, y, ShopPos.Z);
+        _shop.RotationDegrees = new Vector3(0, ShopYawDeg, 0);
+        // level the ground under the room: floor at the highest terrain point, stone foundation fills below
+        float hi = y, lo = y;
+        for (int a = -3; a <= 3; a++)
+            for (int b = -3; b <= 3; b++)
+            {
+                var wp = _shop.GlobalTransform * new Vector3(a * 1.1f, 0, b * 1.1f);
+                float g = GroundY(wp.X, wp.Z);
+                if (float.IsNaN(g)) continue;
+                hi = Mathf.Max(hi, g);
+                lo = Mathf.Min(lo, g);
+            }
+        _shop.GlobalPosition = new Vector3(ShopPos.X, hi, ShopPos.Z);
+        float depth = (hi - lo) + 0.8f;
+        AddBlock(_shop, new Vector3(6.6f, depth, 6.6f), new Vector3(0, FloorTop - depth * 0.5f, 0), new Color(0.55f, 0.52f, 0.48f));
+
+        // ramp from the door down to the terrain
+        var rampWorld = _shop.GlobalTransform * new Vector3(0, 0, 5.4f);
+        float rampGround = GroundY(rampWorld.X, rampWorld.Z);
+        float step = float.IsNaN(rampGround) ? 0f : (hi + FloorTop - rampGround);
+        if (step > 0.05f)
+        {
+            float run = 2.1f;
+            float len = Mathf.Sqrt(run * run + step * step);
+            var ramp = new StaticBody3D
+            {
+                Position = new Vector3(0, FloorTop - step * 0.5f - 0.05f, 3.3f + run * 0.5f),
+                RotationDegrees = new Vector3(Mathf.RadToDeg(Mathf.Atan2(step, run)), 0, 0)
+            };
+            var rs = new Vector3(2.4f, 0.1f, len);
+            ramp.AddChild(new MeshInstance3D
+            {
+                Mesh = new BoxMesh { Size = rs, Material = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.52f, 0.48f), Roughness = 0.9f } }
+            });
+            ramp.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = rs } });
+            _shop.AddChild(ramp);
+        }
+
+        var paths = new Dictionary<string, string>();
+        foreach (var p in Models("res://assets/shop"))
+            paths[System.IO.Path.GetFileNameWithoutExtension(p).ToLower()] = p;
+        Log($"[Shop] pack models found: {paths.Count}");
+
+        // ---- floor: 3 x 3 tiles
+        bool floorOk = true;
+        for (int i = -1; i <= 1 && floorOk; i++)
+            for (int j = -1; j <= 1; j++)
+            {
+                var t = Piece(paths, "floor_tile", WallWidth, 0);
+                if (t.node == null) { floorOk = false; break; }
+                _shop.AddChild(t.node);
+                t.node.Position = new Vector3(i * WallWidth, FloorTop - t.size.Y, j * WallWidth);
+            }
+
+        // ---- walls (door gap in the middle of the front wall, local +Z side)
+        float H = 0f;
+        H = Mathf.Max(H, AddWall(paths, "wall_panel",  new Vector3(-2f, 0, -RoomHalf), 0f));
+        H = Mathf.Max(H, AddWall(paths, "wall_window", new Vector3( 0f, 0, -RoomHalf), 0f));
+        H = Mathf.Max(H, AddWall(paths, "wall_panel",  new Vector3( 2f, 0, -RoomHalf), 0f));
+        H = Mathf.Max(H, AddWall(paths, "wall_panel",  new Vector3(-RoomHalf, 0, -2f), 90f));
+        H = Mathf.Max(H, AddWall(paths, "wall_window", new Vector3(-RoomHalf, 0,  0f), 90f));
+        H = Mathf.Max(H, AddWall(paths, "wall_panel",  new Vector3(-RoomHalf, 0,  2f), 90f));
+        H = Mathf.Max(H, AddWall(paths, "wall_panel",  new Vector3(RoomHalf, 0, -2f), -90f));
+        H = Mathf.Max(H, AddWall(paths, "wall_window", new Vector3(RoomHalf, 0,  0f), -90f));
+        H = Mathf.Max(H, AddWall(paths, "wall_panel",  new Vector3(RoomHalf, 0,  2f), -90f));
+        H = Mathf.Max(H, AddWall(paths, "wall_panel",  new Vector3(-2f, 0, RoomHalf), 180f));
+        H = Mathf.Max(H, AddWall(paths, "wall_panel",  new Vector3( 2f, 0, RoomHalf), 180f));
+        if (H < 0.5f) H = 3f;
+
+        var wood = new Color(0.45f, 0.30f, 0.18f);
+
+        // ---- back wall shelves with games on top
+        string[][] shelfItems = {
+            new[] { "game_stack", "game_case_open", "cartridge" },
+            new[] { "cart_box", "game_case", "disc" }
+        };
+        float[] shelfX = { -1.9f, 1.9f };
+        for (int s = 0; s < 2; s++)
+        {
+            var sz = Add(paths, "game_shelf_low", 1.8f, 0, new Vector3(shelfX[s], 0, -2.55f), 0f);
+            float[] off = { -0.5f, 0f, 0.5f };
+            for (int k = 0; k < 3; k++)
+                Add(paths, shelfItems[s][k], 0.28f, 2, new Vector3(shelfX[s] + off[k], sz.Y, -2.55f), 0f);
+        }
+
+        // ---- left side: display table with CRT TV + console + controller
+        AddBlock(_shop, new Vector3(0.7f, 0.75f, 2.0f), new Vector3(-2.5f, 0.375f, 0.2f), wood);
+        Add(paths, "crt_tv",         0.8f, 0, new Vector3(-2.5f, 0.75f, -0.35f), 90f);
+        Add(paths, "console_classic", 0.5f, 0, new Vector3(-2.5f, 0.75f,  0.55f), 90f);
+        Add(paths, "controller",     0.2f, 0, new Vector3(-2.3f, 0.75f,  1.0f), 90f);
+
+        // ---- right side: counter with terminal, price gun, basket, handheld
+        AddBlock(_shop, new Vector3(0.7f, 1.0f, 2.2f), new Vector3(2.15f, 0.5f, 1.4f), wood);
+        Add(paths, "card_terminal",    0.25f, 0, new Vector3(2.15f, 1.0f, 0.7f), -90f);
+        Add(paths, "price_gun",        0.22f, 0, new Vector3(2.15f, 1.0f, 1.2f), -90f);
+        Add(paths, "shopping_basket",  0.45f, 0, new Vector3(2.15f, 1.0f, 1.9f), -90f);
+        Add(paths, "handheld",         0.2f,  0, new Vector3(2.15f, 1.0f, 2.3f), -90f);
+
+        // ---- boxes, plant, mat, sign, posters
+        Add(paths, "shipping_box", 0.6f, 2, new Vector3(2.4f, 0, -1.2f), 0f);
+        Add(paths, "shipping_box", 0.5f, 2, new Vector3(1.75f, 0, -1.3f), 20f);
+        Add(paths, "plant",        1.1f, 1, new Vector3(-2.4f, 0, 2.3f), 0f);
+        Add(paths, "door_mat",     1.2f, 0, new Vector3(0, FloorTop, 2.9f), 0f);
+        Add(paths, "open_sign",    0.7f, 0, new Vector3(-1.5f, 1.4f, RoomHalf + 0.15f), 180f);
+        Add(paths, "poster_a",     1.0f, 1, new Vector3(-RoomHalf + 0.1f, 1.3f, -1.5f), 90f);
+        Add(paths, "poster_a",     1.0f, 1, new Vector3(RoomHalf - 0.1f, 1.3f, 1.4f), -90f);
+
+        // ---- sign + light
+        // (DUKAAN sign removed)
+        _shop.AddChild(new OmniLight3D { Position = new Vector3(0, H - 0.4f, 0), LightColor = new Color(1f, 0.85f, 0.65f), OmniRange = 9f, LightEnergy = 1.6f });
+
+        // ---- market stall outside the door
+        var stall = ResourceLoader.Load<PackedScene>("res://assets/shared/market_stall.glb");
+        if (stall != null)
+        {
+            var st = stall.Instantiate<Node3D>();
+            _shop.AddChild(st);
+            var world = _shop.GlobalTransform * new Vector3(5.2f, 0, 3.5f);
+            float gy = GroundY(world.X, world.Z);
+            st.GlobalPosition = new Vector3(world.X, float.IsNaN(gy) ? _shop.GlobalPosition.Y : gy, world.Z);
+            st.RotationDegrees = new Vector3(0, ShopYawDeg + 180f, 0);
+        }
+        Log($"[Shop] room built at {_shop.GlobalPosition}, wall height {H:0.00}, floor {(floorOk ? "ok" : "MISSING")}");
+    }
+
+    // ------------------------------------------------------------ shop room helpers
+    const float RoomHalf = 3f;          // room is 6 x 6 m
+    const float WallWidth = 2f;         // one wall panel / floor tile = 2 m
+    const float WallFlipDeg = 0f;       // set to 180 if wall faces look inside-out
+    const float FloorTop = 0.03f;
+
+    // loads one pack piece: longest horizontal side along X, scaled to dim, bottom-centre at origin
+    // mode 0 = dim is width, 1 = dim is height, 2 = dim is longest side
+    (Node3D node, Vector3 size) Piece(Dictionary<string, string> paths, string name, float dim, int mode)
+    {
+        if (!paths.TryGetValue(name, out var path)) { Log("[Shop] missing piece " + name); return (null, Vector3.Zero); }
+        var m = LoadModel(path);
+        if (m == null) return (null, Vector3.Zero);
+        var b = Bounds(m);
+        if (b.Size == Vector3.Zero) { m.Free(); return (null, Vector3.Zero); }
+        bool turn = b.Size.Z > b.Size.X * 1.01f;
+        float along = turn ? b.Size.Z : b.Size.X;
+        float basis = mode == 1 ? b.Size.Y : (mode == 2 ? b.GetLongestAxisSize() : along);
+        float s = dim / Mathf.Max(0.001f, basis);
+        var rot = new Node3D { RotationDegrees = new Vector3(0, turn ? 90f : 0f, 0) };
+        var inner = new Node3D { Scale = Vector3.One * s };
+        var c = b.GetCenter();
+        inner.Position = -new Vector3(c.X, b.Position.Y, c.Z) * s;
+        inner.AddChild(m);
+        rot.AddChild(inner);
+        var w = new Node3D();
+        w.AddChild(rot);
+        var size = new Vector3(along, b.Size.Y, turn ? b.Size.X : b.Size.Z) * s;
+        Log($"[Shop] piece {name} size {size}");
+        return (w, size);
+    }
+
+    Vector3 Add(Dictionary<string, string> paths, string name, float dim, int mode, Vector3 pos, float yaw)
+    {
+        var p = Piece(paths, name, dim, mode);
+        if (p.node == null) return Vector3.Zero;
+        _shop.AddChild(p.node);
+        p.node.Position = pos;
+        p.node.RotationDegrees = new Vector3(0, yaw, 0);
+        return p.size;
+    }
+
+    float AddWall(Dictionary<string, string> paths, string name, Vector3 pos, float yaw)
+    {
+        var sz = Add(paths, name, WallWidth, 0, pos + new Vector3(0, -0.2f, 0), yaw + WallFlipDeg);
+        if (sz == Vector3.Zero) return 0f;
+        var body = new StaticBody3D { Position = pos, RotationDegrees = new Vector3(0, yaw, 0) };
+        body.AddChild(new CollisionShape3D
+        {
+            Shape = new BoxShape3D { Size = new Vector3(WallWidth, sz.Y, 0.3f) },
+            Position = new Vector3(0, sz.Y * 0.5f - 0.2f, 0)
+        });
+        _shop.AddChild(body);
+        return sz.Y;
+    }
+
+    void AddBlock(Node3D parent, Vector3 size, Vector3 pos, Color color)
+    {
+        var body = new StaticBody3D { Position = pos };
+        body.AddChild(new MeshInstance3D
+        {
+            Mesh = new BoxMesh { Size = size, Material = new StandardMaterial3D { AlbedoColor = color, Roughness = 0.8f } }
+        });
+        body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = size } });
+        parent.AddChild(body);
+    }
+
+    // ------------------------------------------------------------ coins
+    void BuildCoins()
+    {
+        var spots = new Vector2[] { new(3, 20), new(-8, -2), new(9, -16), new(-4, 38), new(22, 24), new(38, 14), new(-3, -34), new(7, 3) };
+        var gold = new StandardMaterial3D
+        {
+            AlbedoColor = new Color(1f, 0.78f, 0.15f), Metallic = 0.8f, Roughness = 0.3f,
+            EmissionEnabled = true, Emission = new Color(0.5f, 0.35f, 0.02f)
+        };
+        var mesh = new CylinderMesh { TopRadius = 0.22f, BottomRadius = 0.22f, Height = 0.06f, RadialSegments = 20, Material = gold };
+        foreach (var s in spots)
+        {
+            float y = GroundY(s.X, s.Y);
+            if (float.IsNaN(y)) continue;
+            var coin = new Node3D();
+            coin.AddChild(new MeshInstance3D { Mesh = mesh, RotationDegrees = new Vector3(90, 0, 0) });
+            _root.AddChild(coin);
+            coin.GlobalPosition = new Vector3(s.X, y + 0.6f, s.Y);
+            _coinNodes.Add(coin);
+        }
+    }
+
+    // ------------------------------------------------------------ weapon
+    void GiveWeapon()
+    {
+        var files = Models("res://assets/weapons/axegun");
+        var model = files.Count > 0 ? LoadModel(files[0]) : null;
+        if (model == null) { Say("AxeGun load nahi hui, shop.log dekhein", 4f); return; }
+        FixTextures(model, "res://assets/weapons/axegun");
+        var box = Bounds(model);
+        float scale = WeaponLength / Mathf.Max(0.001f, box.GetLongestAxisSize());
+
+        Node3D holder = null;
+        var skels = _hero.FindChildren("*", "Skeleton3D", true, false);
+        if (skels.Count > 0)
+        {
+            var sk = (Skeleton3D)skels[0];
+            string bone = null;
+            for (int i = 0; i < sk.GetBoneCount(); i++)
+            {
+                string raw = sk.GetBoneName(i), l = raw.ToLower();
+                bool right = l.Contains("right") || l.EndsWith("_r") || l.EndsWith(".r") || l.StartsWith("r_") || l.Contains("hand_r") || l.Contains("r_hand");
+                if (l.Contains("hand") && right && (bone == null || raw.Length < bone.Length)) bone = raw;
+            }
+            if (bone != null)
+            {
+                var att = new BoneAttachment3D { Name = "WeaponHand" };
+                sk.AddChild(att);
+                att.BoneName = bone;
+                holder = new Node3D();
+                att.AddChild(holder);
+                var bs = att.GlobalTransform.Basis.Scale;       // cancel the skeleton scale
+                holder.Scale = new Vector3(1f / bs.X, 1f / bs.Y, 1f / bs.Z);
+                Log("[Shop] weapon on bone " + bone);
+            }
+        }
+        if (holder == null)
+        {
+            var visual = _hero.GetNodeOrNull<Node3D>("Visual") ?? _hero;
+            holder = new Node3D { Position = new Vector3(-0.38f, 1.0f, 0.22f) };
+            visual.AddChild(holder);
+            Log("[Shop] hand bone not found, weapon placed beside the body");
+        }
+
+        _swing = new Node3D { Position = HandOffset };
+        holder.AddChild(_swing);
+        var turn = new Node3D { RotationDegrees = HandRotationDeg };
+        _swing.AddChild(turn);
+        var centre = new Node3D { Scale = Vector3.One * scale, Position = -box.GetCenter() * scale };
+        centre.AddChild(model);
+        turn.AddChild(centre);
+        _weapon = holder;
+        _owned = _equipped = true;
+        Log($"[Shop] AxeGun {System.IO.Path.GetFileName(files[0])} size {box.Size} scale {scale:0.000}");
+    }
+
+    void Swing(float degrees, float seconds)
+    {
+        var t = CreateTween();
+        t.TweenProperty(_swing, "rotation_degrees", new Vector3(degrees, 0, 0), seconds * 0.35f);
+        t.TweenProperty(_swing, "rotation_degrees", Vector3.Zero, seconds * 0.65f);
+    }
+
+    RayHit Cast(Vector3 from, Vector3 to)
+    {
+        var q = PhysicsRayQueryParameters3D.Create(from, to);
+        q.Exclude = new Godot.Collections.Array<Rid> { _hero.GetRid() };
+        var hit = GetViewport().World3D.DirectSpaceState.IntersectRay(q);
+        return hit.Count > 0 ? new RayHit(true, hit["position"].AsVector3()) : new RayHit(false, to);
+    }
+    readonly record struct RayHit(bool Ok, Vector3 Pos);
+
+    void Flash(Vector3 pos, float size, Color color, float life)
+    {
+        var mat = new StandardMaterial3D { AlbedoColor = color, ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
+        var fx = new MeshInstance3D { Mesh = new SphereMesh { Radius = size, Height = size * 2, Material = mat } };
+        _root.AddChild(fx);
+        fx.GlobalPosition = pos;
+        fx.AddChild(new OmniLight3D { LightColor = color, OmniRange = 3f, LightEnergy = 2f });
+        GetTree().CreateTimer(life).Timeout += fx.QueueFree;
+    }
+
+    void Shoot()
+    {
+        if (_ammo <= 0) { Melee(); return; }          // out of ammo? use the axe
+        var cam = GetViewport().GetCamera3D();
+        if (cam == null) return;
+        _ammo--;
+        _cooldown = 0.55f;
+        var mid = GetViewport().GetVisibleRect().Size * 0.5f;
+        var from = cam.ProjectRayOrigin(mid);
+        var hit = Cast(from, from + cam.ProjectRayNormal(mid) * 80f);
+        Flash(_swing.GlobalPosition, 0.09f, new Color(1f, 0.7f, 0.2f), 0.07f);
+        if (hit.Ok) Flash(hit.Pos, 0.07f, new Color(1f, 0.95f, 0.7f), 0.25f);
+        Swing(-35f, 0.3f);
+    }
+
+    void Melee()
+    {
+        _cooldown = 0.7f;
+        Swing(100f, 0.5f);
+    }
+
+    // ------------------------------------------------------------ HUD + input
+    void BuildHud()
+    {
+        var layer = new CanvasLayer { Layer = 5 };
+        AddChild(layer);
+        Label Make(Vector2 pos, int size)
+        {
+            var l = new Label { Position = pos };
+            l.AddThemeColorOverride("font_color", Colors.White);
+            l.AddThemeColorOverride("font_outline_color", Colors.Black);
+            l.AddThemeConstantOverride("outline_size", 6);
+            l.AddThemeFontSizeOverride("font_size", size);
+            l.Visible = GameplayOn;
+            layer.AddChild(l);
+            return l;
+        }
+        _info = Make(new Vector2(12, 40), 20);
+        _prompt = Make(new Vector2(440, 600), 24);
+        _panel = Make(new Vector2(420, 220), 26);
+    }
+
+    void Say(string text, float seconds) { _prompt.Text = text; _msgTime = seconds; }
+
+    bool NearShop() => _shop != null && _hero != null &&
+        new Vector2(_hero.GlobalPosition.X - _shop.GlobalPosition.X, _hero.GlobalPosition.Z - _shop.GlobalPosition.Z).Length() < 6.5f;
+
+    void Buy(int item)
+    {
+        if (item == 1)
+        {
+            if (_owned) Say("AxeGun pehle se aap ke paas hai", 2f);
+            else if (_coins < AxeGunPrice) Say("Coins kam hain. Gaon mein sone ke coins dhoondein", 3f);
+            else { GiveWeapon(); if (_owned) { _coins -= AxeGunPrice; Say("AxeGun mil gayi", 2f); } }
+        }
+        else
+        {
+            if (_coins < AmmoPrice) Say("Coins kam hain", 2f);
+            else { _coins -= AmmoPrice; _ammo += AmmoPack; Say($"+{AmmoPack} goliyan", 2f); }
+        }
+    }
+
+    public override void _Input(InputEvent e)
+    {
+        if (!_ready || !GameplayOn) return;
+        if (e is InputEventKey k && k.Pressed && !k.Echo)
+        {
+            if (k.PhysicalKeycode == Key.E && (_menu || NearShop())) _menu = !_menu;
+            else if (_menu && k.PhysicalKeycode == Key.Key1) Buy(1);
+            else if (_menu && k.PhysicalKeycode == Key.Key2) Buy(2);
+            else if (k.PhysicalKeycode == Key.Q && _owned) { _equipped = !_equipped; _weapon.Visible = _equipped; }
+            else if (k.PhysicalKeycode == Key.V && _equipped && _cooldown <= 0) Melee();
+        }
+        else if (e is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left
+                 && Input.MouseMode == Input.MouseModeEnum.Captured && _equipped && !_menu && _cooldown <= 0)
+            Shoot();
+    }
+
+    public override void _Process(double delta)
+    {
+        if (!_ready) return;
+        float d = (float)delta;
+        _cooldown -= d;
+        _msgTime -= d;
+        if (!NearShop()) _menu = false;
+
+        for (int i = _coinNodes.Count - 1; i >= 0; i--)
+        {
+            var c = _coinNodes[i];
+            c.RotateY(d * 2.5f);
+            if (_hero.GlobalPosition.DistanceTo(c.GlobalPosition) < 1.4f)
+            {
+                _coins += CoinValue;
+                c.QueueFree();
+                _coinNodes.RemoveAt(i);
+                Say($"+{CoinValue} coins", 1.5f);
+            }
+        }
+
+        _info.Text = $"Coins: {_coins}" + (_owned ? $"   Goliyan: {_ammo}   [Click] fire  [V] kulhari  [Q] rakhein" : "");
+        _panel.Text = _menu
+            ? $"=== DUKAAN ===\n[1] AxeGun  -  {AxeGunPrice} coins{(_owned ? " (le li)" : "")}\n[2] {AmmoPack} goliyan  -  {AmmoPrice} coins\n[E] band karein"
+            : "";
+        if (_msgTime <= 0) _prompt.Text = NearShop() && !_menu ? "[E] Dukaan kholein" : "";
+    }
+}
+
+======================================================================
+FILE: scripts\World\WeaponShop.cs
+======================================================================
+(size: 14217 bytes)
+using Godot;
+using System.Collections.Generic;
+
+// change19 - AK Weapons Shop: the tools pack is split into pieces and hung on the walls
+public partial class WeaponShop : Node
+{
+    // >>> EDIT THESE <<<
+    static readonly Vector3 ShopPos = new(-11f, 0f, 46f);
+    const float ShopYawDeg = 90f;            // door faces local +Z; try 0 / 90 / 180 / 270
+    const float WallH = 3.2f;
+    const float MedianToolLength = 0.45f;    // typical tool size in metres (all tools scale together)
+    const float MaxToolLength = 1.3f;        // the biggest tool is never longer than this
+    const bool ShowSign = true;              // 3D name board above the door
+    const float FloorTop = 0.03f;
+    const float Half = 3f;                   // room is 6 x 6 m
+
+    Node3D _root, _shop;
+    CharacterBody3D _hero;
+    string _logPath;
+
+    void Log(string m)
+    {
+        GD.Print(m);
+        try { System.IO.File.AppendAllText(_logPath, m + "\n"); } catch { }
+    }
+
+    public override async void _Ready()
+    {
+        _logPath = ProjectSettings.GlobalizePath("res://weaponshop.log");
+        try { System.IO.File.WriteAllText(_logPath, ""); } catch { }
+        while (IsInsideTree())
+        {
+            await ToSignal(GetTree().CreateTimer(1.5), SceneTreeTimer.SignalName.Timeout);
+            _hero = GetTree().Root.FindChild("HeroBody", true, false) as CharacterBody3D;
+            await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+            if (_hero != null && !float.IsNaN(GroundY(ShopPos.X, ShopPos.Z))) break;
+        }
+        if (!IsInsideTree()) return;
+        try { Build(); } catch (System.Exception ex) { Log("[Weapons] ERROR: " + ex); }
+    }
+
+    // ------------------------------------------------------------ helpers
+    float GroundY(float x, float z)
+    {
+        var q = PhysicsRayQueryParameters3D.Create(new Vector3(x, 300, z), new Vector3(x, -300, z));
+        if (_hero != null) q.Exclude = new Godot.Collections.Array<Rid> { _hero.GetRid() };
+        var hit = GetViewport().World3D.DirectSpaceState.IntersectRay(q);
+        return hit.Count > 0 ? hit["position"].AsVector3().Y : float.NaN;
+    }
+
+    static string FindModel(string resDir)
+    {
+        string abs = ProjectSettings.GlobalizePath(resDir);
+        if (!System.IO.Directory.Exists(abs)) return null;
+        foreach (var ext in new[] { ".glb", ".gltf" })
+            foreach (var f in System.IO.Directory.GetFiles(abs, "*", System.IO.SearchOption.AllDirectories))
+                if (f.ToLower().EndsWith(ext) && !f.Contains("__MACOSX")) return f.Replace('\\', '/');
+        return null;
+    }
+
+    Node3D LoadModel(string path)
+    {
+        var doc = new GltfDocument();
+        var state = new GltfState();
+        var err = doc.AppendFromFile(path, state);
+        if (err != Error.Ok) { Log($"[Weapons] load failed {path}: {err}"); return null; }
+        return doc.GenerateScene(state) as Node3D;
+    }
+
+    static StandardMaterial3D Mat(Color c) => new StandardMaterial3D { AlbedoColor = c, Roughness = 0.85f };
+
+    static Aabb Rot(Basis b, Aabb a) => new Transform3D(b, Vector3.Zero) * a;
+
+    // bounds of a node (itself + all children) in the space of its parent
+    static void Accum(Node3D n, Transform3D t, ref Aabb box, ref bool first)
+    {
+        var tt = t * n.Transform;
+        if (n is MeshInstance3D mi && mi.Mesh != null)
+        {
+            var a = tt * mi.Mesh.GetAabb();
+            box = first ? a : box.Merge(a);
+            first = false;
+        }
+        foreach (var ch in n.GetChildren())
+            if (ch is Node3D c) Accum(c, tt, ref box, ref first);
+    }
+
+    void AddBlock(Node3D parent, Vector3 size, Vector3 pos, Color color)
+    {
+        var body = new StaticBody3D { Position = pos };
+        body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = size, Material = Mat(color) } });
+        body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = size } });
+        parent.AddChild(body);
+    }
+
+    void Prop(string res, Vector3 local, float yawDeg)
+    {
+        var ps = ResourceLoader.Load<PackedScene>(res);
+        if (ps == null) { Log("[Weapons] missing " + res); return; }
+        var n = ps.Instantiate<Node3D>();
+        _shop.AddChild(n);
+        var w = _shop.GlobalTransform * local;
+        float g = GroundY(w.X, w.Z);
+        n.GlobalPosition = new Vector3(w.X, float.IsNaN(g) ? _shop.GlobalPosition.Y : g, w.Z);
+        n.RotationDegrees = new Vector3(0, ShopYawDeg + yawDeg, 0);
+    }
+
+    // ------------------------------------------------------------ build
+    void Build()
+    {
+        float y = GroundY(ShopPos.X, ShopPos.Z);
+        _root = new Node3D { Name = "WeaponShopArea" };
+        GetParent().AddChild(_root);
+        _shop = new Node3D { Name = "AKWeaponsShop" };
+        _root.AddChild(_shop);
+        _shop.GlobalPosition = new Vector3(ShopPos.X, y, ShopPos.Z);
+        _shop.RotationDegrees = new Vector3(0, ShopYawDeg, 0);
+
+        // level the ground: floor at the highest terrain point, stone foundation fills below
+        float hi = y, lo = y;
+        for (int a = -3; a <= 3; a++)
+            for (int b = -3; b <= 3; b++)
+            {
+                var wp = _shop.GlobalTransform * new Vector3(a * 1.1f, 0, b * 1.1f);
+                float g = GroundY(wp.X, wp.Z);
+                if (float.IsNaN(g)) continue;
+                hi = Mathf.Max(hi, g);
+                lo = Mathf.Min(lo, g);
+            }
+        _shop.GlobalPosition = new Vector3(ShopPos.X, hi, ShopPos.Z);
+        float depth = (hi - lo) + 0.8f;
+
+        var stone = new Color(0.55f, 0.52f, 0.48f);
+        var wood = new Color(0.33f, 0.22f, 0.13f);
+        var plaster = new Color(0.66f, 0.58f, 0.46f);
+
+        AddBlock(_shop, new Vector3(6.6f, depth, 6.6f), new Vector3(0, FloorTop - depth * 0.5f, 0), stone);
+        _shop.AddChild(new MeshInstance3D
+        {
+            Mesh = new BoxMesh { Size = new Vector3(6f, 0.02f, 6f), Material = Mat(new Color(0.30f, 0.20f, 0.12f)) },
+            Position = new Vector3(0, FloorTop + 0.01f, 0)
+        });
+
+        // ramp from the door down to the terrain
+        var rampWorld = _shop.GlobalTransform * new Vector3(0, 0, 5.4f);
+        float rampGround = GroundY(rampWorld.X, rampWorld.Z);
+        float step = float.IsNaN(rampGround) ? 0f : (hi + FloorTop - rampGround);
+        if (step > 0.05f)
+        {
+            float run = 2.1f;
+            float len = Mathf.Sqrt(run * run + step * step);
+            var ramp = new StaticBody3D
+            {
+                Position = new Vector3(0, FloorTop - step * 0.5f - 0.05f, 3.3f + run * 0.5f),
+                RotationDegrees = new Vector3(Mathf.RadToDeg(Mathf.Atan2(step, run)), 0, 0)
+            };
+            var rs = new Vector3(2.4f, 0.1f, len);
+            ramp.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = rs, Material = Mat(stone) } });
+            ramp.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = rs } });
+            _shop.AddChild(ramp);
+        }
+
+        // walls (door gap 2 m wide in the middle of the front wall, local +Z)
+        AddBlock(_shop, new Vector3(6.3f, WallH, 0.3f), new Vector3(0, WallH * 0.5f, -Half), plaster);
+        AddBlock(_shop, new Vector3(0.3f, WallH, 6.3f), new Vector3(-Half, WallH * 0.5f, 0), plaster);
+        AddBlock(_shop, new Vector3(0.3f, WallH, 6.3f), new Vector3(Half, WallH * 0.5f, 0), plaster);
+        AddBlock(_shop, new Vector3(2f, WallH, 0.3f), new Vector3(-2f, WallH * 0.5f, Half), plaster);
+        AddBlock(_shop, new Vector3(2f, WallH, 0.3f), new Vector3(2f, WallH * 0.5f, Half), plaster);
+        float lintel = WallH - 2.4f;
+        AddBlock(_shop, new Vector3(2f, lintel, 0.3f), new Vector3(0, 2.4f + lintel * 0.5f, Half), wood);
+
+        // counter in the middle
+        AddBlock(_shop, new Vector3(2.0f, 1.0f, 0.7f), new Vector3(0, 0.5f, -0.2f), wood);
+
+        // tool boards on back, left and right walls
+        var holders = new Node3D[3];
+        var wpos = new[] { new Vector3(0, 0, -2.85f), new Vector3(-2.85f, 0, 0), new Vector3(2.85f, 0, 0) };
+        var wyaw = new[] { 0f, 90f, -90f };
+        for (int i = 0; i < 3; i++)
+        {
+            holders[i] = new Node3D { Position = wpos[i], RotationDegrees = new Vector3(0, wyaw[i], 0) };
+            _shop.AddChild(holders[i]);
+            holders[i].AddChild(new MeshInstance3D
+            {
+                Mesh = new BoxMesh { Size = new Vector3(5.5f, 2.3f, 0.05f), Material = Mat(wood) },
+                Position = new Vector3(0, 1.55f, 0.025f)
+            });
+        }
+        string file = FindModel("res://assets/weapons/tools");
+        if (file == null) Log("[Weapons] tools model not found in assets/weapons/tools");
+        else HangTools(file, holders);
+
+        // light
+        _shop.AddChild(new OmniLight3D { Position = new Vector3(0, WallH - 0.5f, -1.0f), LightColor = new Color(1f, 0.8f, 0.55f), OmniRange = 9f, LightEnergy = 1.6f });
+        _shop.AddChild(new OmniLight3D { Position = new Vector3(0, WallH - 0.5f, 1.8f), LightColor = new Color(1f, 0.8f, 0.55f), OmniRange = 9f, LightEnergy = 1.2f });
+
+        if (ShowSign)
+            _shop.AddChild(new Label3D
+            {
+                Text = "AK WEAPONS SHOP", Position = new Vector3(0, WallH + 0.5f, Half + 0.2f), FontSize = 96, PixelSize = 0.006f,
+                OutlineSize = 18, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = new Color(1f, 0.8f, 0.35f)
+            });
+
+        // props
+        Prop("res://assets/shared/barrel.glb", new Vector3(-2.3f, 0, 2.4f), 0f);
+        Prop("res://assets/shared/barrel.glb", new Vector3(2.3f, 0, 2.4f), 40f);
+        Prop("res://assets/shared/training_dummy.glb", new Vector3(-4.4f, 0, 4.2f), 200f);
+        Prop("res://assets/shared/barrel.glb", new Vector3(4.2f, 0, 3.8f), 15f);
+
+        Log($"[Weapons] shop built at {_shop.GlobalPosition}");
+    }
+
+    // ------------------------------------------------------------ tools
+    void HangTools(string file, Node3D[] holders)
+    {
+        var root = LoadModel(file);
+        if (root == null) return;
+
+        // go down through single-child wrapper nodes
+        Node3D cont = root;
+        while (cont.GetChildCount() == 1 && cont.GetChild(0) is Node3D only && only is not MeshInstance3D) cont = only;
+
+        var pieces = new List<(Node3D node, Aabb box)>();
+        foreach (var ch in cont.GetChildren())
+        {
+            if (ch is not Node3D n) continue;
+            var box = new Aabb();
+            bool first = true;
+            Accum(n, Transform3D.Identity, ref box, ref first);
+            if (first || box.GetLongestAxisSize() < 0.001f) continue;
+            pieces.Add((n, box));
+        }
+        Log($"[Weapons] tools model: {pieces.Count} pieces under '{cont.Name}'");
+        foreach (var p in pieces) Log($"[Weapons]   piece {p.node.Name} size {p.box.Size}");
+
+        // find which way the pack is laid out and stand it up facing +Z
+        var whole = new Aabb();
+        bool f2 = true;
+        foreach (var p in pieces) { whole = f2 ? p.box : whole.Merge(p.box); f2 = false; }
+        if (f2) { var b0 = new Aabb(); bool fa = true; Accum(root, Transform3D.Identity, ref b0, ref fa); whole = b0; }
+        var ws = whole.Size;
+        Basis R = Basis.Identity;
+        if (ws.Y <= ws.X && ws.Y <= ws.Z) R = new Basis(Vector3.Right, Mathf.Pi / 2f);
+        else if (ws.X <= ws.Y && ws.X <= ws.Z) R = new Basis(Vector3.Up, -Mathf.Pi / 2f);
+        Log($"[Weapons] whole size {ws}");
+
+        if (pieces.Count < 3 || pieces.Count > 80)
+        {
+            Log("[Weapons] using single wall display");
+            WholeDisplay(root, R, holders[0]);
+            return;
+        }
+
+        // one scale for every tool so their relative sizes stay right
+        var lens = new List<float>();
+        float maxLen = 0.001f;
+        foreach (var p in pieces)
+        {
+            float l = Rot(R, p.box).GetLongestAxisSize();
+            lens.Add(l);
+            maxLen = Mathf.Max(maxLen, l);
+        }
+        lens.Sort();
+        float median = Mathf.Max(0.001f, lens[lens.Count / 2]);
+        float s = Mathf.Min(MedianToolLength / median, MaxToolLength / maxLen);
+        Log($"[Weapons] scale {s:0.0000}");
+
+        var basisRS = R.Scaled(Vector3.One * s);
+        pieces.Sort((a, b) => Rot(R, b.box).Size.Y.CompareTo(Rot(R, a.box).Size.Y));
+
+        int wall = 0, placed = 0;
+        float x = -2.55f, rowTop = 2.55f, rowH = 0f;
+        foreach (var p in pieces)
+        {
+            var rb = Rot(R, p.box);
+            var sz = rb.Size * s;
+            if (wall > 2) { p.node.QueueFree(); continue; }
+            if (x + sz.X > 2.6f) { x = -2.55f; rowTop -= rowH + 0.12f; rowH = 0f; }
+            if (rowTop - sz.Y < 0.45f)
+            {
+                wall++;
+                x = -2.55f; rowTop = 2.55f; rowH = 0f;
+                if (wall > 2) continue;
+            }
+            var target = new Vector3(x + sz.X * 0.5f, rowTop - sz.Y * 0.5f, 0.05f + sz.Z * 0.5f);
+            var h = new Node3D { Basis = basisRS };
+            h.Position = target - h.Basis * p.box.GetCenter();
+            cont.RemoveChild(p.node);
+            h.AddChild(p.node);
+            holders[wall].AddChild(h);
+            x += sz.X + 0.12f;
+            rowH = Mathf.Max(rowH, sz.Y);
+            placed++;
+        }
+        Log($"[Weapons] placed {placed} of {pieces.Count} tools");
+        root.Free();
+    }
+
+    void WholeDisplay(Node3D root, Basis R, Node3D holder)
+    {
+        var box = new Aabb();
+        bool first = true;
+        Accum(root, Transform3D.Identity, ref box, ref first);
+        if (first) return;
+        var rb = Rot(R, box);
+        float s = Mathf.Min(5.2f / rb.Size.X, 2.3f / rb.Size.Y);
+        var h = new Node3D { Basis = R.Scaled(Vector3.One * s) };
+        h.Position = new Vector3(0, 1.55f, 0.05f + rb.Size.Z * s * 0.5f) - h.Basis * box.GetCenter();
+        h.AddChild(root);
+        holder.AddChild(h);
+    }
+}
+
+======================================================================
+FILE: scripts\World\WorldPopulator.cs
+======================================================================
+(size: 11471 bytes)
+using Godot;
+using System.Collections.Generic;
+
+// Auto-generated by change2.ps1 - builds a village from assets/shared/*.glb
+public partial class WorldPopulator : Node
+{
+    const string AssetDir = "res://assets/shared";
+
+    // >>> EDIT THESE to fit your forest map <<<
+    static readonly Vector3 VillageCenter = new Vector3(0, 0, 0);
+    const float BuildingFrontYawDeg = 0f;   // add 180 if house doors face backwards
+    const float FenceLen = 2.5f;            // length of one fence section in metres
+    const int   Seed = 1234;
+
+    readonly Dictionary<string, string> _files = new();
+    readonly HashSet<string> _warned = new();
+    readonly RandomNumberGenerator _rng = new();
+    Node3D _root;
+
+    public override async void _Ready()
+    {
+        _rng.Seed = (ulong)Seed;
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        _root = new Node3D { Name = "Village" };
+        (GetTree().CurrentScene ?? GetTree().Root).AddChild(_root);
+        ScanFiles();
+        await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+        BuildAll();
+        GD.Print($"[WorldPopulator] Done. Models found: {_files.Count}");
+    }
+
+    // ------------------------------------------------------------ helpers
+    void ScanFiles()
+    {
+        foreach (var raw in DirAccess.GetFilesAt(AssetDir))
+        {
+            var n = raw;
+            if (n.EndsWith(".import")) n = n[..^7];
+            if (n.EndsWith(".remap")) n = n[..^6];
+            if (!n.EndsWith(".glb")) continue;
+            _files[n[..^4].ToLower()] = $"{AssetDir}/{n}";
+        }
+    }
+
+    string Find(params string[] keys)
+    {
+        string best = null, bestKey = null;
+        foreach (var kv in _files)
+        {
+            if (kv.Key.Contains("lod")) continue;
+            foreach (var k in keys)
+                if (kv.Key.Contains(k) && (bestKey == null || kv.Key.Length < bestKey.Length))
+                { best = kv.Value; bestKey = kv.Key; }
+        }
+        return best;
+    }
+
+    List<string> FindAll(params string[] keys)
+    {
+        var list = new List<string>();
+        var names = new List<string>(_files.Keys);
+        names.Sort();
+        foreach (var name in names)
+        {
+            if (name.Contains("lod")) continue;
+            foreach (var k in keys)
+                if (name.Contains(k)) { list.Add(_files[name]); break; }
+        }
+        return list;
+    }
+
+    Vector3 Ground(Vector3 p)
+    {
+        var space = _root.GetWorld3D().DirectSpaceState;
+        var q = PhysicsRayQueryParameters3D.Create(new Vector3(p.X, 300, p.Z), new Vector3(p.X, -300, p.Z));
+        var hit = space.IntersectRay(q);
+        if (hit.Count > 0) return (Vector3)hit["position"];
+        return new Vector3(p.X, VillageCenter.Y, p.Z);
+    }
+
+    float Look(Vector3 from, Vector3 to) =>
+        Mathf.RadToDeg(Mathf.Atan2(to.X - from.X, to.Z - from.Z));
+
+    Node3D Spawn(string path, Vector3 offset, float yawDeg = 0f, float scale = 1f, string anim = null)
+    {
+        if (path == null) return null;
+        var ps = ResourceLoader.Load<PackedScene>(path);
+        if (ps == null)
+        {
+            if (_warned.Add(path)) GD.PushWarning($"[WorldPopulator] Cannot load {path}");
+            return null;
+        }
+        var node = ps.Instantiate<Node3D>();
+        _root.AddChild(node);
+        node.Position = Ground(VillageCenter + offset);
+        node.RotationDegrees = new Vector3(0, yawDeg, 0);
+        node.Scale = Vector3.One * scale;
+        PlayAnim(node, anim);
+        return node;
+    }
+
+    void PlayAnim(Node n, string prefer)
+    {
+        var found = n.FindChildren("*", "AnimationPlayer", true, false);
+        if (found.Count == 0) return;
+        var ap = (AnimationPlayer)found[0];
+        string pick = null;
+        var keys = new List<string>();
+        if (prefer != null) keys.Add(prefer);
+        keys.Add("idle");
+        foreach (var k in keys)
+        {
+            foreach (var a in ap.GetAnimationList())
+                if (a.ToString().ToLower().Contains(k)) { pick = a; break; }
+            if (pick != null) break;
+        }
+        if (pick == null)
+        {
+            var all = ap.GetAnimationList();
+            if (all.Length > 0) pick = all[0];
+        }
+        if (pick == null) return;
+        var anim = ap.GetAnimation(pick);
+        anim.LoopMode = Animation.LoopModeEnum.Linear;
+        ap.Play(pick);
+        ap.Seek(_rng.RandfRange(0f, Mathf.Max(0.01f, anim.Length)), true);
+    }
+
+    // ------------------------------------------------------------ layout
+    void BuildAll()
+    {
+        BuildVillage();
+        _root.AddChild(new HouseGrounder { Name = "HouseGrounder" });
+        _root.AddChild(new GroundPainter { Name = "GroundPainter" });
+        _root.AddChild(new ShopSystem { Name = "ShopSystem" });
+        _root.AddChild(new WeaponShop { Name = "WeaponShop" });
+        // _root.AddChild(new MineInspector { Name = "MineInspector" });
+        BuildCharacters();
+        BuildFarm();
+        BuildWild();
+    }
+
+    // MODULE 1: houses in two tidy rows facing a central street
+    void BuildVillage()
+    {
+        string mill = Find("windmill", "mill");
+        string tower = Find("watchtower", "tower");
+        var houses = FindAll("cottage", "house", "cabin", "barn", "stable", "smith", "chapel", "church", "bakery", "shop");
+        houses.RemoveAll(h => h == mill || h == tower);
+        if (houses.Count == 0) { GD.PushWarning("[WorldPopulator] No house models found - check _catalog.txt"); }
+
+        string barrel = Find("barrel"), hay = Find("hay"), lamp = Find("lamp_post", "lamp");
+        var trees = FindAll("oak", "birch", "fir", "willow", "apple", "pine");
+        string rooster = Find("rooster");
+
+        int idx = 0;
+        for (int side = 0; side < 2; side++)
+        {
+            float x = side == 0 ? -14f : 14f;
+            float yaw = (side == 0 ? 90f : -90f) + BuildingFrontYawDeg;
+            float toStreet = side == 0 ? 1f : -1f;
+            for (int i = 0; i < 4; i++)
+            {
+                float z = -18f + i * 12f;
+                if (houses.Count > 0)
+                    Spawn(houses[idx % houses.Count], new Vector3(x, 0, z), yaw)?.AddToGroup("kus_house");
+                idx++;
+                Spawn(barrel, new Vector3(x + toStreet * 6f, 0, z - 3.5f), _rng.RandfRange(0, 360));
+                Spawn(hay,    new Vector3(x - toStreet * 7f, 0, z + 3.5f), _rng.RandfRange(0, 360));
+                if (trees.Count > 0)
+                    Spawn(trees[_rng.RandiRange(0, trees.Count - 1)], new Vector3(x - toStreet * 11f, 0, z), _rng.RandfRange(0, 360));
+                // poultry in front of every house
+                for (int r = 0; r < 3; r++)
+                    Spawn(rooster, new Vector3(x + toStreet * _rng.RandfRange(7f, 10f), 0, z + _rng.RandfRange(-3f, 3f)),
+                          _rng.RandfRange(0, 360), _rng.RandfRange(0.85f, 1.0f), "peck");
+            }
+        }
+        // street furniture
+        foreach (float z in new[] { -12f, 0f, 12f })
+        {
+            Spawn(lamp, new Vector3(-5f, 0, z), 90f);
+            Spawn(lamp, new Vector3(5f, 0, z), -90f);
+        }
+        Spawn(Find("well"), new Vector3(-9f, 0, 0));
+        Spawn(Find("bench"), new Vector3(-4f, 0, 4f), 90f);
+        Spawn(Find("notice"), new Vector3(4f, 0, -4f), -90f);
+        Spawn(Find("cauldron"), new Vector3(-4f, 0, -5f));
+        Spawn(Find("lantern"), new Vector3(3f, 0, 5f));
+        Spawn(Find("dummy"), new Vector3(-8f, 0, 24f), 180f);
+    }
+
+    // MODULE 2: characters standing around the square
+    void BuildCharacters()
+    {
+        var c = Vector3.Zero;
+        var k = new Vector3(-3f, 0, 7f);
+        var f = new Vector3(6f, 0, 12f);
+        var v = new Vector3(-6f, 0, -8f);
+        Spawn(Find("knight"),   k, Look(k, c));
+        Spawn(Find("farmer"),   f, Look(f, new Vector3(40, 0, 8)));
+        Spawn(Find("villager"), v, Look(v, c));
+    }
+
+    // MODULE 3: farm pen, animals, mill, tower
+    void BuildFarm()
+    {
+        var pen = new Vector3(42f, 0, 8f);
+        string fence = Find("fence");
+        float half = 5f;
+        for (int i = 0; i < 4; i++)
+        {
+            float o = -half + FenceLen / 2f + i * FenceLen;
+            Spawn(fence, pen + new Vector3(o, 0, -half), 0f);
+            Spawn(fence, pen + new Vector3(o, 0,  half), 0f);
+            Spawn(fence, pen + new Vector3(-half, 0, o), 90f);
+            Spawn(fence, pen + new Vector3( half, 0, o), 90f);
+        }
+        foreach (var a in new[] { "cow", "sheep", "pig", "goat" })
+            for (int n = 0; n < (a == "sheep" ? 3 : 1); n++)
+                Spawn(Find(a), pen + new Vector3(_rng.RandfRange(-3.5f, 3.5f), 0, _rng.RandfRange(-3.5f, 3.5f)),
+                      _rng.RandfRange(0, 360), 1f, _rng.Randf() < 0.5f ? "graze" : "idle");
+        Spawn(Find("hay"), pen + new Vector3(8f, 0, -4f), 20f);
+        Spawn(Find("hay"), pen + new Vector3(9.5f, 0, -3f), 80f);
+        Spawn(Find("scarecrow"), pen + new Vector3(0, 0, 10f));
+        Spawn(Find("wheelbarrow"), pen + new Vector3(-8f, 0, -7f), 30f);
+        Spawn(Find("trough"), pen + new Vector3(-3.5f, 0, 3.5f), 90f);
+        Spawn(Find("horse_cart", "cart"), pen + new Vector3(-9f, 0, -11f), 90f);
+        Spawn(Find("horse"), pen + new Vector3(-12f, 0, -11f), 90f);
+        for (int r = 0; r < 4; r++)
+            Spawn(Find("rooster"), pen + new Vector3(_rng.RandfRange(-3f, 3f), 0, _rng.RandfRange(-3f, 3f)),
+                  _rng.RandfRange(0, 360), 0.9f, "peck");
+
+        Spawn(Find("windmill", "mill"), new Vector3(-40f, 0, 30f), 0f);
+        Spawn(Find("watchtower", "tower"), new Vector3(40f, 0, -35f), 0f);
+    }
+
+    // MODULE 4: forest ring, rocks, wolves, stag
+    void BuildWild()
+    {
+        var trees = FindAll("oak", "birch", "fir", "willow", "apple", "pine");
+        if (trees.Count > 0)
+            for (int i = 0; i < 40; i++)
+            {
+                float ang = _rng.RandfRange(0, Mathf.Tau);
+                float rad = _rng.RandfRange(55f, 80f);
+                Spawn(trees[_rng.RandiRange(0, trees.Count - 1)],
+                      new Vector3(Mathf.Cos(ang) * rad, 0, Mathf.Sin(ang) * rad),
+                      _rng.RandfRange(0, 360), _rng.RandfRange(0.9f, 1.25f));
+            }
+        var rocks = FindAll("rock", "boulder");
+        if (rocks.Count > 0)
+            for (int i = 0; i < 10; i++)
+            {
+                float ang = _rng.RandfRange(0, Mathf.Tau);
+                float rad = _rng.RandfRange(40f, 70f);
+                Spawn(rocks[_rng.RandiRange(0, rocks.Count - 1)],
+                      new Vector3(Mathf.Cos(ang) * rad, 0, Mathf.Sin(ang) * rad), _rng.RandfRange(0, 360));
+            }
+        Spawn(Find("trilithon", "stone_circle", "henge"), new Vector3(-45f, 0, -20f));
+
+        var wolfCenter = new Vector3(0, 0, -70f);
+        var wolves = FindAll("wolf");
+        for (int i = 0; i < wolves.Count; i++)
+        {
+            var p = wolfCenter + new Vector3(i * 3f - 4f, 0, _rng.RandfRange(-2f, 2f));
+            Spawn(wolves[i], p, Look(p, Vector3.Zero), 1f, "idle");
+        }
+        Spawn(Find("stag"), new Vector3(-55f, 0, -45f), 45f);
+    }
+}
+
+======================================================================
+FILE: assets\companions\knight_companion.tscn
+======================================================================
+(size: 196 bytes)
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/World/CompanionKnight.cs" id="1"]
+
+[node name="KnightCompanion" type="Node3D"]
+script = ExtResource("1")
+
+
+======================================================================
+FILE: assets\kingdom\knights\knight-paladin-fixed.tscn
+======================================================================
+(size: 312 bytes)
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kingdom/knights/knight-paladin.glb" id="1"]
+
+[node name="knight-paladin-fixed" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+transform = Transform3D(16, 0, 0, 0, 16, 0, 0, 0, 16, 0, 0, 0)
+
+
+======================================================================
+FILE: assets\kingdom\knights\knight-dread-nemesis-fixed.tscn
+======================================================================
+(size: 324 bytes)
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kingdom/knights/knight-dread-nemesis.glb" id="1"]
+
+[node name="knight-dread-nemesis-fixed" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+
+
+======================================================================
+FILE: assets\knight_gear\Sword.tscn
+======================================================================
+(size: 420 bytes)
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/World/GearFit.cs" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/knight_gear/Sword.Asset/Sword.obj" id="2"]
+
+[node name="Sword" type="Node3D"]
+script = ExtResource("1")
+TargetSize = 1.5
+TexturePath = "res://assets/knight_gear/Sword.Asset/Sword.png"
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2")
+
+
+======================================================================
+FILE: assets\knight_gear\Shield.tscn
+======================================================================
+(size: 426 bytes)
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/World/GearFit.cs" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/knight_gear/Shield.Asset/Shield.obj" id="2"]
+
+[node name="Shield" type="Node3D"]
+script = ExtResource("1")
+TargetSize = 1.05
+TexturePath = "res://assets/knight_gear/Shield.Asset/Shield.png"
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2")
+
+
+======================================================================
+FILE: assets\knight_gear\Armor.tscn
+======================================================================
+(size: 402 bytes)
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/World/GearFit.cs" id="1"]
+[ext_resource type="PackedScene" path="res://assets/knight_gear/Armor.Asset/Armor.fbx" id="2"]
+
+[node name="Armor" type="Node3D"]
+script = ExtResource("1")
+TargetSize = 2.1
+TexturePath = "res://assets/knight_gear/Armor.Asset/Armor.png"
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+
+======================================================================
+FILE: assets\knight_gear\Spear.tscn
+======================================================================
+(size: 402 bytes)
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/World/GearFit.cs" id="1"]
+[ext_resource type="PackedScene" path="res://assets/knight_gear/Spear.Asset/Spear.fbx" id="2"]
+
+[node name="Spear" type="Node3D"]
+script = ExtResource("1")
+TargetSize = 3.3
+TexturePath = "res://assets/knight_gear/Spear.Asset/Spear.png"
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+
+======================================================================
+FILE: knight_bones.txt
+======================================================================
+(size: 1536 bytes)
+SKELETON Skeleton3D bones=52
+0 Hips parent=-1
+1 Spine parent=0
+2 Spine1 parent=1
+3 Spine2 parent=2
+4 Neck parent=3
+5 Head parent=4
+6 LeftShoulder parent=3
+7 LeftArm parent=6
+8 LeftForeArm parent=7
+9 LeftHand parent=8
+10 LeftHandIndex1 parent=9
+11 LeftHandIndex2 parent=10
+12 LeftHandIndex3 parent=11
+13 LeftHandMiddle1 parent=9
+14 LeftHandMiddle2 parent=13
+15 LeftHandMiddle3 parent=14
+16 LeftHandRing1 parent=9
+17 LeftHandRing2 parent=16
+18 LeftHandRing3 parent=17
+19 LeftHandPinky1 parent=9
+20 LeftHandPinky2 parent=19
+21 LeftHandPinky3 parent=20
+22 LeftHandThumb1 parent=9
+23 LeftHandThumb2 parent=22
+24 LeftHandThumb3 parent=23
+25 RightShoulder parent=3
+26 RightArm parent=25
+27 RightForeArm parent=26
+28 RightHand parent=27
+29 RightHandIndex1 parent=28
+30 RightHandIndex2 parent=29
+31 RightHandIndex3 parent=30
+32 RightHandMiddle1 parent=28
+33 RightHandMiddle2 parent=32
+34 RightHandMiddle3 parent=33
+35 RightHandRing1 parent=28
+36 RightHandRing2 parent=35
+37 RightHandRing3 parent=36
+38 RightHandPinky1 parent=28
+39 RightHandPinky2 parent=38
+40 RightHandPinky3 parent=39
+41 RightHandThumb1 parent=28
+42 RightHandThumb2 parent=41
+43 RightHandThumb3 parent=42
+44 LeftUpLeg parent=0
+45 LeftLeg parent=44
+46 LeftFoot parent=45
+47 LeftToeBase parent=46
+48 RightUpLeg parent=0
+49 RightLeg parent=48
+50 RightFoot parent=49
+51 RightToeBase parent=50
+ANIM combat_idle
+ANIM death_sword
+ANIM hit
+ANIM idle
+ANIM jog
+ANIM jump_over
+ANIM kick
+ANIM point_cast
+ANIM salute
+ANIM walk
+
+
+======================================================================
+FILE: horse_bones.txt
+======================================================================
+(size: 835 bytes)
+SKELETON Skeleton3D bones=32
+0 Root parent=-1
+1 Hips parent=0
+2 Spine parent=1
+3 Chest parent=2
+4 Neck1 parent=3
+5 Neck2 parent=4
+6 Neck3 parent=5
+7 Head parent=6
+8 Jaw parent=7
+9 Ear_L parent=7
+10 Ear_R parent=7
+11 Front_Upper_L parent=3
+12 Front_Lower_L parent=11
+13 Front_Cannon_L parent=12
+14 Front_Hoof_L parent=13
+15 Front_Upper_R parent=3
+16 Front_Lower_R parent=15
+17 Front_Cannon_R parent=16
+18 Front_Hoof_R parent=17
+19 Tail1 parent=1
+20 Tail2 parent=19
+21 Tail3 parent=20
+22 Tail4 parent=21
+23 Tail5 parent=22
+24 Hind_Upper_L parent=1
+25 Hind_Lower_L parent=24
+26 Hind_Cannon_L parent=25
+27 Hind_Hoof_L parent=26
+28 Hind_Upper_R parent=1
+29 Hind_Lower_R parent=28
+30 Hind_Cannon_R parent=29
+31 Hind_Hoof_R parent=30
+ANIM Gallop
+ANIM Graze
+ANIM Idle
+ANIM Rear
+ANIM Trot
+ANIM Walk
+done
+
+
+======================================================================
+FILE: KillUnderShowerII.csproj
+======================================================================
+(size: 425 bytes)
+<Project Sdk="Godot.NET.Sdk/4.3.0">
+  <PropertyGroup>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TargetFramework>net6.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>KillUnderShowerII</RootNamespace>
+  </PropertyGroup>
+</Project>
+
+======================================================================
+KEYWORD MAP (file : line : text)
+======================================================================
+
+--- KnightArmory ---
+scripts\World\KnightArmory.cs:7: public partial class KnightArmory : Node3D
+
+--- CompanionKnight ---
+scripts\Main.cs:14: CompanionKnight.Spawn(this);
+scripts\World\CompanionKnight.cs:6: public partial class CompanionKnight : Node3D
+scripts\World\CompanionKnight.cs:35: var k = new CompanionKnight { Name = "KnightCompanion", AutoPlace = true };
+
+--- HorseMount ---
+scripts\Main.cs:24: AddChild(new HorseMount { Name = "Horse" });
+scripts\Player\ThirdPersonPlayer.cs:4: // change_player1 - fixed third-person player (same node names: HeroBody / Visual / HeroCamRig, HorseMount compatible)
+scripts\World\HorseHerd.cs:36: AddChild(new HorseMount
+scripts\World\HorseMount.cs:4: public partial class HorseMount : Node
+scripts\World\HorseMount.cs:386: static HorseMount Active;
+
+--- GearFit ---
+scripts\World\GearFit.cs:7: public partial class GearFit : Node3D
+scripts\World\GearFit.cs:20: if (model == null) { GD.PushWarning("[GearFit] Model node nahi mili: " + Name); SetPhysicsProcess(false); return; }
+scripts\World\GearFit.cs:35: if (!has) { GD.PushWarning("[GearFit] mesh nahi mila: " + Name); return; }
+scripts\World\GearFit.cs:47: GD.Print("[GearFit] " + Name + " longest=" + longest.ToString("0.###") + " scale=" + sc.ToString("0.####"));
+
+--- GameplayOn ---
+scripts\World\ShopSystem.cs:8: const bool GameplayOn = false;   // true = HUD text, coins, shop menu, weapon
+scripts\World\ShopSystem.cs:52: if (GameplayOn) try { BuildCoins(); } catch (System.Exception ex) { Log("[Shop] ERROR coins: " + ex); }
+scripts\World\ShopSystem.cs:54: if (GameplayOn) Say("Dukaan gaon ke shumal mein khul gayi hai", 5f);
+scripts\World\ShopSystem.cs:486: l.Visible = GameplayOn;
+scripts\World\ShopSystem.cs:517: if (!_ready || !GameplayOn) return;
+
+--- ui_cancel ---
+scripts\Kingdoms\RailMap.cs:48: if (k.Keycode == Key.Escape) SetOpen(false);
+scripts\Player\FreeCamera.cs:39: else if (e is InputEventKey k && k.Pressed && k.Keycode == Key.Escape)
+scripts\Player\FreeCamera.cs:52: if (Input.IsKeyPressed(Key.E)) dir += Vector3.Up;
+scripts\Player\PlayerController.cs:46: if (k.Keycode == Key.Escape) Input.MouseMode = Input.MouseModeEnum.Visible;
+scripts\Player\PlayerController.cs:78: if (Input.IsKeyPressed(Key.E) || Input.IsKeyPressed(Key.Space)) up += 1;
+scripts\Player\ThirdPersonPlayer.cs:350: else if (e is InputEventKey k && k.Pressed && !k.Echo && k.Keycode == Key.Escape)
+scripts\World\HorseMount.cs:425: bool h = Input.IsPhysicalKeyPressed(Key.F) || Input.IsPhysicalKeyPressed(Key.Enter) || Input.IsPhysicalKeyPressed(Key.KpEnter);
+scripts\World\PerfSettings.cs:303: if (k.Keycode == Key.Escape || k.Keycode == Key.F1) SetMenu(!_menu.Visible);
+scripts\World\QualityMenu.cs:367: else if (k.Keycode == Key.Escape && _isOpen) { Close(); GetViewport().SetInputAsHandled(); }
+scripts\World\ShopSystem.cs:520: if (k.PhysicalKeycode == Key.E && (_menu || NearShop())) _menu = !_menu;
+scripts\World\WorldEditor.cs:820: case Key.Escape: SetMode(Mode.Select); Select(null); break;
+scripts\World\WorldEditor.cs:832: case Key.Equal: case Key.KpAdd: ScaleBy(1.1f); break;
+
+--- Key.Escape ---
+scripts\Kingdoms\KingdomMap.cs:60: if (k.Keycode == Key.Escape) SetBig(false);
+scripts\Kingdoms\RailMap.cs:48: if (k.Keycode == Key.Escape) SetOpen(false);
+scripts\Player\FreeCamera.cs:39: else if (e is InputEventKey k && k.Pressed && k.Keycode == Key.Escape)
+scripts\Player\PlayerController.cs:46: if (k.Keycode == Key.Escape) Input.MouseMode = Input.MouseModeEnum.Visible;
+scripts\Player\ThirdPersonPlayer.cs:350: else if (e is InputEventKey k && k.Pressed && !k.Echo && k.Keycode == Key.Escape)
+scripts\Kingdoms\KingdomMap.cs:13: Input.MouseModeEnum _mouseBefore;
+scripts\Kingdoms\KingdomMap.cs:40: _mouseBefore = Input.MouseMode;
+scripts\Kingdoms\KingdomMap.cs:41: Input.MouseMode = Input.MouseModeEnum.Visible;
+scripts\Kingdoms\KingdomMap.cs:44: else Input.MouseMode = _mouseBefore;
+scripts\Kingdoms\RailMap.cs:12: Input.MouseModeEnum _mouseBefore;
+scripts\Kingdoms\RailMap.cs:31: _mouseBefore = Input.MouseMode;
+scripts\Kingdoms\RailMap.cs:32: Input.MouseMode = Input.MouseModeEnum.Visible;
+scripts\Kingdoms\RailMap.cs:35: else Input.MouseMode = _mouseBefore;
+scripts\Player\FreeCamera.cs:20: Input.MouseMode = Input.MouseModeEnum.Captured;
+scripts\Player\FreeCamera.cs:26: if (e is InputEventMouseMotion mm && Input.MouseMode == Input.MouseModeEnum.Captured)
+scripts\Player\FreeCamera.cs:36: else if (Input.MouseMode != Input.MouseModeEnum.Captured)
+scripts\Player\FreeCamera.cs:37: Input.MouseMode = Input.MouseModeEnum.Captured;
+scripts\Player\FreeCamera.cs:41: Input.MouseMode = Input.MouseModeEnum.Visible;
+scripts\Player\PlayerController.cs:29: Input.MouseMode = Input.MouseModeEnum.Captured;
+scripts\Player\PlayerController.cs:34: if (e is InputEventMouseMotion mm && Input.MouseMode == Input.MouseModeEnum.Captured)
+scripts\Player\PlayerController.cs:40: else if (e is InputEventMouseButton mb && mb.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured)
+scripts\Player\PlayerController.cs:42: Input.MouseMode = Input.MouseModeEnum.Captured;
+scripts\Player\PlayerController.cs:46: if (k.Keycode == Key.Escape) Input.MouseMode = Input.MouseModeEnum.Visible;
+scripts\Player\ThirdPersonPlayer.cs:87: Input.MouseMode = Input.MouseModeEnum.Captured;
+scripts\Player\ThirdPersonPlayer.cs:338: if (e is InputEventMouseMotion mm && Input.MouseMode == Input.MouseModeEnum.Captured)
+scripts\Player\ThirdPersonPlayer.cs:345: bool cap = Input.MouseMode == Input.MouseModeEnum.Captured;
+scripts\Player\ThirdPersonPlayer.cs:348: else if (mb.ButtonIndex == MouseButton.Left && !cap) Input.MouseMode = Input.MouseModeEnum.Captured;
+scripts\Player\ThirdPersonPlayer.cs:352: Input.MouseMode = Input.MouseMode == Input.MouseModeEnum.Captured
+scripts\Player\ThirdPersonPlayer.cs:353: ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+scripts\World\PerfSettings.cs:50: Input.MouseModeEnum _mouseBefore;
+scripts\World\PerfSettings.cs:293: if (open) { _mouseBefore = Input.MouseMode; Input.MouseMode = Input.MouseModeEnum.Visible; }
+scripts\World\PerfSettings.cs:294: else Input.MouseMode = _mouseBefore;
+scripts\World\PerfSettings.cs:310: && !_menu.Visible && Input.MouseMode == Input.MouseModeEnum.Visible
+scripts\World\QualityMenu.cs:85: Input.MouseModeEnum _prevMouse = Input.MouseModeEnum.Visible;
+scripts\World\QualityMenu.cs:373: _prevMouse = Input.MouseMode;
+scripts\World\QualityMenu.cs:374: Input.MouseMode = Input.MouseModeEnum.Visible;
+scripts\World\QualityMenu.cs:386: if (_prevMouse == Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Captured;
+scripts\World\ShopSystem.cs:527: && Input.MouseMode == Input.MouseModeEnum.Captured && _equipped && !_menu && _cooldown <= 0)
+scripts\World\WorldEditor.cs:725: Input.MouseMode = _prevMouse;
+scripts\World\WorldEditor.cs:769: Input.MouseMode = mb.Pressed ? Input.MouseModeEnum.Captured : Input.MouseModeEnum.Visible;
+
+======================================================================
+MODEL DUMP (bones + animations)
+======================================================================
+
+################ MODEL: res://assets/player/knight.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=52
+  Bones: Hips, Spine, Spine1, Spine2, Neck, Head, LeftShoulder, LeftArm, LeftForeArm, LeftHand, LeftHandIndex1, LeftHandIndex2, LeftHandIndex3, LeftHandMiddle1, LeftHandMiddle2, LeftHandMiddle3, LeftHandRing1, LeftHandRing2, LeftHandRing3, LeftHandPinky1, LeftHandPinky2, LeftHandPinky3, LeftHandThumb1, LeftHandThumb2, LeftHandThumb3, RightShoulder, RightArm, RightForeArm, RightHand, RightHandIndex1, RightHandIndex2, RightHandIndex3, RightHandMiddle1, RightHandMiddle2, RightHandMiddle3, RightHandRing1, RightHandRing2, RightHandRing3, RightHandPinky1, RightHandPinky2, RightHandPinky3, RightHandThumb1, RightHandThumb2, RightHandThumb3, LeftUpLeg, LeftLeg, LeftFoot, LeftToeBase, RightUpLeg, RightLeg, RightFoot, RightToeBase
+AnimationPlayer count: 1
+  Animations: combat_idle(10.54s), death_sword(2.38s), hit(1.42s), idle(8.33s), jog(0.67s), jump_over(1.17s), kick(1.42s), point_cast(4.67s), salute(2.83s), walk(1s)
+MeshInstance3D count: 1
+
+################ MODEL: res://assets/kingdom/knights/knight-paladin.glb
+Skeleton3D count: 0
+AnimationPlayer count: 0
+MeshInstance3D count: 2
+
+################ MODEL: res://assets/kingdom/knights/knight-dread-nemesis.glb
+Skeleton3D count: 0
+AnimationPlayer count: 0
+MeshInstance3D count: 7
+
+################ MODEL: res://assets/vehicles/warhorse/Warhorse_Lite/Warhorse_Lite.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=39
+  Bones: root, pelvis, spine_01, spine_02, saddle_socket, stirrup_L, stirrup_R, spine_03, neck_01, neck_02, neck_03, head, ear_L, ear_R, jaw, mouth_socket, scapula_L, upperarm_L, forearm_L, hand_L, finger_L, scapula_R, upperarm_R, forearm_R, hand_R, finger_R, tail_01, tail_02, tail_03, tail_04, tail_05, thigh_L, calf_L, foot_L, toe_L, thigh_R, calf_R, foot_R, toe_R
+AnimationPlayer count: 1
+  Animations: canter_loop(0.67s), idle_loop(4s), rear(2.5s), walk_loop(1.2s)
+MeshInstance3D count: 1
+
+################ MODEL: res://assets/vehicles/horses/war-horse.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=32
+  Bones: Root, Hips, Spine, Chest, Neck1, Neck2, Neck3, Head, Jaw, Ear_L, Ear_R, Front_Upper_L, Front_Lower_L, Front_Cannon_L, Front_Hoof_L, Front_Upper_R, Front_Lower_R, Front_Cannon_R, Front_Hoof_R, Tail1, Tail2, Tail3, Tail4, Tail5, Hind_Upper_L, Hind_Lower_L, Hind_Cannon_L, Hind_Hoof_L, Hind_Upper_R, Hind_Lower_R, Hind_Cannon_R, Hind_Hoof_R
+AnimationPlayer count: 1
+  Animations: Gallop(0.5s), Graze(4s), Idle(4s), Rear(2.6s), Trot(0.72s), Walk(1.1s)
+MeshInstance3D count: 1
+
+################ MODEL: res://assets/vehicles/horses/bay-horse.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=32
+  Bones: Root, Hips, Spine, Chest, Neck1, Neck2, Neck3, Head, Jaw, Ear_L, Ear_R, Front_Upper_L, Front_Lower_L, Front_Cannon_L, Front_Hoof_L, Front_Upper_R, Front_Lower_R, Front_Cannon_R, Front_Hoof_R, Tail1, Tail2, Tail3, Tail4, Tail5, Hind_Upper_L, Hind_Lower_L, Hind_Cannon_L, Hind_Hoof_L, Hind_Upper_R, Hind_Lower_R, Hind_Cannon_R, Hind_Hoof_R
+AnimationPlayer count: 1
+  Animations: Gallop(0.5s), Graze(4s), Idle(4s), Rear(2.6s), Trot(0.72s), Walk(1.1s)
+MeshInstance3D count: 1
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Large/Rig_Large_CombatMelee.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, upperleg.r, lowerleg.r, foot.r, toes.r, upperleg.l, lowerleg.l, foot.l, toes.l, spine, chest, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, head, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l
+AnimationPlayer count: 1
+  Animations: Melee_1H_Slash(1.57s), Melee_1H_Stab(1.4s), Melee_2H_Attack(1.33s), Melee_2H_Idle(1.57s), Melee_2H_Slam(2.83s), Melee_Block(1.07s), Melee_Block_Attack(1.03s), Melee_Block_Hit(0.67s), Melee_Blocking(1.07s), Melee_Dualwield_Slash(1.03s), Melee_Dualwield_SlashCombo(1.6s), Melee_Unarmed_Idle(1.07s), Melee_Unarmed_Kick(1.7s), Melee_Unarmed_Punch(1.23s), Melee_Unarmed_Smash(3.47s), T-Pose(0s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Large/Rig_Large_General.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, upperleg.l, lowerleg.l, foot.l, toes.l, upperleg.r, lowerleg.r, foot.r, toes.r, spine, chest, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, head
+AnimationPlayer count: 1
+  Animations: Death_A(1.67s), Death_A_Pose(0s), Hit_A(0.7s), Idle_A(1.97s), Idle_B(6s), T-Pose(0s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Large/Rig_Large_MovementAdvanced.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, upperleg.r, lowerleg.r, foot.r, toes.r, spine, chest, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, head, upperleg.l, lowerleg.l, foot.l, toes.l
+AnimationPlayer count: 1
+  Animations: Dodge_Backwards(0.33s), Dodge_Forward(0.33s), Dodge_Left(0.33s), Dodge_Right(0.33s), T-Pose(0s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Large/Rig_Large_MovementBasic.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, spine, chest, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, head, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, upperleg.l, lowerleg.l, foot.l, toes.l, upperleg.r, lowerleg.r, foot.r, toes.r
+AnimationPlayer count: 1
+  Animations: Running_A(1.07s), T-Pose(0s), Walking_A(1.07s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Large/Rig_Large_Simulation.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, upperleg.l, lowerleg.l, foot.l, toes.l, upperleg.r, lowerleg.r, foot.r, toes.r, spine, chest, head, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l
+AnimationPlayer count: 1
+  Animations: Flexing(4.3s), T-Pose(0s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Large/Rig_Large_Special.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, spine, chest, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, head, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, upperleg.r, lowerleg.r, foot.r, toes.r, upperleg.l, lowerleg.l, foot.l, toes.l
+AnimationPlayer count: 1
+  Animations: EXPERIMENTAL_Large_Transform(1.67s), T-Pose(0s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_CombatMelee.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, upperleg.l, lowerleg.l, foot.l, toes.l, spine, chest, head, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, upperleg.r, lowerleg.r, foot.r, toes.r
+AnimationPlayer count: 1
+  Animations: Melee_1H_Attack_Chop(1.07s), Melee_1H_Attack_Jump_Chop(1.33s), Melee_1H_Attack_Slice_Diagonal(1s), Melee_1H_Attack_Slice_Horizontal(1.37s), Melee_1H_Attack_Stab(1.6s), Melee_2H_Attack_Chop(1.63s), Melee_2H_Attack_Slice(1.1s), Melee_2H_Attack_Spin(2.4s), Melee_2H_Attack_Spinning(0.67s), Melee_2H_Attack_Stab(1.6s), Melee_2H_Idle(1.07s), Melee_Block(1.07s), Melee_Block_Attack(1.07s), Melee_Block_Hit(1.07s), Melee_Blocking(1.07s), Melee_Dualwield_Attack_Chop(1.27s), Melee_Dualwield_Attack_Slice(1.17s), Melee_Dualwield_Attack_Stab(1.6s), Melee_Unarmed_Attack_Kick(0.93s), Melee_Unarmed_Attack_Punch_A(1.17s), Melee_Unarmed_Idle(1.07s), T-Pose(0s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_CombatRanged.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, upperleg.r, lowerleg.r, foot.r, toes.r, spine, chest, head, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, upperleg.l, lowerleg.l, foot.l, toes.l
+AnimationPlayer count: 1
+  Animations: Ranged_1H_Aiming(1.07s), Ranged_1H_Reload(1.17s), Ranged_1H_Shoot(1.07s), Ranged_1H_Shooting(1.6s), Ranged_2H_Aiming(1.6s), Ranged_2H_Reload(1.6s), Ranged_2H_Shoot(1.07s), Ranged_2H_Shooting(1.07s), Ranged_Bow_Aiming_Idle(1.83s), Ranged_Bow_Draw(1.33s), Ranged_Bow_Draw_Up(1.33s), Ranged_Bow_Idle(1.57s), Ranged_Bow_Release(1.33s), Ranged_Bow_Release_Up(1.37s), Ranged_Magic_Raise(2.1s), Ranged_Magic_Shoot(0.93s), Ranged_Magic_Spellcasting(0.67s), Ranged_Magic_Spellcasting_Long(2.53s), Ranged_Magic_Summon(4.3s), T-Pose(0s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_General.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, upperleg.l, lowerleg.l, foot.l, toes.l, spine, chest, head, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, upperleg.r, lowerleg.r, foot.r, toes.r
+AnimationPlayer count: 1
+  Animations: Death_A(0.8s), Death_A_Pose(0s), Death_B(2.63s), Death_B_Pose(0s), Hit_A(0.67s), Hit_B(0.87s), Idle_A(1.07s), Idle_B(2.13s), Interact(1.3s), PickUp(1.3s), Spawn_Air(1.3s), Spawn_Ground(1.3s), T-Pose(0s), Throw(1.37s), Use_Item(1.6s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_MovementAdvanced.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, spine, chest, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, head, upperleg.l, lowerleg.l, foot.l, toes.l, upperleg.r, lowerleg.r, foot.r, toes.r
+AnimationPlayer count: 1
+  Animations: Crawling(1.07s), Crouching(1.07s), Dodge_Backward(0.4s), Dodge_Forward(0.4s), Dodge_Left(0.4s), Dodge_Right(0.4s), Running_HoldingBow(0.8s), Running_HoldingRifle(0.8s), Running_Strafe_Left(0.8s), Running_Strafe_Right(0.8s), Sneaking(2.13s), T-Pose(0s), Walking_Backwards(1.07s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_MovementBasic.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, upperleg.r, lowerleg.r, foot.r, toes.r, spine, chest, head, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, upperleg.l, lowerleg.l, foot.l, toes.l
+AnimationPlayer count: 1
+  Animations: Jump_Full_Long(2.33s), Jump_Full_Short(1.17s), Jump_Idle(1.07s), Jump_Land(0.67s), Jump_Start(0.6s), Running_A(0.8s), Running_B(0.8s), T-Pose(0s), Walking_A(1.07s), Walking_B(1.07s), Walking_C(1.6s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_Simulation.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, upperleg.r, lowerleg.r, foot.r, toes.r, spine, chest, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, head, upperleg.l, lowerleg.l, foot.l, toes.l
+AnimationPlayer count: 1
+  Animations: Cheering(1.67s), Lie_Down(3s), Lie_Idle(2.67s), Lie_StandUp(2.33s), Push_Ups(1.03s), Sit_Chair_Down(0.8s), Sit_Chair_Idle(3.6s), Sit_Chair_StandUp(0.8s), Sit_Floor_Down(1s), Sit_Floor_Idle(4s), Sit_Floor_StandUp(1.13s), Sit_Ups(1.73s), T-Pose(0s), Waving(2.13s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_Special.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, upperleg.r, lowerleg.r, foot.r, toes.r, upperleg.l, lowerleg.l, foot.l, toes.l, spine, chest, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, head
+AnimationPlayer count: 1
+  Animations: EXPERIMENTAL_Medium_Transform(1s), Skeletons_Awaken_Floor(2.3s), Skeletons_Awaken_Floor_Long(3.83s), Skeletons_Awaken_Standing(1s), Skeletons_Death(2s), Skeletons_Death_Pose(0s), Skeletons_Death_Resurrect(2.7s), Skeletons_Idle(4.27s), Skeletons_Inactive_Floor_Pose(0s), Skeletons_Inactive_Standing_Pose(0s), Skeletons_Spawn_Ground(3.57s), Skeletons_Taunt(1.03s), Skeletons_Taunt_Longer(3s), Skeletons_Walking(1.6s), T-Pose(0s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_Tools.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, spine, chest, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, head, upperleg.r, lowerleg.r, foot.r, toes.r, upperleg.l, lowerleg.l, foot.l, toes.l
+AnimationPlayer count: 1
+  Animations: Chop(4.33s), Chopping(1.33s), Dig(4.67s), Digging(1.4s), Fishing_Bite(2.23s), Fishing_Cast(1.93s), Fishing_Catch(3.23s), Fishing_Idle(2.33s), Fishing_Reeling(1.6s), Fishing_Struggling(3.43s), Fishing_Tug(1.9s), Hammer(4.33s), Hammering(2.67s), Holding_A(1s), Holding_B(1s), Holding_C(1s), Lockpick(3s), Lockpicking(2.33s), Pickaxe(6.03s), Pickaxing(3.73s), Saw(2.4s), Sawing(0.67s), T-Pose(0s), Work_A(2.53s), Work_B(3.1s), Work_C(3.67s), Working_A(1.5s), Working_B(2.53s), Working_C(2s)
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Mannequin Character/characters/Mannequin_Large.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=23
+  Bones: root, hips, spine, chest, upperarm.l, lowerarm.l, wrist.l, hand.l, handslot.l, head, upperarm.r, lowerarm.r, wrist.r, hand.r, handslot.r, upperleg.l, lowerleg.l, foot.l, toes.l, upperleg.r, lowerleg.r, foot.r, toes.r
+AnimationPlayer count: 0
+MeshInstance3D count: 6
+
+################ MODEL: res://assets/player/kaykit/KayKit_Character_Animations_1.1/Mannequin Character/characters/Mannequin_Medium.glb
+Skeleton3D count: 1
+  Skeleton: Skeleton3D  bones=21
+  Bones: root, hips, upperleg.l, lowerleg.l, foot.l, toes.l, spine, chest, upperarm.r, lowerarm.r, wrist.r, hand.r, head, upperarm.l, lowerarm.l, wrist.l, hand.l, upperleg.r, lowerleg.r, foot.r, toes.r
+AnimationPlayer count: 0
+MeshInstance3D count: 6
+

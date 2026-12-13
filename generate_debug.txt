@@ -1,0 +1,455 @@
+WorldEditor.cs lines: 1117
+------- line 24 -------
+   24: 
+   25:     Key _toggleKey = Key.Tab;
+   26:     int _frames;
+   27:     bool _ready, _editing, _looking, _dragging, _suppress;
+   28:     Mode _mode = Mode.Select;
+   29:     Placed _sel;
+   30:     Node3D _root, _ghost;
+   31:     string _ghostPath;
+   32:     float _ghostYaw, _ghostScale = 1f;
+   33: 
+   34:     Camera3D _cam, _prevCam;
+   35:     float _yaw, _pitch, _speed = 20f, _planeY;
+   36:     CharacterBody3D _player;
+   37:     Node.ProcessModeEnum _prevPM;
+   38:     Input.MouseModeEnum _prevMouse = Input.MouseModeEnum.Visible;
+   39:     MeshInstance3D _hl;
+   40: 
+   41:     // UI
+   42:     CanvasLayer _layer;
+   43:     PanelContainer _panel;
+   44:     Button _toggleBtn;
+   45:     OptionButton _cat;
+   46:     LineEdit _search;
+   47:     ItemList _list;
+   48:     Label _selLabel, _modeLabel, _status;
+   49:     SpinBox _px, _py, _pz, _rx, _ry, _rz, _sc, _stepMove, _stepRot, _snap;
+------- line 63 -------
+   63:             Init(scene);
+   64:             return;
+   65:         }
+   66:         if (!_editing || _cam == null) return;
+   67:         KeepCursor();
+   68:         CameraMove((float)delta);
+   69:         UpdateGhost(); UpdateStamp();
+   70:         UpdateHighlight();
+   71:     }
+   72: 
+   73:     void Init(Node scene)
+   74:     {
+   75:         LoadConfig();
+   76:         ProcessPriority = 10000;
+   77:         ProcessPhysicsPriority = 10000;
+   78:         _root = new Node3D { Name = "WorldEdits", TopLevel = true };
+   79:         scene.AddChild(_root);
+   80: 
+   81:         _hl = new MeshInstance3D { Mesh = new BoxMesh { Size = Vector3.One }, TopLevel = true, Visible = false };
+   82:         _hl.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+   83:         _hl.MaterialOverride = new StandardMaterial3D
+   84:         {
+   85:             ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+   86:             AlbedoColor = new Color(1f, 0.9f, 0.2f, 0.25f),
+   87:             Transparency = BaseMaterial3D.TransparencyEnum.Alpha
+   88:         };
+------- line 313 -------
+  313:     }
+  314: 
+  315:     Label _toast;
+  316:     void Status(string s)
+  317:     {
+  318:         if (_status != null) _status.Text = s;
+  319:         if (_toast != null) _toast.Text = s;
+  320:         GD.Print("[WorldEditor] " + s);
+  321:     }
+  322: 
+  323:     // ------------------------------------------------------------------ toggle
+  324:     public override void _Input(InputEvent e)
+  325:     {
+  326:         if (!_ready || _root == null) return;
+  327:         if (_editing && e is InputEventKey gk && gk.Pressed && !gk.Echo && gk.Keycode == Key.G && !(GetViewport().GuiGetFocusOwner() is LineEdit))
+  328:         {
+  329:             StartStamp();
+  330:             GetViewport().SetInputAsHandled();
+  331:             return;
+  332:         }
+  333:         if (e is InputEventKey k && k.Pressed && !k.Echo && k.Keycode == _toggleKey)
+  334:         {
+  335:             if (GetViewport().GuiGetFocusOwner() is LineEdit) return;
+  336:             Toggle();
+  337:             GetViewport().SetInputAsHandled();
+  338:         }
+  339:     }
+  340: 
+  341:     // Editor open = cursor always visible (unless holding RIGHT mouse to look around).
+  342:     void KeepCursor()
+  343:     {
+  344:         if (!_editing) return;
+  345:         var want = _looking ? Input.MouseModeEnum.Captured : Input.MouseModeEnum.Visible;
+  346:         if (Input.MouseMode != want) Input.MouseMode = want;
+  347:     }
+  348: 
+  349:     public override void _PhysicsProcess(double delta)
+  350:     {
+  351:         if (_ready && _editing) KeepCursor();
+  352:     }
+  353:         // ======================= RANDOM DESIGN GENERATOR (change12) =======================
+  354:     class G { public string[] N; public int A, B; public float R0, R1, S0, S1; public bool Face; }
+  355:     class SP { public string Path; public Vector3 Pos; public float Yaw, Scale; public Node3D Node; }
+  356: 
+  357:     static G Gp(string names, int a, int b, float r0, float r1, bool face, float s0 = 1f, float s1 = 1f)
+  358:     {
+  359:         return new G { N = names.Split(','), A = a, B = b, R0 = r0, R1 = r1, Face = face, S0 = s0, S1 = s1 };
+  360:     }
+  361: 
+  362:     static readonly string[] ThemeNames = { "Random mix", "Western town", "Farm", "Village", "Forest grove", "Camp", "Military outpost", "Medieval hamlet", "Mining site" };
+  363: 
+  364:     static G[] ThemeGroups(string t)
+  365:     {
+  366:         switch (t)
+  367:         {
+  368:             case "Western town": return new[] {
+  369:                 Gp("sm_facade_saloon,sm_facade_bank,sm_facade_general_store,sm_facade_sheriff", 3, 4, 0.55f, 0.8f, true),
+  370:                 Gp("sm_well,sm_water_tower", 1, 1, 0f, 0.15f, false),
+  371:                 Gp("sm_hitching_post,sm_water_trough", 2, 4, 0.3f, 0.55f, false),
+  372:                 Gp("sm_barrel,sm_crate,sm_crate_stack", 3, 6, 0.2f, 0.9f, false),
+  373:                 Gp("sm_signpost,sm_telegraph_pole", 2, 3, 0.5f, 1f, false),
+------- line 445 -------
+  445:         vb.AddChild(new Label { Text = "RANDOM DESIGN (G)" });
+  446:         _themeOpt = new OptionButton();
+  447:         foreach (var t in ThemeNames) _themeOpt.AddItem(t);
+  448:         _themeOpt.ItemSelected += i => { if (_mode == Mode.Stamp) StartStamp(); };
+  449:         vb.AddChild(_themeOpt);
+  450:         var g = new GridContainer { Columns = 2 };
+  451:         vb.AddChild(g);
+  452:         _areaR = Spin(g, "Area radius (m)", 3, 500, 1, 25);
+  453:         _autoRegen = new CheckBox { Text = "New design after each stamp", FocusMode = Control.FocusModeEnum.None };
+  454:         vb.AddChild(_autoRegen);
+  455:         _flipFace = new CheckBox { Text = "Flip facing 180 (agar ghar ulta ho)", FocusMode = Control.FocusModeEnum.None };
+  456:         vb.AddChild(_flipFace);
+  457:         vb.AddChild(Btn("GENERATE / REGENERATE", StartStamp));
+  458:         _stampInfo = new Label { Text = "", AutowrapMode = TextServer.AutowrapMode.WordSmart };
+  459:         vb.AddChild(_stampInfo);
+  460:         vb.AddChild(new HSeparator());
+  461:     }
+  462: 
+  463:     void StartStamp()
+  464:     {
+  465:         GD.Print("[WorldEditor] StartStamp called, editing=" + _editing + " mode=" + _mode);
+  466:         Status("Generate dabaya...");
+  467:         try { StartStampInner(); }
+  468:         catch (System.Exception ex)
+  469:         {
+  470:             GD.PrintErr("[WorldEditor] StartStamp fail: " + ex);
+  471:             Status("ERROR: " + ex.Message);
+  472:         }
+  473:     }
+  474: 
+  475:     void StartStampInner()
+  476:     {
+  477:         if (!_editing) return;
+  478:         SetMode(Mode.Stamp);
+  479:         Select(null);
+  480:         GenerateStamp();
+  481:     }
+  482: 
+  483:     void ClearStampNodes()
+  484:     {
+  485:         foreach (var s in _sp) if (s.Node != null && IsInstanceValid(s.Node)) s.Node.QueueFree();
+  486:         _sp.Clear();
+  487:     }
+  488: 
+  489:     void ClearStamp()
+  490:     {
+  491:         ClearStampNodes();
+  492:         if (_stamp != null && IsInstanceValid(_stamp)) _stamp.QueueFree();
+  493:         _stamp = null;
+  494:         if (_stampInfo != null) _stampInfo.Text = "";
+  495:     }
+  496: 
+  497:     void GenerateStamp()
+  498:     {
+  499:         try { GenerateStampInner(); }
+  500:         catch (System.Exception ex)
+  501:         {
+  502:             GD.PrintErr("[WorldEditor] generate fail: " + ex);
+  503:             Status("Generate error: " + ex.Message);
+  504:         }
+  505:     }
+  506: 
+  507:     void GenerateStampInner()
+  508:     {
+  509:         ClearStampNodes();
+  510:         if (_byName == null)
+  511:         {
+  512:             _byName = new Dictionary<string, string>();
+  513:             foreach (var a in _assets)
+  514:             {
+  515:                 string n = System.IO.Path.GetFileNameWithoutExtension(a.Value).ToLowerInvariant();
+  516:                 if (!_byName.ContainsKey(n)) _byName[n] = a.Value;
+  517:             }
+  518:         }
+  519:         string theme = _themeOpt.GetItemText(_themeOpt.Selected);
+  520:         if (theme == "Random mix") theme = ThemeNames[1 + _rng.Next(ThemeNames.Length - 1)];
+  521:         if (_stamp == null || !IsInstanceValid(_stamp)) { _stamp = new Node3D(); _root.AddChild(_stamp); }
+  522: 
+  523:         float R = (float)_areaR.Value;
+  524:         float flip = _flipFace.ButtonPressed ? 180f : 0f;
+  525:         var circles = new List<Vector3>();   // x, z, radius
+  526:         foreach (var g in ThemeGroups(theme))
+  527:         {
+  528:             int count = g.A + _rng.Next(g.B - g.A + 1);
+  529:             for (int i = 0; i < count; i++)
+------- line 613 -------
+  613:             }
+  614:             if (AddPlaced(s.Path, wp, new Vector3(0f, _stampYaw + s.Yaw, 0f), Vector3.One * s.Scale, _newSolid.ButtonPressed) != null) n++;
+  615:         }
+  616:         Status("Design place hua: " + n + " objects (total " + _objs.Count + "). Save dabana mat bhoolna.");
+  617:         if (_autoRegen.ButtonPressed) GenerateStamp();
+  618:     }
+  619:     void Toggle() { if (_editing) Exit(); else Enter(); }
+  620: 
+  621:     void Enter()
+  622:     {
+  623:         var scene = GetTree().CurrentScene;
+  624:         if (scene == null || _root == null) return;
+  625:         _prevCam = GetViewport().GetCamera3D();
+  626:         if (_cam == null)
+  627:         {
+  628:             _cam = new Camera3D { Far = 4000f, Fov = 75f };
+  629:             scene.AddChild(_cam);
+  630:         }
+  631:         _player = FindBody(scene);
+  632:         _planeY = _player != null ? _player.GlobalPosition.Y : 0f;
+  633: 
+  634:         if (_prevCam != null && _prevCam != _cam) _cam.GlobalTransform = _prevCam.GlobalTransform;
+  635:         else if (_player != null) _cam.GlobalPosition = _player.GlobalPosition + new Vector3(0f, 6f, 10f);
+  636:         _yaw = _cam.GlobalRotation.Y;
+  637:         _pitch = _cam.GlobalRotation.X;
+  638:         _cam.Rotation = new Vector3(_pitch, _yaw, 0f);
+  639:         _cam.Current = true;
+  640: 
+  641:         if (_player != null)
+------- line 646 -------
+  646:         _prevMouse = Input.MouseMode;
+  647:         Input.MouseMode = Input.MouseModeEnum.Visible;
+  648: 
+  649:         _editing = true;
+  650:         _panel.Visible = true;
+  651:         _toggleBtn.Position = new Vector2(PanelW + 10f, 10f);
+  652:         Status("Editor ON");
+  653:     }
+  654: 
+  655:     void Exit()
+  656:     {
+  657:         SetMode(Mode.Select);
+  658:         Select(null);
+  659:         _editing = false;
+  660:         _looking = false;
+  661:         _dragging = false;
+  662:         _panel.Visible = false;
+  663:         _toggleBtn.Position = new Vector2(10f, 10f);
+  664:         _hl.Visible = false;
+  665:         if (_prevCam != null && IsInstanceValid(_prevCam)) _prevCam.Current = true;
+  666:         if (_player != null && IsInstanceValid(_player)) _player.ProcessMode = _prevPM;
+  667:         Input.MouseMode = _prevMouse;
+  668:     }
+  669: 
+  670:     CharacterBody3D FindBody(Node n)
+  671:     {
+  672:         if (n == null) return null;
+  673:         if (n is CharacterBody3D cb) return cb;
+  674:         foreach (var c in n.GetChildren())
+  675:         {
+  676:             var r = FindBody(c);
+  677:             if (r != null) return r;
+  678:         }
+  679:         return null;
+  680:     }
+  681: 
+------- line 699 -------
+  699:     }
+  700: 
+  701:     // ------------------------------------------------------------------ input
+  702:     public override void _UnhandledInput(InputEvent e)
+  703:     {
+  704:         if (!_ready || !_editing || _cam == null) return;
+  705: 
+  706:         if (e is InputEventMouseButton mb)
+  707:         {
+  708:             if (mb.ButtonIndex == MouseButton.Right)
+  709:             {
+  710:                 _looking = mb.Pressed;
+  711:                 Input.MouseMode = mb.Pressed ? Input.MouseModeEnum.Captured : Input.MouseModeEnum.Visible;
+  712:                 return;
+  713:             }
+  714:             if (mb.ButtonIndex == MouseButton.WheelUp && mb.Pressed) { _speed = Mathf.Min(_speed * 1.2f, 500f); Status("Camera speed " + Mathf.Round(_speed)); return; }
+  715:             if (mb.ButtonIndex == MouseButton.WheelDown && mb.Pressed) { _speed = Mathf.Max(_speed / 1.2f, 1f); Status("Camera speed " + Mathf.Round(_speed)); return; }
+  716:             if (mb.ButtonIndex == MouseButton.Left)
+  717:             {
+  718:                 if (mb.Pressed)
+  719:                 {
+  720:                     GetViewport().GuiReleaseFocus();
+  721:                     if (_mode == Mode.Stamp) PlaceStamp(); else if (_mode == Mode.Place && _ghost != null) PlaceGhost();
+  722:                     else
+  723:                     {
+  724:                         var p = PickObject(mb.Position);
+  725:                         Select(p);
+  726:                         _dragging = p != null;
+  727:                     }
+  728:                 }
+  729:                 else _dragging = false;
+  730:             }
+  731:             return;
+  732:         }
+  733: 
+  734:         if (e is InputEventMouseMotion mm)
+  735:         {
+  736:             if (_looking)
+  737:             {
+------- line 760 -------
+  760:         switch (k.Keycode)
+  761:         {
+  762:             case Key.Escape: SetMode(Mode.Select); Select(null); break;
+  763:             case Key.G: if (!k.Echo) StartStamp(); break;
+  764:             case Key.R: if (!k.Echo) RotateStep(k.ShiftPressed); break;
+  765:             case Key.Delete: case Key.Backspace: if (!k.Echo) DeleteSel(); break;
+  766:             case Key.D: if (k.CtrlPressed && !k.Echo) Duplicate(); break;
+  767:             case Key.Up: Nudge(0, 1, 0); break;
+  768:             case Key.Down: Nudge(0, -1, 0); break;
+  769:             case Key.Left: Nudge(-1, 0, 0); break;
+  770:             case Key.Right: Nudge(1, 0, 0); break;
+  771:             case Key.Pageup: Nudge(0, 0, 1); break;
+  772:             case Key.Pagedown: Nudge(0, 0, -1); break;
+  773:             case Key.Equal: case Key.KpAdd: ScaleBy(1.1f); break;
+  774:             case Key.Minus: case Key.KpSubtract: ScaleBy(1f / 1.1f); break;
+  775:         }
+  776:     }
+  777: 
+  778:     // ------------------------------------------------------------------ picking / ground
+  779:     bool GroundHit(Vector2 mp, out Vector3 pos, Godot.Collections.Array<Rid> exclude)
+  780:     {
+  781:         Vector3 from = _cam.ProjectRayOrigin(mp);
+  782:         Vector3 dir = _cam.ProjectRayNormal(mp);
+  783:         var q = PhysicsRayQueryParameters3D.Create(from, from + dir * 4000f);
+  784:         if (exclude != null) q.Exclude = exclude;
+  785:         var r = _cam.GetWorld3D().DirectSpaceState.IntersectRay(q);
+------- line 905 -------
+  905:     {
+  906:         if (_ghost == null) return;
+  907:         AddPlaced(_ghostPath, _ghost.Position, new Vector3(0f, _ghostYaw, 0f), Vector3.One * _ghostScale, _newSolid.ButtonPressed);
+  908:         Status("Placed. (" + _objs.Count + " objects)");
+  909:     }
+  910: 
+  911:     Placed AddPlaced(string path, Vector3 pos, Vector3 rotDeg, Vector3 scale, bool solid)
+  912:     {
+  913:         var node = Instance(path);
+  914:         if (node == null) { Status("Model nahi mila: " + path); return null; }
+  915:         _root.AddChild(node);
+  916:         node.Position = pos;
+  917:         node.RotationDegrees = rotDeg;
+  918:         node.Scale = scale;
+  919:         var p = new Placed { Node = node, Path = path };
+  920:         _objs.Add(p);
+  921:         if (solid) SetSolid(p, true);
+  922:         return p;
+  923:     }
+  924: 
+  925:     void SetSolid(Placed p, bool on)
+  926:     {
+  927:         if (on && p.Body == null)
+  928:         {
+  929:             bool has = false; Aabb box = new Aabb();
+  930:             CollectLocal(p.Node, p.Node.GlobalTransform.AffineInverse(), ref box, ref has);
+  931:             if (!has) return;
+  932:             Vector3 s = box.Size;
+  933:             s = new Vector3(Mathf.Max(s.X, 0.1f), Mathf.Max(s.Y, 0.1f), Mathf.Max(s.Z, 0.1f));
+  934:             var body = new StaticBody3D();
+  935:             body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = s }, Position = box.GetCenter() });
+  936:             p.Node.AddChild(body);
+------- line 1034 -------
+ 1034:             _sel.Node.GlobalPosition = (Vector3)r["position"];
+ 1035:             Refresh();
+ 1036:         }
+ 1037:         else Status("Neeche zameen nahi mili.");
+ 1038:     }
+ 1039: 
+ 1040:     void Duplicate()
+ 1041:     {
+ 1042:         if (_sel == null) return;
+ 1043:         var o = _sel;
+ 1044:         float off = Mathf.Max(2f, (float)_stepMove.Value);
+ 1045:         var n = AddPlaced(o.Path, o.Node.Position + RightVec() * off, o.Node.RotationDegrees, o.Node.Scale, o.Body != null);
+ 1046:         if (n != null) Select(n);
+ 1047:     }
+ 1048: 
+ 1049:     void DeleteSel()
+ 1050:     {
+ 1051:         if (_sel == null) return;
+ 1052:         _objs.Remove(_sel);
+ 1053:         _sel.Node.QueueFree();
+ 1054:         _sel = null;
+ 1055:         _dragging = false;
+ 1056:         Refresh();
+ 1057:         Status("Deleted. (" + _objs.Count + " objects)");
+ 1058:     }
+ 1059: 
+ 1060:     // ------------------------------------------------------------------ save / load
+ 1061:     void SaveEdits()
+ 1062:     {
+ 1063:         var arr = new Godot.Collections.Array();
+ 1064:         foreach (var o in _objs)
+ 1065:         {
+ 1066:             var d = new Godot.Collections.Dictionary();
+ 1067:             d["path"] = o.Path;
+ 1068:             Vector3 p = o.Node.Position, r = o.Node.RotationDegrees, s = o.Node.Scale;
+ 1069:             d["pos"] = new Godot.Collections.Array { p.X, p.Y, p.Z };
+ 1070:             d["rot"] = new Godot.Collections.Array { r.X, r.Y, r.Z };
+ 1071:             d["scale"] = new Godot.Collections.Array { s.X, s.Y, s.Z };
+ 1072:             d["solid"] = o.Body != null;
+ 1073:             arr.Add(d);
+ 1074:         }
+ 1075:         string text = Json.Stringify(arr, "  ");
+ 1076:         if (WriteText(SaveRes, text)) Status("Saved " + _objs.Count + " objects -> world_edits.json");
+ 1077:         else if (WriteText(SaveUser, text)) Status("Saved (user folder): " + _objs.Count + " objects");
+ 1078:         else Status("SAVE FAIL - file likh nahi saka.");
+ 1079:     }
+ 1080: 
+ 1081:     bool WriteText(string path, string text)
+ 1082:     {
+ 1083:         using var f = FileAccess.Open(path, FileAccess.ModeFlags.Write);
+ 1084:         if (f == null) return false;
+ 1085:         f.StoreString(text);
+ 1086:         return true;
+ 1087:     }
+ 1088: 
+ 1089:     Vector3 V3(Godot.Collections.Array a)
+ 1090:     {
+ 1091:         return new Vector3(a[0].AsSingle(), a[1].AsSingle(), a[2].AsSingle());
+ 1092:     }
+ 1093: 
+ 1094:     void LoadEdits()
+ 1095:     {
+ 1096:         Select(null);
+ 1097:         foreach (var o in _objs) if (IsInstanceValid(o.Node)) o.Node.QueueFree();
+ 1098:         _objs.Clear();
+ 1099: 
+ 1100:         string file = FileAccess.FileExists(SaveRes) ? SaveRes : (FileAccess.FileExists(SaveUser) ? SaveUser : null);
+ 1101:         if (file == null) { Status("Koi saved file nahi."); return; }
+ 1102:         var v = Json.ParseString(FileAccess.GetFileAsString(file));
+ 1103:         if (v.VariantType != Variant.Type.Array) { Status("Saved file kharab hai."); return; }
+ 1104: 
+ 1105:         int n = 0;
+ 1106:         foreach (var item in v.AsGodotArray())
+ 1107:         {
+ 1108:             var d = item.AsGodotDictionary();
+ 1109:             if (!d.ContainsKey("path") || !d.ContainsKey("pos")) continue;
+ 1110:             bool solid = d.ContainsKey("solid") && d["solid"].AsBool();
+ 1111:             Vector3 rot = d.ContainsKey("rot") ? V3(d["rot"].AsGodotArray()) : Vector3.Zero;
+ 1112:             Vector3 sc = d.ContainsKey("scale") ? V3(d["scale"].AsGodotArray()) : Vector3.One;
+ 1113:             if (AddPlaced(d["path"].AsString(), V3(d["pos"].AsGodotArray()), rot, sc, solid) != null) n++;
+ 1114:         }
+ 1115:         Status("Loaded " + n + " objects.");
+ 1116:     }
+ 1117: }

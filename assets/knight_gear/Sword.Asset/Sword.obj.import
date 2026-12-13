@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bx3jub0hbntep"
+path="res://.godot/imported/Sword.obj-d2ad89d9fa4f05d0d50ca590380625e5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Sword.obj-d2ad89d9fa4f05d0d50ca590380625e5.mesh"]
+
+source_file="res://assets/knight_gear/Sword.Asset/Sword.obj"
+dest_files=["res://.godot/imported/Sword.obj-d2ad89d9fa4f05d0d50ca590380625e5.mesh", "res://.godot/imported/Sword.obj-d2ad89d9fa4f05d0d50ca590380625e5.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

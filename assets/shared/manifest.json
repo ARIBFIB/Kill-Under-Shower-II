@@ -1,0 +1,3691 @@
+{
+ "pack": "Shared World Props",
+ "version": "1.0",
+ "units": "metres",
+ "up": "+Y in glTF (+Z in Blender)",
+ "front": "+Z in glTF (-Y in Blender)",
+ "models": [
+  {
+   "id": "knight",
+   "name": "Knight",
+   "group": "characters",
+   "rigged": true,
+   "triangles": 16346,
+   "size_m": [
+    1.51,
+    0.51,
+    1.85
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 16346,
+     "glb": "glb/knight.glb",
+     "fbx": "fbx/knight.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/knight_basecolor.jpg"
+    }
+   ],
+   "bones": 52,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 8.33,
+     "frames": 201,
+     "loop": true
+    },
+    {
+     "name": "combat_idle",
+     "seconds": 10.54,
+     "frames": 254,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1,
+     "frames": 25,
+     "loop": true
+    },
+    {
+     "name": "jog",
+     "seconds": 0.67,
+     "frames": 17,
+     "loop": true
+    },
+    {
+     "name": "death_sword",
+     "seconds": 2.38,
+     "frames": 58,
+     "loop": false,
+     "travel_m": 0.86
+    },
+    {
+     "name": "hit",
+     "seconds": 1.42,
+     "frames": 35,
+     "loop": false
+    },
+    {
+     "name": "jump_over",
+     "seconds": 1.17,
+     "frames": 29,
+     "loop": false,
+     "travel_m": 5.04
+    },
+    {
+     "name": "kick",
+     "seconds": 1.42,
+     "frames": 35,
+     "loop": false
+    },
+    {
+     "name": "point_cast",
+     "seconds": 4.67,
+     "frames": 113,
+     "loop": false
+    },
+    {
+     "name": "salute",
+     "seconds": 2.83,
+     "frames": 69,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/knight.glb"
+    ],
+    "fbx": [
+     "fbx/knight.fbx"
+    ],
+    "preview": "preview/knight.png",
+    "textures": [
+     "textures/knight_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "farmer",
+   "name": "Farmer",
+   "group": "characters",
+   "rigged": true,
+   "triangles": 15634,
+   "size_m": [
+    1.37,
+    0.46,
+    1.8
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 15634,
+     "glb": "glb/farmer.glb",
+     "fbx": "fbx/farmer.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/farmer_basecolor.jpg"
+    }
+   ],
+   "bones": 52,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 8.33,
+     "frames": 201,
+     "loop": true
+    },
+    {
+     "name": "happy_idle",
+     "seconds": 2.92,
+     "frames": 71,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1,
+     "frames": 25,
+     "loop": true
+    },
+    {
+     "name": "jog",
+     "seconds": 0.67,
+     "frames": 17,
+     "loop": true
+    },
+    {
+     "name": "carry_run",
+     "seconds": 1.25,
+     "frames": 31,
+     "loop": true
+    },
+    {
+     "name": "death",
+     "seconds": 4.38,
+     "frames": 106,
+     "loop": false,
+     "travel_m": 0.32
+    },
+    {
+     "name": "fishing_cast",
+     "seconds": 8.75,
+     "frames": 211,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "seconds": 1.42,
+     "frames": 35,
+     "loop": false
+    },
+    {
+     "name": "push",
+     "seconds": 1.04,
+     "frames": 26,
+     "loop": true
+    },
+    {
+     "name": "row",
+     "seconds": 2,
+     "frames": 49,
+     "loop": true
+    },
+    {
+     "name": "sit",
+     "seconds": 9.54,
+     "frames": 230,
+     "loop": false
+    },
+    {
+     "name": "throw",
+     "seconds": 5.54,
+     "frames": 134,
+     "loop": false,
+     "travel_m": 0.81
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/farmer.glb"
+    ],
+    "fbx": [
+     "fbx/farmer.fbx"
+    ],
+    "preview": "preview/farmer.png",
+    "textures": [
+     "textures/farmer_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "villager_woman",
+   "name": "Villager Woman",
+   "group": "characters",
+   "rigged": true,
+   "triangles": 19093,
+   "size_m": [
+    1.16,
+    0.56,
+    1.68
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 19093,
+     "glb": "glb/villager_woman.glb",
+     "fbx": "fbx/villager_woman.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/villager_woman_basecolor.jpg"
+    }
+   ],
+   "bones": 52,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 8.33,
+     "frames": 201,
+     "loop": true
+    },
+    {
+     "name": "happy_idle",
+     "seconds": 2.92,
+     "frames": 71,
+     "loop": true
+    },
+    {
+     "name": "sad_idle",
+     "seconds": 2.79,
+     "frames": 68,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1,
+     "frames": 25,
+     "loop": true
+    },
+    {
+     "name": "walk_elegant",
+     "seconds": 1.33,
+     "frames": 33,
+     "loop": true
+    },
+    {
+     "name": "jog",
+     "seconds": 0.67,
+     "frames": 17,
+     "loop": true
+    },
+    {
+     "name": "death",
+     "seconds": 4.38,
+     "frames": 106,
+     "loop": false,
+     "travel_m": 0.29
+    },
+    {
+     "name": "hit",
+     "seconds": 1.42,
+     "frames": 35,
+     "loop": false
+    },
+    {
+     "name": "point_cast",
+     "seconds": 4.67,
+     "frames": 113,
+     "loop": false
+    },
+    {
+     "name": "sit",
+     "seconds": 9.54,
+     "frames": 230,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/villager_woman.glb"
+    ],
+    "fbx": [
+     "fbx/villager_woman.fbx"
+    ],
+    "preview": "preview/villager_woman.png",
+    "textures": [
+     "textures/villager_woman_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "horse",
+   "name": "Horse",
+   "group": "animals",
+   "rigged": true,
+   "triangles": 9462,
+   "size_m": [
+    0.95,
+    2.7,
+    2.2
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9462,
+     "glb": "glb/horse.glb",
+     "fbx": "fbx/horse.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/horse_basecolor.jpg"
+    }
+   ],
+   "bones": 23,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 3.96,
+     "frames": 96,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1.04,
+     "frames": 26,
+     "loop": true
+    },
+    {
+     "name": "trot",
+     "seconds": 0.67,
+     "frames": 17,
+     "loop": true
+    },
+    {
+     "name": "run",
+     "seconds": 0.46,
+     "frames": 12,
+     "loop": true
+    },
+    {
+     "name": "gallop",
+     "seconds": 0.67,
+     "frames": 17,
+     "loop": true
+    },
+    {
+     "name": "death",
+     "seconds": 1.17,
+     "frames": 29,
+     "loop": false,
+     "travel_m": 1.17
+    },
+    {
+     "name": "hit",
+     "seconds": 0.75,
+     "frames": 19,
+     "loop": false
+    },
+    {
+     "name": "kick_back",
+     "seconds": 2.67,
+     "frames": 65,
+     "loop": false
+    },
+    {
+     "name": "rear",
+     "seconds": 3.33,
+     "frames": 81,
+     "loop": false
+    },
+    {
+     "name": "toss_head",
+     "seconds": 3.46,
+     "frames": 84,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/horse.glb"
+    ],
+    "fbx": [
+     "fbx/horse.fbx"
+    ],
+    "preview": "preview/horse.png",
+    "textures": [
+     "textures/horse_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "stag",
+   "name": "Stag",
+   "group": "animals",
+   "rigged": true,
+   "triangles": 9724,
+   "size_m": [
+    0.92,
+    1.68,
+    2
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9724,
+     "glb": "glb/stag.glb",
+     "fbx": "fbx/stag.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/stag_basecolor.jpg"
+    }
+   ],
+   "bones": 22,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 5,
+     "frames": 121,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1.04,
+     "frames": 26,
+     "loop": true
+    },
+    {
+     "name": "trot",
+     "seconds": 0.67,
+     "frames": 17,
+     "loop": true
+    },
+    {
+     "name": "run",
+     "seconds": 0.46,
+     "frames": 12,
+     "loop": true
+    },
+    {
+     "name": "head_attack",
+     "seconds": 1.38,
+     "frames": 34,
+     "loop": false
+    },
+    {
+     "name": "kick_back",
+     "seconds": 2.67,
+     "frames": 65,
+     "loop": false
+    },
+    {
+     "name": "rear",
+     "seconds": 3.33,
+     "frames": 81,
+     "loop": false
+    },
+    {
+     "name": "run_stop",
+     "seconds": 2,
+     "frames": 49,
+     "loop": false
+    },
+    {
+     "name": "toss_head",
+     "seconds": 3.46,
+     "frames": 84,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/stag.glb"
+    ],
+    "fbx": [
+     "fbx/stag.fbx"
+    ],
+    "preview": "preview/stag.png",
+    "textures": [
+     "textures/stag_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "cow",
+   "name": "Cow",
+   "group": "animals",
+   "rigged": true,
+   "triangles": 9818,
+   "size_m": [
+    0.83,
+    2.07,
+    1.5
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9818,
+     "glb": "glb/cow.glb",
+     "fbx": "fbx/cow.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/cow_basecolor.jpg"
+    }
+   ],
+   "bones": 33,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 3.96,
+     "frames": 96,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1.04,
+     "frames": 26,
+     "loop": true
+    },
+    {
+     "name": "trot",
+     "seconds": 0.67,
+     "frames": 17,
+     "loop": true
+    },
+    {
+     "name": "run",
+     "seconds": 0.46,
+     "frames": 12,
+     "loop": true
+    },
+    {
+     "name": "death",
+     "seconds": 1.17,
+     "frames": 29,
+     "loop": false,
+     "travel_m": 0.98
+    },
+    {
+     "name": "headbutt",
+     "seconds": 1.17,
+     "frames": 29,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "seconds": 0.75,
+     "frames": 19,
+     "loop": false
+    },
+    {
+     "name": "kick_back",
+     "seconds": 2.67,
+     "frames": 65,
+     "loop": false
+    },
+    {
+     "name": "toss_head",
+     "seconds": 3.46,
+     "frames": 84,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/cow.glb"
+    ],
+    "fbx": [
+     "fbx/cow.fbx"
+    ],
+    "preview": "preview/cow.png",
+    "textures": [
+     "textures/cow_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "sheep",
+   "name": "Sheep",
+   "group": "animals",
+   "rigged": true,
+   "triangles": 9838,
+   "size_m": [
+    0.58,
+    1.09,
+    1
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9838,
+     "glb": "glb/sheep.glb",
+     "fbx": "fbx/sheep.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/sheep_basecolor.jpg"
+    }
+   ],
+   "bones": 21,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 5,
+     "frames": 121,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1.04,
+     "frames": 26,
+     "loop": true
+    },
+    {
+     "name": "trot",
+     "seconds": 0.67,
+     "frames": 17,
+     "loop": true
+    },
+    {
+     "name": "run",
+     "seconds": 0.46,
+     "frames": 12,
+     "loop": true
+    },
+    {
+     "name": "head_attack",
+     "seconds": 1.38,
+     "frames": 34,
+     "loop": false
+    },
+    {
+     "name": "kick_back",
+     "seconds": 2.67,
+     "frames": 65,
+     "loop": false
+    },
+    {
+     "name": "run_stop",
+     "seconds": 2,
+     "frames": 49,
+     "loop": false
+    },
+    {
+     "name": "toss_head",
+     "seconds": 3.46,
+     "frames": 84,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/sheep.glb"
+    ],
+    "fbx": [
+     "fbx/sheep.fbx"
+    ],
+    "preview": "preview/sheep.png",
+    "textures": [
+     "textures/sheep_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "pig",
+   "name": "Pig",
+   "group": "animals",
+   "rigged": true,
+   "triangles": 9438,
+   "size_m": [
+    0.62,
+    1.38,
+    0.8
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9438,
+     "glb": "glb/pig.glb",
+     "fbx": "fbx/pig.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/pig_basecolor.jpg"
+    }
+   ],
+   "bones": 21,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 5,
+     "frames": 121,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1.04,
+     "frames": 26,
+     "loop": true
+    },
+    {
+     "name": "trot",
+     "seconds": 0.67,
+     "frames": 17,
+     "loop": true
+    },
+    {
+     "name": "run",
+     "seconds": 0.46,
+     "frames": 12,
+     "loop": true
+    },
+    {
+     "name": "death",
+     "seconds": 1.17,
+     "frames": 29,
+     "loop": false,
+     "travel_m": 0.55
+    },
+    {
+     "name": "headbutt",
+     "seconds": 1.17,
+     "frames": 29,
+     "loop": false
+    },
+    {
+     "name": "hit",
+     "seconds": 0.75,
+     "frames": 19,
+     "loop": false
+    },
+    {
+     "name": "toss_head",
+     "seconds": 3.46,
+     "frames": 84,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/pig.glb"
+    ],
+    "fbx": [
+     "fbx/pig.fbx"
+    ],
+    "preview": "preview/pig.png",
+    "textures": [
+     "textures/pig_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "goat",
+   "name": "Goat",
+   "group": "animals",
+   "rigged": true,
+   "triangles": 9654,
+   "size_m": [
+    0.42,
+    1.13,
+    1.05
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9654,
+     "glb": "glb/goat.glb",
+     "fbx": "fbx/goat.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/goat_basecolor.jpg"
+    }
+   ],
+   "bones": 33,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 5,
+     "frames": 121,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1.04,
+     "frames": 26,
+     "loop": true
+    },
+    {
+     "name": "trot",
+     "seconds": 0.67,
+     "frames": 17,
+     "loop": true
+    },
+    {
+     "name": "run",
+     "seconds": 0.46,
+     "frames": 12,
+     "loop": true
+    },
+    {
+     "name": "head_attack",
+     "seconds": 1.38,
+     "frames": 34,
+     "loop": false
+    },
+    {
+     "name": "kick_back",
+     "seconds": 2.67,
+     "frames": 65,
+     "loop": false
+    },
+    {
+     "name": "rear",
+     "seconds": 3.33,
+     "frames": 81,
+     "loop": false
+    },
+    {
+     "name": "run_stop",
+     "seconds": 2,
+     "frames": 49,
+     "loop": false
+    },
+    {
+     "name": "toss_head",
+     "seconds": 3.46,
+     "frames": 84,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/goat.glb"
+    ],
+    "fbx": [
+     "fbx/goat.fbx"
+    ],
+    "preview": "preview/goat.png",
+    "textures": [
+     "textures/goat_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "rooster",
+   "name": "Rooster",
+   "group": "animals",
+   "rigged": true,
+   "triangles": 9375,
+   "size_m": [
+    0.28,
+    0.54,
+    0.55
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9375,
+     "glb": "glb/rooster.glb",
+     "fbx": "fbx/rooster.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/rooster_basecolor.jpg"
+    }
+   ],
+   "bones": 33,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 4.21,
+     "frames": 102,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 2.79,
+     "frames": 68,
+     "loop": true
+    },
+    {
+     "name": "run",
+     "seconds": 1.25,
+     "frames": 31,
+     "loop": true
+    },
+    {
+     "name": "crow",
+     "seconds": 2.58,
+     "frames": 63,
+     "loop": false
+    },
+    {
+     "name": "peck",
+     "seconds": 1.67,
+     "frames": 41,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/rooster.glb"
+    ],
+    "fbx": [
+     "fbx/rooster.fbx"
+    ],
+    "preview": "preview/rooster.png",
+    "textures": [
+     "textures/rooster_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "wolf_grey",
+   "name": "Grey Wolf",
+   "group": "wolf pack",
+   "rigged": true,
+   "triangles": 9499,
+   "size_m": [
+    0.45,
+    1.09,
+    0.85
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9499,
+     "glb": "glb/wolf_grey.glb",
+     "fbx": "fbx/wolf_grey.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/wolf_grey_basecolor.jpg"
+    }
+   ],
+   "bones": 24,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 3.58,
+     "frames": 87,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1.25,
+     "frames": 31,
+     "loop": true
+    },
+    {
+     "name": "trot",
+     "seconds": 0.5,
+     "frames": 13,
+     "loop": true
+    },
+    {
+     "name": "run",
+     "seconds": 0.75,
+     "frames": 19,
+     "loop": true
+    },
+    {
+     "name": "aggressive",
+     "seconds": 10,
+     "frames": 241,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "seconds": 1,
+     "frames": 25,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "seconds": 0.62,
+     "frames": 16,
+     "loop": false,
+     "travel_m": 0.4
+    },
+    {
+     "name": "hit",
+     "seconds": 1.17,
+     "frames": 29,
+     "loop": false
+    },
+    {
+     "name": "lie",
+     "seconds": 19.17,
+     "frames": 461,
+     "loop": false
+    },
+    {
+     "name": "sit",
+     "seconds": 11.62,
+     "frames": 280,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/wolf_grey.glb"
+    ],
+    "fbx": [
+     "fbx/wolf_grey.fbx"
+    ],
+    "preview": "preview/wolf_grey.png",
+    "textures": [
+     "textures/wolf_grey_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "wolf_alpha",
+   "name": "Alpha Wolf",
+   "group": "wolf pack",
+   "rigged": true,
+   "triangles": 9948,
+   "size_m": [
+    0.48,
+    1.47,
+    0.95
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9948,
+     "glb": "glb/wolf_alpha.glb",
+     "fbx": "fbx/wolf_alpha.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/wolf_alpha_basecolor.jpg"
+    }
+   ],
+   "bones": 23,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 3.58,
+     "frames": 87,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1.25,
+     "frames": 31,
+     "loop": true
+    },
+    {
+     "name": "trot",
+     "seconds": 0.5,
+     "frames": 13,
+     "loop": true
+    },
+    {
+     "name": "run",
+     "seconds": 0.75,
+     "frames": 19,
+     "loop": true
+    },
+    {
+     "name": "aggressive",
+     "seconds": 10,
+     "frames": 241,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "seconds": 1,
+     "frames": 25,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "seconds": 0.62,
+     "frames": 16,
+     "loop": false,
+     "travel_m": 0.47
+    },
+    {
+     "name": "hit",
+     "seconds": 1.17,
+     "frames": 29,
+     "loop": false
+    },
+    {
+     "name": "lie",
+     "seconds": 19.17,
+     "frames": 461,
+     "loop": false
+    },
+    {
+     "name": "sit",
+     "seconds": 11.62,
+     "frames": 280,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/wolf_alpha.glb"
+    ],
+    "fbx": [
+     "fbx/wolf_alpha.fbx"
+    ],
+    "preview": "preview/wolf_alpha.png",
+    "textures": [
+     "textures/wolf_alpha_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "wolf_white",
+   "name": "White Wolf",
+   "group": "wolf pack",
+   "rigged": true,
+   "triangles": 9676,
+   "size_m": [
+    0.44,
+    1.3,
+    0.85
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9676,
+     "glb": "glb/wolf_white.glb",
+     "fbx": "fbx/wolf_white.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/wolf_white_basecolor.jpg"
+    }
+   ],
+   "bones": 33,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 3.54,
+     "frames": 86,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1.25,
+     "frames": 31,
+     "loop": true
+    },
+    {
+     "name": "trot",
+     "seconds": 0.5,
+     "frames": 13,
+     "loop": true
+    },
+    {
+     "name": "run",
+     "seconds": 0.75,
+     "frames": 19,
+     "loop": true
+    },
+    {
+     "name": "aggressive",
+     "seconds": 10,
+     "frames": 241,
+     "loop": true
+    },
+    {
+     "name": "attack",
+     "seconds": 1,
+     "frames": 25,
+     "loop": false
+    },
+    {
+     "name": "death",
+     "seconds": 0.62,
+     "frames": 16,
+     "loop": false,
+     "travel_m": 0.42
+    },
+    {
+     "name": "hit",
+     "seconds": 1.17,
+     "frames": 29,
+     "loop": false
+    },
+    {
+     "name": "lie",
+     "seconds": 19.17,
+     "frames": 461,
+     "loop": false
+    },
+    {
+     "name": "sit",
+     "seconds": 11.62,
+     "frames": 280,
+     "loop": false
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/wolf_white.glb"
+    ],
+    "fbx": [
+     "fbx/wolf_white.fbx"
+    ],
+    "preview": "preview/wolf_white.png",
+    "textures": [
+     "textures/wolf_white_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "wolf_pup",
+   "name": "Wolf Pup",
+   "group": "wolf pack",
+   "rigged": true,
+   "triangles": 9842,
+   "size_m": [
+    0.24,
+    0.59,
+    0.45
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9842,
+     "glb": "glb/wolf_pup.glb",
+     "fbx": "fbx/wolf_pup.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/wolf_pup_basecolor.jpg"
+    }
+   ],
+   "bones": 26,
+   "clips": [
+    {
+     "name": "idle",
+     "seconds": 3.58,
+     "frames": 87,
+     "loop": true
+    },
+    {
+     "name": "walk",
+     "seconds": 1.25,
+     "frames": 31,
+     "loop": true
+    },
+    {
+     "name": "trot",
+     "seconds": 0.5,
+     "frames": 13,
+     "loop": true
+    },
+    {
+     "name": "run",
+     "seconds": 0.75,
+     "frames": 19,
+     "loop": true
+    },
+    {
+     "name": "eat",
+     "seconds": 6.42,
+     "frames": 155,
+     "loop": true
+    },
+    {
+     "name": "frightened",
+     "seconds": 1.96,
+     "frames": 48,
+     "loop": false
+    },
+    {
+     "name": "jump_run",
+     "seconds": 0.88,
+     "frames": 22,
+     "loop": false,
+     "travel_m": 2.6
+    },
+    {
+     "name": "lie",
+     "seconds": 19.17,
+     "frames": 461,
+     "loop": false
+    },
+    {
+     "name": "sit",
+     "seconds": 11.62,
+     "frames": 280,
+     "loop": false
+    },
+    {
+     "name": "sleep",
+     "seconds": 2.71,
+     "frames": 66,
+     "loop": true
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/wolf_pup.glb"
+    ],
+    "fbx": [
+     "fbx/wolf_pup.fbx"
+    ],
+    "preview": "preview/wolf_pup.png",
+    "textures": [
+     "textures/wolf_pup_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "cottage",
+   "name": "Cottage",
+   "group": "buildings",
+   "rigged": false,
+   "triangles": 9261,
+   "size_m": [
+    5.79,
+    5.31,
+    6
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9261,
+     "glb": "glb/cottage.glb",
+     "fbx": "fbx/cottage.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 3703,
+     "glb": "glb/cottage_lod1.glb",
+     "fbx": "fbx/cottage_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/cottage_basecolor.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/cottage.glb",
+     "glb/cottage_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/cottage.fbx",
+     "fbx/cottage_lod1.fbx"
+    ],
+    "preview": "preview/cottage.png",
+    "textures": [
+     "textures/cottage_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "barn",
+   "name": "Barn",
+   "group": "buildings",
+   "rigged": false,
+   "triangles": 8569,
+   "size_m": [
+    8.18,
+    7.1,
+    8
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 8569,
+     "glb": "glb/barn.glb",
+     "fbx": "fbx/barn.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 3427,
+     "glb": "glb/barn_lod1.glb",
+     "fbx": "fbx/barn_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/barn_basecolor.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/barn.glb",
+     "glb/barn_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/barn.fbx",
+     "fbx/barn_lod1.fbx"
+    ],
+    "preview": "preview/barn.png",
+    "textures": [
+     "textures/barn_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "windmill",
+   "name": "Windmill",
+   "group": "buildings",
+   "rigged": false,
+   "triangles": 7996,
+   "size_m": [
+    9.97,
+    7.06,
+    12
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 7996,
+     "glb": "glb/windmill.glb",
+     "fbx": "fbx/windmill.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 3198,
+     "glb": "glb/windmill_lod1.glb",
+     "fbx": "fbx/windmill_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/windmill_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 2048,
+     "file": "textures/windmill_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 2048,
+     "file": "textures/windmill_normal.jpg"
+    }
+   ],
+   "articulated": true,
+   "parts": [
+    "windmill",
+    "sails"
+   ],
+   "sockets": [],
+   "clips": [
+    {
+     "name": "spin",
+     "seconds": 4,
+     "frames": 97,
+     "loop": true,
+     "nodes": [
+      "sails"
+     ]
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/windmill.glb",
+     "glb/windmill_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/windmill.fbx",
+     "fbx/windmill_lod1.fbx"
+    ],
+    "preview": "preview/windmill.png",
+    "textures": [
+     "textures/windmill_basecolor.jpg",
+     "textures/windmill_metal_rough.jpg",
+     "textures/windmill_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "chicken_coop",
+   "name": "Chicken Coop",
+   "group": "buildings",
+   "rigged": false,
+   "triangles": 9421,
+   "size_m": [
+    2.15,
+    2.34,
+    2
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9421,
+     "glb": "glb/chicken_coop.glb",
+     "fbx": "fbx/chicken_coop.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 3764,
+     "glb": "glb/chicken_coop_lod1.glb",
+     "fbx": "fbx/chicken_coop_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/chicken_coop_basecolor.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/chicken_coop.glb",
+     "glb/chicken_coop_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/chicken_coop.fbx",
+     "fbx/chicken_coop_lod1.fbx"
+    ],
+    "preview": "preview/chicken_coop.png",
+    "textures": [
+     "textures/chicken_coop_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "ruined_chapel",
+   "name": "Ruined Chapel",
+   "group": "buildings",
+   "rigged": false,
+   "triangles": 9357,
+   "size_m": [
+    7.97,
+    9.4,
+    9
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9357,
+     "glb": "glb/ruined_chapel.glb",
+     "fbx": "fbx/ruined_chapel.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 3741,
+     "glb": "glb/ruined_chapel_lod1.glb",
+     "fbx": "fbx/ruined_chapel_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/ruined_chapel_basecolor.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/ruined_chapel.glb",
+     "glb/ruined_chapel_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/ruined_chapel.fbx",
+     "fbx/ruined_chapel_lod1.fbx"
+    ],
+    "preview": "preview/ruined_chapel.png",
+    "textures": [
+     "textures/ruined_chapel_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "watchtower",
+   "name": "Watchtower",
+   "group": "buildings",
+   "rigged": false,
+   "triangles": 7994,
+   "size_m": [
+    5.01,
+    5.24,
+    10
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 7994,
+     "glb": "glb/watchtower.glb",
+     "fbx": "fbx/watchtower.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 3195,
+     "glb": "glb/watchtower_lod1.glb",
+     "fbx": "fbx/watchtower_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/watchtower_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 2048,
+     "file": "textures/watchtower_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 2048,
+     "file": "textures/watchtower_normal.jpg"
+    }
+   ],
+   "articulated": true,
+   "parts": [
+    "watchtower",
+    "flame"
+   ],
+   "sockets": [
+    {
+     "name": "socket_fire",
+     "position_m": [
+      1.34,
+      0.562,
+      6.304
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "name": "flicker",
+     "seconds": 1.67,
+     "frames": 41,
+     "loop": true,
+     "nodes": [
+      "flame"
+     ]
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/watchtower.glb",
+     "glb/watchtower_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/watchtower.fbx",
+     "fbx/watchtower_lod1.fbx"
+    ],
+    "preview": "preview/watchtower.png",
+    "textures": [
+     "textures/watchtower_basecolor.jpg",
+     "textures/watchtower_metal_rough.jpg",
+     "textures/watchtower_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "market_stall",
+   "name": "Market Stall",
+   "group": "buildings",
+   "rigged": false,
+   "triangles": 8000,
+   "size_m": [
+    3,
+    1.92,
+    3
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 8000,
+     "glb": "glb/market_stall.glb",
+     "fbx": "fbx/market_stall.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 3200,
+     "glb": "glb/market_stall_lod1.glb",
+     "fbx": "fbx/market_stall_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/market_stall_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 2048,
+     "file": "textures/market_stall_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 2048,
+     "file": "textures/market_stall_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/market_stall.glb",
+     "glb/market_stall_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/market_stall.fbx",
+     "fbx/market_stall_lod1.fbx"
+    ],
+    "preview": "preview/market_stall.png",
+    "textures": [
+     "textures/market_stall_basecolor.jpg",
+     "textures/market_stall_metal_rough.jpg",
+     "textures/market_stall_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "fair_tent",
+   "name": "Fair Tent",
+   "group": "buildings",
+   "rigged": false,
+   "triangles": 9830,
+   "size_m": [
+    4.97,
+    4.6,
+    4.5
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9830,
+     "glb": "glb/fair_tent.glb",
+     "fbx": "fbx/fair_tent.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 3932,
+     "glb": "glb/fair_tent_lod1.glb",
+     "fbx": "fbx/fair_tent_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/fair_tent_basecolor.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/fair_tent.glb",
+     "glb/fair_tent_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/fair_tent.fbx",
+     "fbx/fair_tent_lod1.fbx"
+    ],
+    "preview": "preview/fair_tent.png",
+    "textures": [
+     "textures/fair_tent_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "shrine_altar",
+   "name": "Shrine Altar",
+   "group": "buildings",
+   "rigged": false,
+   "triangles": 4990,
+   "size_m": [
+    1.09,
+    0.66,
+    1.6
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 4990,
+     "glb": "glb/shrine_altar.glb",
+     "fbx": "fbx/shrine_altar.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1996,
+     "glb": "glb/shrine_altar_lod1.glb",
+     "fbx": "fbx/shrine_altar_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/shrine_altar_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 2048,
+     "file": "textures/shrine_altar_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 2048,
+     "file": "textures/shrine_altar_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/shrine_altar.glb",
+     "glb/shrine_altar_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/shrine_altar.fbx",
+     "fbx/shrine_altar_lod1.fbx"
+    ],
+    "preview": "preview/shrine_altar.png",
+    "textures": [
+     "textures/shrine_altar_basecolor.jpg",
+     "textures/shrine_altar_metal_rough.jpg",
+     "textures/shrine_altar_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "oak_tree",
+   "name": "Oak Tree",
+   "group": "trees and plants",
+   "rigged": false,
+   "triangles": 6000,
+   "size_m": [
+    10.58,
+    8.45,
+    9
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 6000,
+     "glb": "glb/oak_tree.glb",
+     "fbx": "fbx/oak_tree.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 2398,
+     "glb": "glb/oak_tree_lod1.glb",
+     "fbx": "fbx/oak_tree_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/oak_tree_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 2048,
+     "file": "textures/oak_tree_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 2048,
+     "file": "textures/oak_tree_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/oak_tree.glb",
+     "glb/oak_tree_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/oak_tree.fbx",
+     "fbx/oak_tree_lod1.fbx"
+    ],
+    "preview": "preview/oak_tree.png",
+    "textures": [
+     "textures/oak_tree_basecolor.jpg",
+     "textures/oak_tree_metal_rough.jpg",
+     "textures/oak_tree_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "birch_tree",
+   "name": "Birch Tree",
+   "group": "trees and plants",
+   "rigged": false,
+   "triangles": 5949,
+   "size_m": [
+    6.49,
+    4.31,
+    10
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 5949,
+     "glb": "glb/birch_tree.glb",
+     "fbx": "fbx/birch_tree.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1945,
+     "glb": "glb/birch_tree_lod1.glb",
+     "fbx": "fbx/birch_tree_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/birch_tree_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 2048,
+     "file": "textures/birch_tree_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 2048,
+     "file": "textures/birch_tree_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/birch_tree.glb",
+     "glb/birch_tree_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/birch_tree.fbx",
+     "fbx/birch_tree_lod1.fbx"
+    ],
+    "preview": "preview/birch_tree.png",
+    "textures": [
+     "textures/birch_tree_basecolor.jpg",
+     "textures/birch_tree_metal_rough.jpg",
+     "textures/birch_tree_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "fir_tree",
+   "name": "Fir Tree",
+   "group": "trees and plants",
+   "rigged": false,
+   "triangles": 6000,
+   "size_m": [
+    6.83,
+    6.95,
+    11
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 6000,
+     "glb": "glb/fir_tree.glb",
+     "fbx": "fbx/fir_tree.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 2400,
+     "glb": "glb/fir_tree_lod1.glb",
+     "fbx": "fbx/fir_tree_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/fir_tree_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 2048,
+     "file": "textures/fir_tree_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 2048,
+     "file": "textures/fir_tree_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/fir_tree.glb",
+     "glb/fir_tree_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/fir_tree.fbx",
+     "fbx/fir_tree_lod1.fbx"
+    ],
+    "preview": "preview/fir_tree.png",
+    "textures": [
+     "textures/fir_tree_basecolor.jpg",
+     "textures/fir_tree_metal_rough.jpg",
+     "textures/fir_tree_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "willow_tree",
+   "name": "Willow Tree",
+   "group": "trees and plants",
+   "rigged": false,
+   "triangles": 9525,
+   "size_m": [
+    8.32,
+    6.67,
+    8
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 9525,
+     "glb": "glb/willow_tree.glb",
+     "fbx": "fbx/willow_tree.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 3805,
+     "glb": "glb/willow_tree_lod1.glb",
+     "fbx": "fbx/willow_tree_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/willow_tree_basecolor.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/willow_tree.glb",
+     "glb/willow_tree_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/willow_tree.fbx",
+     "fbx/willow_tree_lod1.fbx"
+    ],
+    "preview": "preview/willow_tree.png",
+    "textures": [
+     "textures/willow_tree_basecolor.jpg"
+    ]
+   }
+  },
+  {
+   "id": "apple_tree",
+   "name": "Apple Tree",
+   "group": "trees and plants",
+   "rigged": false,
+   "triangles": 15834,
+   "size_m": [
+    4.67,
+    4.2,
+    4.5
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 15834,
+     "glb": "glb/apple_tree.glb",
+     "fbx": "fbx/apple_tree.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 7535,
+     "glb": "glb/apple_tree_lod1.glb",
+     "fbx": "fbx/apple_tree_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/apple_tree_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 2048,
+     "file": "textures/apple_tree_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 2048,
+     "file": "textures/apple_tree_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/apple_tree.glb",
+     "glb/apple_tree_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/apple_tree.fbx",
+     "fbx/apple_tree_lod1.fbx"
+    ],
+    "preview": "preview/apple_tree.png",
+    "textures": [
+     "textures/apple_tree_basecolor.jpg",
+     "textures/apple_tree_metal_rough.jpg",
+     "textures/apple_tree_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "bush",
+   "name": "Bush",
+   "group": "trees and plants",
+   "rigged": false,
+   "triangles": 8000,
+   "size_m": [
+    3.59,
+    2.55,
+    2.6
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 8000,
+     "glb": "glb/bush.glb",
+     "fbx": "fbx/bush.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 3763,
+     "glb": "glb/bush_lod1.glb",
+     "fbx": "fbx/bush_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 2048,
+     "file": "textures/bush_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 2048,
+     "file": "textures/bush_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 2048,
+     "file": "textures/bush_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/bush.glb",
+     "glb/bush_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/bush.fbx",
+     "fbx/bush_lod1.fbx"
+    ],
+    "preview": "preview/bush.png",
+    "textures": [
+     "textures/bush_basecolor.jpg",
+     "textures/bush_metal_rough.jpg",
+     "textures/bush_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "tree_stump",
+   "name": "Tree Stump",
+   "group": "trees and plants",
+   "rigged": false,
+   "triangles": 3000,
+   "size_m": [
+    0.8,
+    0.77,
+    0.6
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 3000,
+     "glb": "glb/tree_stump.glb",
+     "fbx": "fbx/tree_stump.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1200,
+     "glb": "glb/tree_stump_lod1.glb",
+     "fbx": "fbx/tree_stump_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/tree_stump_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/tree_stump_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/tree_stump_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/tree_stump.glb",
+     "glb/tree_stump_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/tree_stump.fbx",
+     "fbx/tree_stump_lod1.fbx"
+    ],
+    "preview": "preview/tree_stump.png",
+    "textures": [
+     "textures/tree_stump_basecolor.jpg",
+     "textures/tree_stump_metal_rough.jpg",
+     "textures/tree_stump_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "hedge",
+   "name": "Hedge",
+   "group": "trees and plants",
+   "rigged": false,
+   "triangles": 2979,
+   "size_m": [
+    2.9,
+    1.45,
+    1.2
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 2979,
+     "glb": "glb/hedge.glb",
+     "fbx": "fbx/hedge.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1191,
+     "glb": "glb/hedge_lod1.glb",
+     "fbx": "fbx/hedge_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/hedge_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/hedge_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/hedge_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/hedge.glb",
+     "glb/hedge_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/hedge.fbx",
+     "fbx/hedge_lod1.fbx"
+    ],
+    "preview": "preview/hedge.png",
+    "textures": [
+     "textures/hedge_basecolor.jpg",
+     "textures/hedge_metal_rough.jpg",
+     "textures/hedge_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "mushroom_cluster",
+   "name": "Mushroom Cluster",
+   "group": "trees and plants",
+   "rigged": false,
+   "triangles": 3000,
+   "size_m": [
+    0.46,
+    0.48,
+    0.35
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 3000,
+     "glb": "glb/mushroom_cluster.glb",
+     "fbx": "fbx/mushroom_cluster.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1199,
+     "glb": "glb/mushroom_cluster_lod1.glb",
+     "fbx": "fbx/mushroom_cluster_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/mushroom_cluster_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/mushroom_cluster_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/mushroom_cluster_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/mushroom_cluster.glb",
+     "glb/mushroom_cluster_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/mushroom_cluster.fbx",
+     "fbx/mushroom_cluster_lod1.fbx"
+    ],
+    "preview": "preview/mushroom_cluster.png",
+    "textures": [
+     "textures/mushroom_cluster_basecolor.jpg",
+     "textures/mushroom_cluster_metal_rough.jpg",
+     "textures/mushroom_cluster_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "crystal_cluster",
+   "name": "Crystal Cluster",
+   "group": "trees and plants",
+   "rigged": false,
+   "triangles": 3000,
+   "size_m": [
+    0.73,
+    0.78,
+    0.8
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 3000,
+     "glb": "glb/crystal_cluster.glb",
+     "fbx": "fbx/crystal_cluster.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1200,
+     "glb": "glb/crystal_cluster_lod1.glb",
+     "fbx": "fbx/crystal_cluster_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/crystal_cluster_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/crystal_cluster_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/crystal_cluster_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/crystal_cluster.glb",
+     "glb/crystal_cluster_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/crystal_cluster.fbx",
+     "fbx/crystal_cluster_lod1.fbx"
+    ],
+    "preview": "preview/crystal_cluster.png",
+    "textures": [
+     "textures/crystal_cluster_basecolor.jpg",
+     "textures/crystal_cluster_metal_rough.jpg",
+     "textures/crystal_cluster_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "standing_stones",
+   "name": "Standing Stones",
+   "group": "rocks",
+   "rigged": false,
+   "triangles": 2997,
+   "size_m": [
+    1.97,
+    1.04,
+    2.5
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 2997,
+     "glb": "glb/standing_stones.glb",
+     "fbx": "fbx/standing_stones.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1197,
+     "glb": "glb/standing_stones_lod1.glb",
+     "fbx": "fbx/standing_stones_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/standing_stones_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/standing_stones_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/standing_stones_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/standing_stones.glb",
+     "glb/standing_stones_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/standing_stones.fbx",
+     "fbx/standing_stones_lod1.fbx"
+    ],
+    "preview": "preview/standing_stones.png",
+    "textures": [
+     "textures/standing_stones_basecolor.jpg",
+     "textures/standing_stones_metal_rough.jpg",
+     "textures/standing_stones_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "iron_cauldron",
+   "name": "Iron Cauldron",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 3000,
+   "size_m": [
+    0.73,
+    0.71,
+    1
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 3000,
+     "glb": "glb/iron_cauldron.glb",
+     "fbx": "fbx/iron_cauldron.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1200,
+     "glb": "glb/iron_cauldron_lod1.glb",
+     "fbx": "fbx/iron_cauldron_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/iron_cauldron_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/iron_cauldron_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/iron_cauldron_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/iron_cauldron.glb",
+     "glb/iron_cauldron_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/iron_cauldron.fbx",
+     "fbx/iron_cauldron_lod1.fbx"
+    ],
+    "preview": "preview/iron_cauldron.png",
+    "textures": [
+     "textures/iron_cauldron_basecolor.jpg",
+     "textures/iron_cauldron_metal_rough.jpg",
+     "textures/iron_cauldron_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "stone_well",
+   "name": "Stone Well",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 5000,
+   "size_m": [
+    1.49,
+    1.76,
+    2.2
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 5000,
+     "glb": "glb/stone_well.glb",
+     "fbx": "fbx/stone_well.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 2000,
+     "glb": "glb/stone_well_lod1.glb",
+     "fbx": "fbx/stone_well_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/stone_well_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/stone_well_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/stone_well_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/stone_well.glb",
+     "glb/stone_well_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/stone_well.fbx",
+     "fbx/stone_well_lod1.fbx"
+    ],
+    "preview": "preview/stone_well.png",
+    "textures": [
+     "textures/stone_well_basecolor.jpg",
+     "textures/stone_well_metal_rough.jpg",
+     "textures/stone_well_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "fence_kit",
+   "name": "Fence Section",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 2996,
+   "size_m": [
+    2.91,
+    0.23,
+    1
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 2996,
+     "glb": "glb/fence_kit.glb",
+     "fbx": "fbx/fence_kit.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1198,
+     "glb": "glb/fence_kit_lod1.glb",
+     "fbx": "fbx/fence_kit_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/fence_kit_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/fence_kit_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/fence_kit_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/fence_kit.glb",
+     "glb/fence_kit_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/fence_kit.fbx",
+     "fbx/fence_kit_lod1.fbx"
+    ],
+    "preview": "preview/fence_kit.png",
+    "textures": [
+     "textures/fence_kit_basecolor.jpg",
+     "textures/fence_kit_metal_rough.jpg",
+     "textures/fence_kit_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "barrel",
+   "name": "Barrel",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 2000,
+   "size_m": [
+    0.84,
+    0.84,
+    1
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 2000,
+     "glb": "glb/barrel.glb",
+     "fbx": "fbx/barrel.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 800,
+     "glb": "glb/barrel_lod1.glb",
+     "fbx": "fbx/barrel_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/barrel_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/barrel_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/barrel_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/barrel.glb",
+     "glb/barrel_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/barrel.fbx",
+     "fbx/barrel_lod1.fbx"
+    ],
+    "preview": "preview/barrel.png",
+    "textures": [
+     "textures/barrel_basecolor.jpg",
+     "textures/barrel_metal_rough.jpg",
+     "textures/barrel_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "horse_cart",
+   "name": "Horse Cart",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 5065,
+   "size_m": [
+    1.78,
+    2.79,
+    1.4
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 5065,
+     "glb": "glb/horse_cart.glb",
+     "fbx": "fbx/horse_cart.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 2022,
+     "glb": "glb/horse_cart_lod1.glb",
+     "fbx": "fbx/horse_cart_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/horse_cart_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/horse_cart_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/horse_cart_normal.jpg"
+    }
+   ],
+   "articulated": true,
+   "parts": [
+    "horse_cart",
+    "wheel_L",
+    "wheel_R"
+   ],
+   "sockets": [
+    {
+     "name": "socket_hitch",
+     "position_m": [
+      0.055,
+      -1.331,
+      0.352
+     ]
+    },
+    {
+     "name": "socket_shafts_L",
+     "position_m": [
+      0.366,
+      -1.37,
+      0.37
+     ]
+    },
+    {
+     "name": "socket_shafts_R",
+     "position_m": [
+      -0.255,
+      -1.291,
+      0.335
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "name": "roll",
+     "seconds": 2.67,
+     "frames": 65,
+     "loop": true,
+     "nodes": [
+      "wheel_L",
+      "wheel_R"
+     ]
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/horse_cart.glb",
+     "glb/horse_cart_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/horse_cart.fbx",
+     "fbx/horse_cart_lod1.fbx"
+    ],
+    "preview": "preview/horse_cart.png",
+    "textures": [
+     "textures/horse_cart_basecolor.jpg",
+     "textures/horse_cart_metal_rough.jpg",
+     "textures/horse_cart_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "wheelbarrow",
+   "name": "Wheelbarrow",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 3115,
+   "size_m": [
+    0.65,
+    1.55,
+    0.7
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 3115,
+     "glb": "glb/wheelbarrow.glb",
+     "fbx": "fbx/wheelbarrow.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1244,
+     "glb": "glb/wheelbarrow_lod1.glb",
+     "fbx": "fbx/wheelbarrow_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/wheelbarrow_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/wheelbarrow_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/wheelbarrow_normal.jpg"
+    }
+   ],
+   "articulated": true,
+   "parts": [
+    "wheelbarrow",
+    "wheel"
+   ],
+   "sockets": [
+    {
+     "name": "socket_handle_L",
+     "position_m": [
+      0.285,
+      0.7,
+      0.478
+     ]
+    },
+    {
+     "name": "socket_handle_R",
+     "position_m": [
+      -0.28,
+      0.703,
+      0.477
+     ]
+    },
+    {
+     "name": "socket_wheel_contact",
+     "position_m": [
+      0.002,
+      -0.526,
+      0
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "name": "roll",
+     "seconds": 1.33,
+     "frames": 33,
+     "loop": true,
+     "nodes": [
+      "wheel"
+     ]
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/wheelbarrow.glb",
+     "glb/wheelbarrow_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/wheelbarrow.fbx",
+     "fbx/wheelbarrow_lod1.fbx"
+    ],
+    "preview": "preview/wheelbarrow.png",
+    "textures": [
+     "textures/wheelbarrow_basecolor.jpg",
+     "textures/wheelbarrow_metal_rough.jpg",
+     "textures/wheelbarrow_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "hay_bales",
+   "name": "Hay Bales",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 3000,
+   "size_m": [
+    1.77,
+    1.18,
+    1.2
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 3000,
+     "glb": "glb/hay_bales.glb",
+     "fbx": "fbx/hay_bales.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1200,
+     "glb": "glb/hay_bales_lod1.glb",
+     "fbx": "fbx/hay_bales_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/hay_bales_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/hay_bales_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/hay_bales_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/hay_bales.glb",
+     "glb/hay_bales_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/hay_bales.fbx",
+     "fbx/hay_bales_lod1.fbx"
+    ],
+    "preview": "preview/hay_bales.png",
+    "textures": [
+     "textures/hay_bales_basecolor.jpg",
+     "textures/hay_bales_metal_rough.jpg",
+     "textures/hay_bales_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "scarecrow",
+   "name": "Scarecrow",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 3993,
+   "size_m": [
+    1.67,
+    0.54,
+    1.9
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 3993,
+     "glb": "glb/scarecrow.glb",
+     "fbx": "fbx/scarecrow.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1597,
+     "glb": "glb/scarecrow_lod1.glb",
+     "fbx": "fbx/scarecrow_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/scarecrow_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/scarecrow_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/scarecrow_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/scarecrow.glb",
+     "glb/scarecrow_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/scarecrow.fbx",
+     "fbx/scarecrow_lod1.fbx"
+    ],
+    "preview": "preview/scarecrow.png",
+    "textures": [
+     "textures/scarecrow_basecolor.jpg",
+     "textures/scarecrow_metal_rough.jpg",
+     "textures/scarecrow_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "water_trough",
+   "name": "Water Trough",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 2490,
+   "size_m": [
+    1.65,
+    0.56,
+    0.6
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 2490,
+     "glb": "glb/water_trough.glb",
+     "fbx": "fbx/water_trough.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 996,
+     "glb": "glb/water_trough_lod1.glb",
+     "fbx": "fbx/water_trough_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/water_trough_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/water_trough_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/water_trough_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/water_trough.glb",
+     "glb/water_trough_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/water_trough.fbx",
+     "fbx/water_trough_lod1.fbx"
+    ],
+    "preview": "preview/water_trough.png",
+    "textures": [
+     "textures/water_trough_basecolor.jpg",
+     "textures/water_trough_metal_rough.jpg",
+     "textures/water_trough_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "lamp_post",
+   "name": "Lamp Post",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 2482,
+   "size_m": [
+    0.66,
+    0.68,
+    3.2
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 2482,
+     "glb": "glb/lamp_post.glb",
+     "fbx": "fbx/lamp_post.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 992,
+     "glb": "glb/lamp_post_lod1.glb",
+     "fbx": "fbx/lamp_post_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/lamp_post_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/lamp_post_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/lamp_post_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/lamp_post.glb",
+     "glb/lamp_post_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/lamp_post.fbx",
+     "fbx/lamp_post_lod1.fbx"
+    ],
+    "preview": "preview/lamp_post.png",
+    "textures": [
+     "textures/lamp_post_basecolor.jpg",
+     "textures/lamp_post_metal_rough.jpg",
+     "textures/lamp_post_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "hanging_lantern",
+   "name": "Hanging Lantern",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 1994,
+   "size_m": [
+    0.29,
+    0.26,
+    0.5
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 1994,
+     "glb": "glb/hanging_lantern.glb",
+     "fbx": "fbx/hanging_lantern.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 796,
+     "glb": "glb/hanging_lantern_lod1.glb",
+     "fbx": "fbx/hanging_lantern_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/hanging_lantern_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/hanging_lantern_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/hanging_lantern_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/hanging_lantern.glb",
+     "glb/hanging_lantern_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/hanging_lantern.fbx",
+     "fbx/hanging_lantern_lod1.fbx"
+    ],
+    "preview": "preview/hanging_lantern.png",
+    "textures": [
+     "textures/hanging_lantern_basecolor.jpg",
+     "textures/hanging_lantern_metal_rough.jpg",
+     "textures/hanging_lantern_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "bench",
+   "name": "Bench",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 2500,
+   "size_m": [
+    1.41,
+    0.65,
+    0.85
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 2500,
+     "glb": "glb/bench.glb",
+     "fbx": "fbx/bench.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1000,
+     "glb": "glb/bench_lod1.glb",
+     "fbx": "fbx/bench_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/bench_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/bench_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/bench_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/bench.glb",
+     "glb/bench_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/bench.fbx",
+     "fbx/bench_lod1.fbx"
+    ],
+    "preview": "preview/bench.png",
+    "textures": [
+     "textures/bench_basecolor.jpg",
+     "textures/bench_metal_rough.jpg",
+     "textures/bench_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "notice_board",
+   "name": "Notice Board",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 2987,
+   "size_m": [
+    1.68,
+    1,
+    2
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 2987,
+     "glb": "glb/notice_board.glb",
+     "fbx": "fbx/notice_board.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1193,
+     "glb": "glb/notice_board_lod1.glb",
+     "fbx": "fbx/notice_board_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/notice_board_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/notice_board_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/notice_board_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/notice_board.glb",
+     "glb/notice_board_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/notice_board.fbx",
+     "fbx/notice_board_lod1.fbx"
+    ],
+    "preview": "preview/notice_board.png",
+    "textures": [
+     "textures/notice_board_basecolor.jpg",
+     "textures/notice_board_metal_rough.jpg",
+     "textures/notice_board_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "sled",
+   "name": "Sled",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 2456,
+   "size_m": [
+    0.66,
+    1.73,
+    0.5
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 2456,
+     "glb": "glb/sled.glb",
+     "fbx": "fbx/sled.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 982,
+     "glb": "glb/sled_lod1.glb",
+     "fbx": "fbx/sled_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/sled_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/sled_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/sled_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/sled.glb",
+     "glb/sled_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/sled.fbx",
+     "fbx/sled_lod1.fbx"
+    ],
+    "preview": "preview/sled.png",
+    "textures": [
+     "textures/sled_basecolor.jpg",
+     "textures/sled_metal_rough.jpg",
+     "textures/sled_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "rowboat",
+   "name": "Rowboat",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 3132,
+   "size_m": [
+    1.79,
+    3.29,
+    1
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 3132,
+     "glb": "glb/rowboat.glb",
+     "fbx": "fbx/rowboat.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1251,
+     "glb": "glb/rowboat_lod1.glb",
+     "fbx": "fbx/rowboat_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/rowboat_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/rowboat_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/rowboat_normal.jpg"
+    }
+   ],
+   "articulated": true,
+   "parts": [
+    "rowboat",
+    "oar_R",
+    "oar_L"
+   ],
+   "sockets": [
+    {
+     "name": "socket_grip_L",
+     "parent": "oar_L",
+     "position_m": [
+      -0.023,
+      1.104,
+      0.735
+     ]
+    },
+    {
+     "name": "socket_grip_R",
+     "parent": "oar_R",
+     "position_m": [
+      -0.193,
+      1.118,
+      0.767
+     ]
+    },
+    {
+     "name": "socket_oarlock_L",
+     "position_m": [
+      0.849,
+      0.245,
+      0.719
+     ]
+    },
+    {
+     "name": "socket_oarlock_R",
+     "position_m": [
+      -0.853,
+      0.245,
+      0.719
+     ]
+    },
+    {
+     "name": "socket_seat",
+     "position_m": [
+      -0.002,
+      -0.137,
+      0.589
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "name": "row",
+     "seconds": 2,
+     "frames": 49,
+     "loop": true,
+     "nodes": [
+      "oar_L",
+      "oar_R"
+     ]
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/rowboat.glb",
+     "glb/rowboat_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/rowboat.fbx",
+     "fbx/rowboat_lod1.fbx"
+    ],
+    "preview": "preview/rowboat.png",
+    "textures": [
+     "textures/rowboat_basecolor.jpg",
+     "textures/rowboat_metal_rough.jpg",
+     "textures/rowboat_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "wooden_bridge",
+   "name": "Wooden Bridge",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 4996,
+   "size_m": [
+    2.28,
+    5.65,
+    2.4
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 4996,
+     "glb": "glb/wooden_bridge.glb",
+     "fbx": "fbx/wooden_bridge.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1998,
+     "glb": "glb/wooden_bridge_lod1.glb",
+     "fbx": "fbx/wooden_bridge_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/wooden_bridge_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/wooden_bridge_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/wooden_bridge_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/wooden_bridge.glb",
+     "glb/wooden_bridge_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/wooden_bridge.fbx",
+     "fbx/wooden_bridge_lod1.fbx"
+    ],
+    "preview": "preview/wooden_bridge.png",
+    "textures": [
+     "textures/wooden_bridge_basecolor.jpg",
+     "textures/wooden_bridge_metal_rough.jpg",
+     "textures/wooden_bridge_normal.jpg"
+    ]
+   }
+  },
+  {
+   "id": "training_dummy",
+   "name": "Training Dummy",
+   "group": "village props",
+   "rigged": false,
+   "triangles": 2992,
+   "size_m": [
+    1.24,
+    0.56,
+    1.8
+   ],
+   "lods": [
+    {
+     "label": "LOD0",
+     "triangles": 2992,
+     "glb": "glb/training_dummy.glb",
+     "fbx": "fbx/training_dummy.fbx"
+    },
+    {
+     "label": "LOD1",
+     "triangles": 1196,
+     "glb": "glb/training_dummy_lod1.glb",
+     "fbx": "fbx/training_dummy_lod1.fbx"
+    }
+   ],
+   "textures": [
+    {
+     "role": "basecolor",
+     "px": 1024,
+     "file": "textures/training_dummy_basecolor.jpg"
+    },
+    {
+     "role": "metal_rough",
+     "px": 1024,
+     "file": "textures/training_dummy_metal_rough.jpg"
+    },
+    {
+     "role": "normal",
+     "px": 1024,
+     "file": "textures/training_dummy_normal.jpg"
+    }
+   ],
+   "files": {
+    "glb": [
+     "glb/training_dummy.glb",
+     "glb/training_dummy_lod1.glb"
+    ],
+    "fbx": [
+     "fbx/training_dummy.fbx",
+     "fbx/training_dummy_lod1.fbx"
+    ],
+    "preview": "preview/training_dummy.png",
+    "textures": [
+     "textures/training_dummy_basecolor.jpg",
+     "textures/training_dummy_metal_rough.jpg",
+     "textures/training_dummy_normal.jpg"
+    ]
+   }
+  }
+ ]
+}

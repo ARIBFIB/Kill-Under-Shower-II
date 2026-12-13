@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/World/GearFit.cs" id="1"]
+[ext_resource type="ArrayMesh" path="res://assets/knight_gear/Sword.Asset/Sword.obj" id="2"]
+
+[node name="Sword" type="Node3D"]
+script = ExtResource("1")
+TargetSize = 1.5
+TexturePath = "res://assets/knight_gear/Sword.Asset/Sword.png"
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2")

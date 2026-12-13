@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://xd1kja753o2j"
+path="res://.godot/imported/rowboat_rowboat_metal_rough.jpg-24cf5687ab323f41bb36faf076893f52.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "425dee4609eb4f11d3d9c5d50e6743a3"
+}
+
+[deps]
+
+source_file="res://assets/shared/rowboat_rowboat_metal_rough.jpg"
+dest_files=["res://.godot/imported/rowboat_rowboat_metal_rough.jpg-24cf5687ab323f41bb36faf076893f52.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=1024
+detect_3d/compress_to=1

@@ -1,0 +1,23 @@
+SHARED WORLD PROPS - LICENSE
+Copyright (c) 2026 Bitwise Gaming
+
+This pack is free.
+
+You may:
+  - use these models, textures and animations in any number of commercial and non-commercial projects
+    (games, apps, videos, renders, print, prototypes), with no revenue cap and no royalty;
+  - modify, retexture, re-rig, re-animate, scale and combine them.
+
+You may not:
+  - resell, sublicense or redistribute the models as models, on their own or in another asset pack,
+    template or library, modified or not (link people to the itch.io page instead);
+  - claim the models as your own original artwork.
+  - use any part of this pack to train, fine-tune or improve an AI or machine-learning model, or
+    include it in a dataset for that purpose.
+
+Exception: Bitwise Gaming, the copyright holder, includes these models in its own packs' demos and
+downloads. Their license covers them there, and the restriction above still applies to you.
+
+Attribution is not required but always appreciated: "Models by Bitwise Gaming".
+
+THE MODELS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

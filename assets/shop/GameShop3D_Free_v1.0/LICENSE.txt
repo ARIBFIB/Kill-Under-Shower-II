@@ -1,0 +1,24 @@
+GAME SHOP 3D (FREE VERSION) - LICENSE
+Copyright (c) 2026 Harning
+
+By downloading this asset pack you receive a non-exclusive, worldwide,
+perpetual license to use the included assets under these terms:
+
+YOU MAY
+  - Use the assets in commercial and non-commercial projects
+    (games, apps, videos, prototypes, game jams).
+  - Modify, recolor, crop and combine the assets.
+  - Use the assets, the 3D models and the Godot project code in an
+    unlimited number of projects.
+
+YOU MAY NOT
+  - Resell, redistribute, share or sublicense the assets, modified
+    or unmodified, as standalone files or as part of another asset
+    pack, template, or asset store listing.
+  - Claim the original assets as your own creation.
+  - Use the assets in NFTs or other blockchain-based tokens.
+
+Credit is not required, but always appreciated:
+  "Game Shop 3D by Harning"
+
+The assets are provided "as is", without warranty of any kind.

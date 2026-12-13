@@ -1,0 +1,11 @@
+World loaded. Bounds pos=(-600, -20.400955, -600) size=(1202.8022, 178.51988, 1201.5859)
+Collision queue: 1409 (skip alpha=403, water=1)
+  first: terrain surf 0 pri=-1440000
+  first: boulders surf 0 pri=-1303895.8
+  first: posts surf 0 pri=-306784.8
+  first: rock_48 surf 0 pri=-183.11145
+  first: rock_363 surf 0 pri=-174.64864
+  first: rock_209 surf 0 pri=-135.77301
+  first: rock_2 surf 0 pri=-134.99306
+  first: rock_367 surf 0 pri=-129.66338
+Collision done. farForestSkipped=764 reused=626 built=645 skipBig=0 skipEmpty=0

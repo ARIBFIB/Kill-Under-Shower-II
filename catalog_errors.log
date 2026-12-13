@@ -1,0 +1,662 @@
+ERROR: Invalid call. Nonexistent function 'get_current_rendering_method' in base 'Godot.RenderingServerInstance'.
+   at: void Godot.NativeInterop.ExceptionUtils.DebugCheckCallError(Godot.NativeInterop.godot_string_name, nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/NativeInterop/ExceptionUtils.cs:148)
+ERROR: Invalid call. Nonexistent function 'get_current_rendering_method' in base 'Godot.RenderingServerInstance'.
+   at: void Godot.NativeInterop.ExceptionUtils.DebugCheckCallError(Godot.NativeInterop.godot_string_name, nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/NativeInterop/ExceptionUtils.cs:148)
+ERROR: No loader found for resource: res://assets/kingdom/medieval/Medieval_Buildings_Sampler/Textures/Avonmere_House_II_BaseColor.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/medieval/Medieval_Buildings_Sampler/Textures/Avonmere_House_II_Normal.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/medieval/Medieval_Buildings_Sampler/Textures/Granite_Legion_Watchtower_III_BaseColor.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/medieval/Medieval_Buildings_Sampler/Textures/Granite_Legion_Watchtower_III_Normal.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/medieval/Medieval_Buildings_Sampler/Textures/Wolfhold_Barracks_II_BaseColor.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/medieval/Medieval_Buildings_Sampler/Textures/Wolfhold_Barracks_II_Normal.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/props/Medieval_Props_Sampler/Textures/Barrel_BaseColor.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/props/Medieval_Props_Sampler/Textures/Barrel_Normal.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/props/Medieval_Props_Sampler/Textures/Crates_BaseColor.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/props/Medieval_Props_Sampler/Textures/Crates_Normal.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+WARNING: Adding 'Cylinder' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'crowbar' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'axe' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'hammer_plastic' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'Cylinder_001' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'hammer_cool' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'hammer_bangpop' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'hammer_doubleaxe' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'hammer_beemboom' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'hammer_kindathor' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'saw_small_highcount' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'hammer_simple' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'saw_handsaw' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'brush' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'hammer_rectangle' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'hammer_smallhit' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'hammer_rocket' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'hammer_ouch' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'pliaers_dull' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'screwdriver_slap' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'screwdriver_poke' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'nail_l' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'saw_bandsaw' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'saw_big' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'saw_precision' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'saw_small_lowcount' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'nail_s' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'pliers_sharp' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'bolt_l' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'bolt_m' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'bolt_s' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'nut_l' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+WARNING: Adding 'nut_s' as child to '' will make owner 'tools' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1579)
+ERROR: No loader found for resource: res://assets/kingdom/props/Medieval_Props_Sampler/Textures/Grain_Sacks_BaseColor.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/props/Medieval_Props_Sampler/Textures/Grain_Sacks_Normal.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/props/Medieval_Props_Sampler/Textures/Hay_Bale_BaseColor.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/kingdom/props/Medieval_Props_Sampler/Textures/Hay_Bale_Normal.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Rocks_W.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_W.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '0' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_W.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/SoilRough.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/SoilRough.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '1' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/SoilRough.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/WoodRough.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/WoodRough.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '2' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/WoodRough.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalRusted.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalRusted.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '3' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalRusted.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Lamp.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '4' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Lamp_Emissor.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp_Emissor.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '5' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp_Emissor.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Plastic.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Plastic.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '6' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Plastic.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/metal_painted.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/metal_painted.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '7' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/metal_painted.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalFloorsBare.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalFloorsBare.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '8' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalFloorsBare.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalBare.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBare.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '9' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBare.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Elevator.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Elevator.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '10' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Elevator.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/grid.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/grid.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '11' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/grid.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalBeams.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBeams.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '12' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBeams.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Button.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Button.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '13' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Button.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Barrel.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '0' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Barrel_01.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_01.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '1' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_01.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Box.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '2' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Medical_box.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Medical_box.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '3' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Medical_box.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Box_Wood.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '4' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Box_Wood_01.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_01.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '5' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_01.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Box_Wood_02.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_02.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '6' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_02.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Box_Wood_03.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_03.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '7' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_03.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Beak.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Beak.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '8' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Beak.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Shovel.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Shovel.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '9' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Shovel.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Wagon.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Wagon.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '10' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Wagon.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Locker.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Locker.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '11' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Locker.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Barrel_02.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_02.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '12' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_02.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Barrel_03.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_03.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '13' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_03.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalBare.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBare.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '14' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBare.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Tray.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Tray.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '15' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Tray.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/TNT.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/TNT.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '16' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/TNT.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Rocks_01.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_01.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '17' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_01.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Rocks.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '18' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Lamp.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '19' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Lamp_Emissor.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp_Emissor.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '20' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp_Emissor.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalRusted.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalRusted.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '21' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalRusted.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/WoodRough.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/WoodRough.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '22' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/WoodRough.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Rocks_W.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_W.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '23' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_W.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Plastic.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Plastic.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '24' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Plastic.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Farol.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Farol.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '25' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Farol.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Farol_Emissor.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Farol_Emissor.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '26' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Farol_Emissor.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Detonator.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Detonator.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '27' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Detonator.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Petrol_Can.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Petrol_Can.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '28' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Petrol_Can.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Gravel.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Gravel.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '29' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Gravel.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Generator.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Generator.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '30' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Generator.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Mining_Helmet.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Mining_Helmet.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '31' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Mining_Helmet.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Fence.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Fence.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '32' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Fence.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Rocks_W.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_W.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '0' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_W.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/SoilRough.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/SoilRough.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '1' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/SoilRough.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/WoodRough.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/WoodRough.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '2' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/WoodRough.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalRusted.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalRusted.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '3' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalRusted.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Lamp.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '4' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Lamp_Emissor.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp_Emissor.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '5' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp_Emissor.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Plastic.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Plastic.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '6' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Plastic.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/metal_painted.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/metal_painted.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '7' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/metal_painted.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalFloorsBare.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalFloorsBare.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '8' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalFloorsBare.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalBare.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBare.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '9' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBare.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Elevator.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Elevator.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '10' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Elevator.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/grid.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/grid.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '11' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/grid.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalBeams.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBeams.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '12' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBeams.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Button.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Button.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '13' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Button.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Barrel.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '0' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Barrel_01.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_01.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '1' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_01.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Box.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '2' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Medical_box.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Medical_box.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '3' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Medical_box.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Box_Wood.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '4' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Box_Wood_01.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_01.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '5' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_01.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Box_Wood_02.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_02.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '6' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_02.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Box_Wood_03.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_03.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '7' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Box_Wood_03.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Beak.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Beak.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '8' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Beak.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Shovel.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Shovel.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '9' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Shovel.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Wagon.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Wagon.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '10' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Wagon.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Locker.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Locker.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '11' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Locker.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Barrel_02.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_02.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '12' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_02.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Barrel_03.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_03.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '13' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Barrel_03.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalBare.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBare.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '14' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalBare.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Tray.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Tray.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '15' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Tray.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/TNT.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/TNT.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '16' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/TNT.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Rocks_01.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_01.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '17' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_01.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Rocks.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '18' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Lamp.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '19' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Lamp_Emissor.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp_Emissor.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '20' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Lamp_Emissor.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/MetalRusted.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalRusted.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '21' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/MetalRusted.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/WoodRough.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/WoodRough.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '22' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/WoodRough.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Rocks_W.jpg (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_W.jpg'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '23' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Rocks_W.jpg because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Plastic.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Plastic.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '24' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Plastic.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Farol.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Farol.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '25' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Farol.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Farol_Emissor.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Farol_Emissor.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '26' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Farol_Emissor.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Detonator.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Detonator.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '27' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Detonator.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Petrol_Can.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Petrol_Can.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '28' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Petrol_Can.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Gravel.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Gravel.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '29' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Gravel.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Generator.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Generator.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '30' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Generator.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Mining_Helmet.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Mining_Helmet.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '31' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Mining_Helmet.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)
+ERROR: No loader found for resource: res://assets/mine/Minas/textures/Fence.png (expected type: Texture2D)
+   at: (core/io/resource_loader.cpp:291)
+ERROR: Can't open file from path 'D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Fence.png'.
+   at: (core/io/file_access.cpp:753)
+WARNING: FBX: Image index '32' couldn't be loaded from path: D:/Rozmarrah-CUST/me/AutoJobFiller/Games/Kill-Under-Shower-II/assets/mine/Minas/Models/Fence.png because there was no data to load. Skipping it.
+     at: _parse_images (modules/fbx/fbx_document.cpp:1088)

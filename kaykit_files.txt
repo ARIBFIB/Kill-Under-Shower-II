@@ -1,0 +1,37 @@
+﻿assets\player\kaykit\KayKit_Character_Animations_1.1\Discord Server.url	0 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\License.txt	2 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\More KayKit Assets.url	0 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Patreon.url	0 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Large\Rig_Large_CombatMelee.fbx	2610 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Large\Rig_Large_General.fbx	1279 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Large\Rig_Large_MovementAdvanced.fbx	1086 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Large\Rig_Large_MovementBasic.fbx	864 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Large\Rig_Large_Simulation.fbx	770 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Large\Rig_Large_Special.fbx	744 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Medium\Rig_Medium_CombatMelee.fbx	3236 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Medium\Rig_Medium_CombatRanged.fbx	2997 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Medium\Rig_Medium_General.fbx	2327 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Medium\Rig_Medium_MovementAdvanced.fbx	2014 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Medium\Rig_Medium_MovementBasic.fbx	1778 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Medium\Rig_Medium_Simulation.fbx	2271 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Medium\Rig_Medium_Special.fbx	2443 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\fbx\Rig_Medium\Rig_Medium_Tools.fbx	4340 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Large\Rig_Large_CombatMelee.glb	1001 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Large\Rig_Large_General.glb	684 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Large\Rig_Large_MovementAdvanced.glb	588 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Large\Rig_Large_MovementBasic.glb	571 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Large\Rig_Large_Simulation.glb	576 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Large\Rig_Large_Special.glb	562 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Medium\Rig_Medium_CombatMelee.glb	976 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Medium\Rig_Medium_CombatRanged.glb	991 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Medium\Rig_Medium_General.glb	809 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Medium\Rig_Medium_MovementAdvanced.glb	703 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Medium\Rig_Medium_MovementBasic.glb	673 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Medium\Rig_Medium_Simulation.glb	836 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Medium\Rig_Medium_Special.glb	903 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Animations\gltf\Rig_Medium\Rig_Medium_Tools.glb	1427 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Mannequin Character\characters\Mannequin_Large.fbx	502 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Mannequin Character\characters\Mannequin_Large.glb	529 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Mannequin Character\characters\Mannequin_Medium.fbx	417 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Mannequin Character\characters\Mannequin_Medium.glb	410 KB
+assets\player\kaykit\KayKit_Character_Animations_1.1\Mannequin Character\Textures\mannequin_texture.png	18 KB

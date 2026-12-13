@@ -1,0 +1,9 @@
+﻿assets\kingdom\knight_pack\Knight Medieval Pack\README.txt
+assets\kingdom\knight_pack\Knight Medieval Pack\Armor.Asset\Armor.fbx
+assets\kingdom\knight_pack\Knight Medieval Pack\Armor.Asset\Armor.png
+assets\kingdom\knight_pack\Knight Medieval Pack\Shield.Asset\Shield.obj
+assets\kingdom\knight_pack\Knight Medieval Pack\Shield.Asset\Shield.png
+assets\kingdom\knight_pack\Knight Medieval Pack\Spear.Asset\Spear.fbx
+assets\kingdom\knight_pack\Knight Medieval Pack\Spear.Asset\Spear.png
+assets\kingdom\knight_pack\Knight Medieval Pack\Sword.Asset\Sword.obj
+assets\kingdom\knight_pack\Knight Medieval Pack\Sword.Asset\Sword.png
