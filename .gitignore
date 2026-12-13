@@ -3,3 +3,13 @@
 bin/
 obj/
 *.translation
+build/
+_backup/
+Output/
+*.bak*
+*.blend1
+code_dump.txt
+KillUnderShower_Code_Dump.txt
+debug_bundle.txt
+__MACOSX/
+cleanup.ps1
