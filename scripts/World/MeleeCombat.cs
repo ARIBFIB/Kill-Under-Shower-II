@@ -68,6 +68,11 @@ public partial class MeleeCombat : Node
         if (e is not InputEventMouseButton mb || !mb.Pressed || mb.ButtonIndex != MouseButton.Left) return;
         var gear = PlayerGear.Instance;
         if (gear == null || !gear.SwordEquipped || !Find() || !CanFight()) return;
+        if (Stamina.Instance != null && !Stamina.Instance.TryUse(Stamina.SwingCost))   // change4
+        {
+            Interaction.Instance?.ShowToast("Too tired!", 0.6f);
+            return;
+        }
         if (_t < 0f) Begin(); else _queued = true;
     }
 
@@ -84,10 +89,11 @@ public partial class MeleeCombat : Node
         var gear = PlayerGear.Instance;
         bool fight = CanFight();
 
-        bool wantBlock = fight && gear != null && gear.ShieldEquipped && _t < 0f && Input.IsMouseButtonPressed(MouseButton.Right);
+        bool wantBlock = fight && gear != null && gear.ShieldEquipped && _t < 0f && Input.IsMouseButtonPressed(MouseButton.Right)
+                         && (Stamina.Instance == null || Stamina.Instance.CanBlock);   // change4
         _block = Mathf.MoveToward(_block, wantBlock ? 1f : 0f, d * 7f);
 
-        if (wantBlock) FaceCamera();
+        if (wantBlock) { FaceCamera(); Stamina.Instance?.Drain(Stamina.BlockDrain, d); }   // change4
         if (_t >= 0f && !fight) _t = -1f;
         if (_t >= 0f)
         {

@@ -52,13 +52,14 @@ public partial class Progress : Node3D
             string q = _quest == 0 ? "Quest: visit the QUEST BOARD in the village"
                      : _quest == 1 ? "Quest: defeat bandits  " + _kills + " / " + QuestKills
                      : "Quest done! Return to the QUEST BOARD";
-            return "Coins " + _coins + "    Potions " + _potions + "  [H]\n" + q;
+            return "Coins " + _coins + "    Potions " + _potions + "  [H]\n" + q + Contracts.HudLine();
         }
     }
 
     public void OnBanditKilled(Vector3 at)
     {
         AddChild(new CoinDrop { Position = at, Value = (int)GD.RandRange(8, 15) });
+        Contracts.OnBanditKilled();   // change7
         if (_quest == 1 && ++_kills >= QuestKills) { _quest = 2; Toast("Quest complete - return to the board"); }
         Save();
     }
@@ -67,6 +68,14 @@ public partial class Progress : Node3D
 
     // change3-spend: used by the tribes (recruit, gifts, alliance)
     public int Coins => _coins;
+    public int LoseCoinsPercent(float part)   // change6: death penalty, returns how many coins were lost
+    {
+        int lost = Mathf.FloorToInt(_coins * Mathf.Clamp(part, 0f, 1f));
+        if (lost <= 0) return 0;
+        _coins -= lost;
+        Save();
+        return lost;
+    }
     public bool TrySpend(int price) { if (!Pay(price)) return false; Save(); return true; }
 
     public void TakeOrClaimQuest()
@@ -108,6 +117,7 @@ public partial class Progress : Node3D
              + "\n  [2]  Health potion - " + PotionPrice + " coins"
              + "\n  [3]  Sharpen sword (level " + _sword + ") - " + sword
              + "\n  [4]  Better armor (level " + _armor + ") - " + armor
+             + Contracts.MenuLine()
              + "\n\n  [E]  Close  ";
     }
 

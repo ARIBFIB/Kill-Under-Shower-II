@@ -96,6 +96,8 @@ public partial class QuestBoard : Node3D
         else if (k.PhysicalKeycode == Key.Key2) Progress.Instance.BuyPotion();
         else if (k.PhysicalKeycode == Key.Key3) Progress.Instance.UpgradeSword();
         else if (k.PhysicalKeycode == Key.Key4) Progress.Instance.UpgradeArmor();
+        else if (k.PhysicalKeycode == Key.Key5) Contracts.Take();   // change7
+        else if (k.PhysicalKeycode == Key.Key6) Contracts.Abandon();
         else if (k.PhysicalKeycode == Key.E) { _menu.Visible = false; Interaction.Locked = false; }
         else return;
         GetViewport().SetInputAsHandled();

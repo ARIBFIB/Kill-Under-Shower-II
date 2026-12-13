@@ -12,9 +12,11 @@ public partial class PlayerHealth : Node
     const float HealDelay = 6f;
     const float HealPerSecond = 6f;
     const float DownSeconds = 3f;
+    const float DeathCoinLoss = 0.2f;   // change6: part of your coins you lose when you fall
 
     float _hp = MaxHp, _sinceHit = 99f, _down, _flash, _safe;
     Vector3? _spawn;
+    float _pointT;   // change6: timer for the moving respawn point
     CharacterBody3D _hero;
     Node _tpp;
     ProgressBar _bar;
@@ -68,10 +70,19 @@ public partial class PlayerHealth : Node
         return true;
     }
 
+    bool NoBanditsNear(float r)   // change6
+    {
+        foreach (var n in GetTree().GetNodesInGroup("bandit"))
+            if (n is BanditEnemy b && b.Alive && b.GlobalPosition.DistanceTo(_hero.GlobalPosition) < r) return false;
+        return true;
+    }
+
     void Fall()
     {
         _hp = 0f;
         _down = DownSeconds;
+        int lost = Progress.Instance?.LoseCoinsPercent(DeathCoinLoss) ?? 0;   // change6
+        _big.Text = lost > 0 ? "YOU FELL\n-" + lost + " coins" : "YOU FELL";
         _big.Visible = true;
         _tpp.SetPhysicsProcess(false);
         foreach (var n in GetTree().GetNodesInGroup("bandit")) if (n is BanditEnemy b) b.Calm();
@@ -85,6 +96,22 @@ public partial class PlayerHealth : Node
         if (_hero == null) return;
         _tpp ??= GetTree().Root.GetNodeOrNull("ThirdPersonPlayer");
         if (_spawn == null && _hero.IsOnFloor()) _spawn = _hero.GlobalPosition;
+
+        // change6: the respawn point follows you - the last quiet place where you stood on the ground
+        _pointT -= d;
+        if (_pointT <= 0f)
+        {
+            _pointT = 10f;
+            if (_down <= 0f && _hero.IsOnFloor() && _sinceHit > 8f && _tpp != null && _tpp.IsPhysicsProcessing() && NoBanditsNear(30f))
+                _spawn = _hero.GlobalPosition;
+        }
+        // change6: fell through the world / off a huge cliff -> back to the safe spot
+        if (_down <= 0f && _spawn.HasValue && _hero.GlobalPosition.Y < _spawn.Value.Y - 150f)
+        {
+            _hero.GlobalPosition = _spawn.Value + Vector3.Up * 0.5f;
+            _hero.Velocity = Vector3.Zero;
+            Interaction.Instance?.ShowToast("Back on solid ground", 1.5f);
+        }
 
         _safe -= d;
         _sinceHit += d;

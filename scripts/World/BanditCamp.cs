@@ -50,6 +50,11 @@ public partial class BanditCamp : Node3D
             var b = new BanditEnemy { Name = "Bandit" + i, Camp = spot, Position = spot };
             AddChild(b);
         }
+        // change5: an archer behind the fire and a captain guarding it
+        var archerSpot = _camp + new Vector3(-3.5f, 0f, -3.5f);
+        AddChild(new BanditEnemy { Name = "Archer0", Role = BanditEnemy.Kind.Archer, Camp = archerSpot, Position = archerSpot });
+        var captainSpot = _camp + new Vector3(0f, 0f, -1.2f);
+        AddChild(new BanditEnemy { Name = "Captain0", Role = BanditEnemy.Kind.Captain, Camp = captainSpot, Position = captainSpot });
         // camp fire
         AddChild(new MeshInstance3D { Position = _camp + Vector3.Up * 0.2f, Mesh = new SphereMesh { Radius = 0.25f, Height = 0.4f, Material = new StandardMaterial3D { AlbedoColor = new Color(1f, 0.4f, 0.05f), EmissionEnabled = true, Emission = new Color(1f, 0.35f, 0f) } } });
         AddChild(new OmniLight3D { Position = _camp + Vector3.Up * 1.2f, LightColor = new Color(1f, 0.55f, 0.2f), OmniRange = 8f });

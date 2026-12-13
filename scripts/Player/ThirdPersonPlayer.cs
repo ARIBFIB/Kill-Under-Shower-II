@@ -393,7 +393,11 @@ public partial class ThirdPersonPlayer : Node
         var dir = new Basis(Vector3.Up, _yaw) * new Vector3(x, 0, z);
         if (dir.LengthSquared() > 1f) dir = dir.Normalized();
 
-        float spd = Input.IsPhysicalKeyPressed(Key.Shift) ? SprintSpeed
+        // change4: sprint costs stamina; tired = no sprint
+        bool sprint = Input.IsPhysicalKeyPressed(Key.Shift) && dir.LengthSquared() > 0.01f
+                      && (Stamina.Instance == null || Stamina.Instance.CanSprint);
+        if (sprint) Stamina.Instance?.Drain(Stamina.SprintDrain, d);
+        float spd = sprint ? SprintSpeed
                   : Input.IsPhysicalKeyPressed(Key.Ctrl) ? WalkSpeed : RunSpeed;
         float acc = floor ? 45f : 12f;
         v.X = Mathf.MoveToward(v.X, dir.X * spd, acc * d);

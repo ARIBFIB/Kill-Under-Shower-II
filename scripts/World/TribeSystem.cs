@@ -31,7 +31,7 @@ public partial class TribeSystem : Node3D
 
         var layer = new CanvasLayer { Layer = 29 };
         AddChild(layer);
-        _hud = new Label { Position = new Vector2(16, 150), MouseFilter = Control.MouseFilterEnum.Ignore };
+        _hud = new Label { Position = new Vector2(16, 178), MouseFilter = Control.MouseFilterEnum.Ignore };
         _hud.AddThemeFontSizeOverride("font_size", 16);
         _hud.AddThemeColorOverride("font_color", new Color(0.85f, 0.95f, 1f));
         _hud.AddThemeColorOverride("font_outline_color", Colors.Black);
@@ -43,6 +43,8 @@ public partial class TribeSystem : Node3D
     {
         if (Instance == this) Instance = null;
     }
+
+    public Vector3? CampPosition(int i) => _built && i >= 0 && i < Factions.Count ? _camps[i] : (Vector3?)null;   // change7
 
     public void SpawnRecruit(int tribe)
     {
