@@ -58,7 +58,7 @@ public partial class BanditCamp : Node3D
         // camp fire
         AddChild(new MeshInstance3D { Position = _camp + Vector3.Up * 0.2f, Mesh = new SphereMesh { Radius = 0.25f, Height = 0.4f, Material = new StandardMaterial3D { AlbedoColor = new Color(1f, 0.4f, 0.05f), EmissionEnabled = true, Emission = new Color(1f, 0.35f, 0f) } } });
         AddChild(new OmniLight3D { Position = _camp + Vector3.Up * 1.2f, LightColor = new Color(1f, 0.55f, 0.2f), OmniRange = 8f });
-        GD.Print("[Bandits] camp at " + _camp);
+        GD.Print("[Bandits] camp at " + _camp); Sfx.Fire(this, _camp);
     }
 
     void ShowDirection()

@@ -20,7 +20,7 @@ public partial class HorseMount : Node
     Label _hint;
     AnimationPlayer _ap;
     string _idle, _walk, _run, _cur = "";
-    bool _mounted, _hDown;
+    bool _mounted, _hDown; public static CharacterBody3D Riding => Active != null && Active._mounted ? Active._horse : null;
     uint _heroLayer, _heroMask;
     float _bobT;
 

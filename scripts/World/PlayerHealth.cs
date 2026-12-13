@@ -3,7 +3,7 @@ using Godot;
 // change2 - hero health, shield block, healing and respawn.
 public partial class PlayerHealth : Node
 {
-    public static PlayerHealth Instance;
+    public static PlayerHealth Instance; public float HpRatio => _hp / MaxHp;
 
     // >>> EDIT THESE <<<
     const int MaxHp = 100;
@@ -58,7 +58,7 @@ public partial class PlayerHealth : Node
         }
         _hp -= (blocked ? damage * BlockedPart : damage) * Progress.DamageTaken;
         _sinceHit = 0f;
-        if (blocked) Interaction.Instance?.ShowToast("Blocked!", 0.7f);
+        Sfx.Play(blocked ? "block" : "hurt"); if (!blocked) Sfx.Shake(0.09f); if (blocked) Interaction.Instance?.ShowToast("Blocked!", 0.7f);
         else _flash = 0.45f;
         if (_hp <= 0f) Fall();
     }
@@ -66,7 +66,7 @@ public partial class PlayerHealth : Node
     public bool Heal(float amount)   // change3
     {
         if (_down > 0f || _hp >= MaxHp) return false;
-        _hp = Mathf.Min(MaxHp, _hp + amount);
+        _hp = Mathf.Min(MaxHp, _hp + amount); Sfx.Play("potion");
         return true;
     }
 
@@ -80,7 +80,7 @@ public partial class PlayerHealth : Node
     void Fall()
     {
         _hp = 0f;
-        _down = DownSeconds;
+        _down = DownSeconds; Sfx.Play("death");
         int lost = Progress.Instance?.LoseCoinsPercent(DeathCoinLoss) ?? 0;   // change6
         _big.Text = lost > 0 ? "YOU FELL\n-" + lost + " coins" : "YOU FELL";
         _big.Visible = true;

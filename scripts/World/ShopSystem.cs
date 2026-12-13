@@ -457,7 +457,7 @@ public partial class ShopSystem : Node
         var cam = GetViewport().GetCamera3D();
         if (cam == null) return;
         _ammo--;
-        _cooldown = 0.55f;
+        _cooldown = 0.55f; Sfx.Play("gun");
         var mid = GetViewport().GetVisibleRect().Size * 0.5f;
         var from = cam.ProjectRayOrigin(mid);
         var hit = Cast(from, from + cam.ProjectRayNormal(mid) * 80f);

@@ -79,7 +79,7 @@ public partial class MeleeCombat : Node
     void Begin()
     {
         _combo = _sinceSwing <= ComboWindow ? (_combo + 1) % ArmPose.Swings.Length : 0;
-        _t = 0f; _hitDone = false; _queued = false;
+        _t = 0f; _hitDone = false; _queued = false; Sfx.Play("swing");
     }
 
     public override void _Process(double delta)
@@ -140,7 +140,7 @@ public partial class MeleeCombat : Node
             to.Y = 0;
             if (to.Length() > Reach || (to.Length() > 0.3f && fwd.AngleTo(to.Normalized()) > Mathf.DegToRad(HalfArc))) continue;
             HitSource.Player = true;   // change3: tribes need to know it was YOU
-            try { target.TakeHit(Damage[_combo] + Progress.SwordBonus, to.Normalized()); }
+            if (t is not BanditEnemy be || be.Alive) { Sfx.Play("hit", t.GlobalPosition); Sfx.Shake(0.03f); } try { target.TakeHit(Damage[_combo] + Progress.SwordBonus, to.Normalized()); }
             finally { HitSource.Player = false; }
         }
     }

@@ -60,11 +60,11 @@ public partial class Progress : Node3D
     {
         AddChild(new CoinDrop { Position = at, Value = (int)GD.RandRange(8, 15) });
         Contracts.OnBanditKilled();   // change7
-        if (_quest == 1 && ++_kills >= QuestKills) { _quest = 2; Toast("Quest complete - return to the board"); }
+        if (_quest == 1 && ++_kills >= QuestKills) { _quest = 2; Toast("Quest complete - return to the board"); Sfx.Play("quest"); }
         Save();
     }
 
-    public void AddCoins(int n) { _coins += n; Toast("+" + n + " coins"); Save(); }
+    public void AddCoins(int n) { Sfx.Play("coin"); _coins += n; Toast("+" + n + " coins"); Save(); }
 
     // change3-spend: used by the tribes (recruit, gifts, alliance)
     public int Coins => _coins;
@@ -82,14 +82,14 @@ public partial class Progress : Node3D
     {
         if (_quest == 0) { _quest = 1; _kills = 0; Toast("Quest taken: defeat " + QuestKills + " bandits"); }
         else if (_quest == 1) Toast("Bandits left: " + (QuestKills - _kills));
-        else { _quest = 0; _done++; _coins += QuestReward; Toast("Reward: " + QuestReward + " coins"); }
+        else { _quest = 0; _done++; _coins += QuestReward; Sfx.Play("quest"); Toast("Reward: " + QuestReward + " coins"); }
         Save();
     }
 
     bool Pay(int price)
     {
         if (_coins < price) { Toast("Not enough coins (need " + price + ")"); return false; }
-        _coins -= price;
+        _coins -= price; Sfx.Play("buy");
         return true;
     }
 

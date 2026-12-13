@@ -82,7 +82,7 @@ public partial class QuestBoard : Node3D
         {
             Position = () => _post.GlobalPosition,
             Prompt = () => _menu.Visible ? null : "Quest Board",
-            OnUse = () => { _menu.Visible = true; Interaction.Locked = true; },
+            OnUse = () => { _menu.Visible = true; Sfx.Play("ui"); Interaction.Locked = true; },
             Range = 2.4f
         };
         Interaction.Register(_entry);

@@ -36,7 +36,7 @@ public partial class BanditEnemy : KnightActor, IHittable
     static ulong _nextShotAt;           // only one archer shoots at a time
 
     public Vector3 Camp;
-    public bool Alive => _hp > 0;
+    public bool Alive => _hp > 0; public bool Angry => _angry && _hp > 0;
 
     Label3D _label;
     string _title = "BANDIT";
@@ -87,7 +87,7 @@ public partial class BanditEnemy : KnightActor, IHittable
         _pause = Mathf.Max(_pause, boss ? 0.2f : 0.6f);
         if (_hp == 0)
         {
-            _dead = _respawn; Play("death_sword");
+            _dead = _respawn; Play("death_sword"); Sfx.Play("enemy_die", GlobalPosition);
             if (!HitSource.Tribe)
             {
                 Progress.Instance?.OnBanditKilled(GlobalPosition);
@@ -129,7 +129,7 @@ public partial class BanditEnemy : KnightActor, IHittable
         var from = GlobalPosition + Vector3.Up * 1.4f;
         var aim = Hero.GlobalPosition + Vector3.Up * 1.1f;
         var arrow = new BanditArrow { Dir = (aim - from).Normalized(), Damage = _dmg };
-        parent.AddChild(arrow);
+        parent.AddChild(arrow); Sfx.Play("bow", from);
         arrow.GlobalPosition = from;
     }
 

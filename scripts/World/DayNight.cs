@@ -10,7 +10,7 @@ public partial class DayNight : Node
 
     // change9: read by VillageLife (lamps, villagers going indoors)
     public float Night { get; private set; }
-    public bool Rainy => _w == Weather.Rain && _gloom > 0.3f;
+    public bool Rainy => _w == Weather.Rain && _gloom > 0.3f; public bool Cloudy => _w == Weather.Cloudy;
 
     // >>> EDIT THESE <<<
     const float DayMinutes = 12f;         // real minutes for one full 24 h day
