@@ -14,5 +14,6 @@ public partial class KnightFeature : Node
         AddChild(new Progress { Name = "Progress" });   // change3
         AddChild(new QuestBoard { Name = "QuestBoard" });   // change3   // change2   // change1
         AddChild(new TrainingDummy { Name = "TrainingDummy" });   // change1
+        AddChild(new TribeSystem { Name = "TribeSystem" });   // change3 tribes
     }
 }

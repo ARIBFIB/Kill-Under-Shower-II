@@ -21,6 +21,8 @@ public partial class BanditEnemy : KnightActor, IHittable
 
     Label3D _label;
     int _hp = MaxHp;
+    Godot.Collections.Array<Node> _bandits;   // change1-mates: refreshed twice a second
+    float _mates;
     float _pause = 0.8f, _stagger, _dead;
     bool _angry;
 
@@ -43,7 +45,7 @@ public partial class BanditEnemy : KnightActor, IHittable
         _angry = true;
         CancelSwing();
         _pause = Mathf.Max(_pause, 0.6f);
-        if (_hp == 0) { _dead = RespawnSeconds; Play("death_sword"); Progress.Instance?.OnBanditKilled(GlobalPosition); }
+        if (_hp == 0) { _dead = RespawnSeconds; Play("death_sword"); if (!HitSource.Tribe) { Progress.Instance?.OnBanditKilled(GlobalPosition); Factions.BanditSlain(); } }
         else { _stagger = 0.35f; Play("hit", 1.6f); }
         Refresh();
 
@@ -92,10 +94,12 @@ public partial class BanditEnemy : KnightActor, IHittable
         if (!canSee || GlobalPosition.DistanceTo(Camp) > LeashRadius) _angry = false;
         if (was != _angry) Refresh();
 
-        // keep a little space between bandits
-        foreach (var n in GetTree().GetNodesInGroup("bandit"))
+        // keep a little space between bandits (group list refreshed twice a second, not every frame)
+        _mates -= d;
+        if (_mates <= 0f) { _mates = 0.5f; _bandits = GetTree().GetNodesInGroup("bandit"); }
+        if (_bandits != null) foreach (var n in _bandits)
         {
-            if (n == this || n is not BanditEnemy o || !o.Alive) continue;
+            if (n == this || !IsInstanceValid(n) || n is not BanditEnemy o || !o.Alive) continue;
             var away = GlobalPosition - o.GlobalPosition;
             away.Y = 0;
             float gap = away.Length();

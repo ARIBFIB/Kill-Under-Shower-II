@@ -17,6 +17,7 @@ public partial class MeleeCombat : Node
     Node3D _visual;
     Skeleton3D _sk;
     Node _tpp, _shop;
+    Node3D _rig;   // change1-rig: cached camera rig
     float _t = -1f, _sinceSwing = 99f, _block;
     int _combo;
     bool _hitDone, _queued;
@@ -107,8 +108,9 @@ public partial class MeleeCombat : Node
 
     void FaceCamera()
     {
-        var rig = GetTree().Root.FindChild("HeroCamRig", true, false) as Node3D;
-        if (rig != null) _visual.Rotation = new Vector3(0, rig.Rotation.Y + Mathf.Pi, 0);
+        if (_rig == null || !IsInstanceValid(_rig))
+            _rig = GetTree().Root.FindChild("HeroCamRig", true, false) as Node3D;
+        if (_rig != null) _visual.Rotation = new Vector3(0, _rig.Rotation.Y + Mathf.Pi, 0);
     }
 
     void ApplyBlock()
@@ -131,7 +133,9 @@ public partial class MeleeCombat : Node
             if (Mathf.Abs(to.Y) > 2.5f) continue;
             to.Y = 0;
             if (to.Length() > Reach || (to.Length() > 0.3f && fwd.AngleTo(to.Normalized()) > Mathf.DegToRad(HalfArc))) continue;
-            target.TakeHit(Damage[_combo] + Progress.SwordBonus, to.Normalized());
+            HitSource.Player = true;   // change3: tribes need to know it was YOU
+            try { target.TakeHit(Damage[_combo] + Progress.SwordBonus, to.Normalized()); }
+            finally { HitSource.Player = false; }
         }
     }
 }

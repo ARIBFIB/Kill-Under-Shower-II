@@ -250,6 +250,7 @@ public partial class HorseMount : Node
         _sk.SetBonePoseRotation(i, nl.GetRotationQuaternion());
     }
 
+#pragma warning disable CS0618   // change2: ForceUpdateAllBoneTransforms is "obsolete" but the sit pose needs it
     void ApplySit()
     {
         if (_sk == null || _vis == null) return;
@@ -262,6 +263,7 @@ public partial class HorseMount : Node
         SitBone("RightLeg", Rot(X, KneeBend));
         _sk.ForceUpdateAllBoneTransforms();
     }
+#pragma warning restore CS0618
 
     // ------------------------------------------------------------ gait (procedural)
     float _bobY, _riderLean, _lastYaw, _roll, _pitchSm;

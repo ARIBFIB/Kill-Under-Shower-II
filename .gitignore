@@ -17,3 +17,13 @@ cleanup.ps1
 .godot/
 
 *.log
+# change1 - generated diagnostic dumps (the game rewrites them on every run)
+/Step0_Report.txt
+/*_files.txt
+/horse_bones.txt
+/knight_bones.txt
+/generate_debug.txt
+/editor_scan_info.txt
+/where_loaded.txt
+/world_plan_report.txt
+/perf.log

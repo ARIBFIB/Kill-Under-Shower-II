@@ -65,6 +65,10 @@ public partial class Progress : Node3D
 
     public void AddCoins(int n) { _coins += n; Toast("+" + n + " coins"); Save(); }
 
+    // change3-spend: used by the tribes (recruit, gifts, alliance)
+    public int Coins => _coins;
+    public bool TrySpend(int price) { if (!Pay(price)) return false; Save(); return true; }
+
     public void TakeOrClaimQuest()
     {
         if (_quest == 0) { _quest = 1; _kills = 0; Toast("Quest taken: defeat " + QuestKills + " bandits"); }
@@ -122,6 +126,11 @@ public partial class CoinDrop : Node3D
 {
     public int Value = 10;
 
+    // change1-coin: cached hero + lifetime
+    const float CoinLifeSeconds = 120f;   // >>> EDIT: uncollected coins vanish after this many seconds
+    Node3D _hero;
+    float _find, _life = CoinLifeSeconds;
+
     public override void _Ready()
     {
         var gold = new StandardMaterial3D { AlbedoColor = new Color(1f, 0.8f, 0.2f), Metallic = 0.8f, Roughness = 0.3f, EmissionEnabled = true, Emission = new Color(0.5f, 0.35f, 0f) };
@@ -130,8 +139,18 @@ public partial class CoinDrop : Node3D
 
     public override void _Process(double delta)
     {
-        RotateY((float)delta * 3f);
-        var hero = GetTree().Root.FindChild("HeroBody", true, false) as Node3D;
+        float d = (float)delta;
+        RotateY(d * 3f);
+        _life -= d;
+        if (_life <= 0f) { QueueFree(); return; }
+        if (_hero == null || !IsInstanceValid(_hero))
+        {
+            _find -= d;
+            if (_find > 0f) return;
+            _find = 0.5f;   // search the scene tree twice a second at most (it was every frame)
+            _hero = GetTree().Root.FindChild("HeroBody", true, false) as Node3D;
+        }
+        var hero = _hero;
         if (hero == null || PlayerHealth.Instance == null || Progress.Instance == null) return;
         var to = hero.GlobalPosition - GlobalPosition;
         if (new Vector2(to.X, to.Z).Length() > 1.4f || Mathf.Abs(to.Y) > 2.5f) return;

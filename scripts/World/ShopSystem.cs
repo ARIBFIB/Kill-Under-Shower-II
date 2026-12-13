@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public partial class ShopSystem : Node
 {
     // >>> EDIT THESE <<<
-    const bool GameplayOn = false;   // true = HUD text, coins, shop menu, weapon
+    static readonly bool GameplayOn = false;   // true = HUD text, coins, shop menu, weapon
     static readonly Vector3 ShopPos = new(-11f, 0f, 34f);
     const float ShopYawDeg = 90f;
     const float SingleShopWidth = 7f;       // used when the shop pack is one big model

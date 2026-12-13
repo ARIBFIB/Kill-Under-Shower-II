@@ -8,7 +8,7 @@ public partial class Main : Node3D
 
     public override void _Ready()
     {
-		CompanionKnight.Spawn(this);
+        CompanionKnight.Spawn(this);
         SetupEnvironment();
         SetupSun();
         LoadWorld();
