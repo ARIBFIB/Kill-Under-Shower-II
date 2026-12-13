@@ -13,3 +13,5 @@ KillUnderShower_Code_Dump.txt
 debug_bundle.txt
 __MACOSX/
 cleanup.ps1
+
+.godot/
