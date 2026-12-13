@@ -8,5 +8,11 @@ public partial class KnightFeature : Node
         AddChild(new Interaction { Name = "Interaction" });
         AddChild(new PlayerGear { Name = "PlayerGear" });
         AddChild(new WeaponStand { Name = "WeaponStand" });
+        AddChild(new MeleeCombat { Name = "MeleeCombat" });
+        AddChild(new PlayerHealth { Name = "PlayerHealth" });   // change2
+        AddChild(new BanditCamp { Name = "BanditCamp" });
+        AddChild(new Progress { Name = "Progress" });   // change3
+        AddChild(new QuestBoard { Name = "QuestBoard" });   // change3   // change2   // change1
+        AddChild(new TrainingDummy { Name = "TrainingDummy" });   // change1
     }
 }

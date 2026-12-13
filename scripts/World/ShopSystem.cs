@@ -18,6 +18,7 @@ public partial class ShopSystem : Node
 
     int _coins = StartCoins, _ammo;
     bool _owned, _equipped, _menu, _ready;
+    public bool GunOut => _equipped;   // change1
     float _cooldown, _msgTime;
     Node3D _root, _shop, _weapon, _swing;
     CharacterBody3D _hero;

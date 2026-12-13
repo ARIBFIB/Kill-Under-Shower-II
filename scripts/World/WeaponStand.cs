@@ -140,7 +140,7 @@ public partial class WeaponStand : Node3D
         if (PlayerGear.Instance == null || !PlayerGear.Instance.GiveSword()) return;
         if (_swordDisplay != null) _swordDisplay.QueueFree();
         _swordDisplay = null;
-        if (Interaction.Instance != null) Interaction.Instance.ShowToast("Picked up Sword");
+        if (Interaction.Instance != null) Interaction.Instance.ShowToast("Picked up Sword - Left click to attack");
     }
 
     void PickShield()
@@ -148,6 +148,6 @@ public partial class WeaponStand : Node3D
         if (PlayerGear.Instance == null || !PlayerGear.Instance.GiveShield()) return;
         if (_shieldDisplay != null) _shieldDisplay.QueueFree();
         _shieldDisplay = null;
-        if (Interaction.Instance != null) Interaction.Instance.ShowToast("Picked up Shield");
+        if (Interaction.Instance != null) Interaction.Instance.ShowToast("Picked up Shield - hold Right click to block");
     }
 }
