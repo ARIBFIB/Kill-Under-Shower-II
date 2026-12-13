@@ -16,6 +16,7 @@ public partial class Main : Node3D
         SetupHud();
         AddChild(new KingdomMap { Name = "KingdomMap" });
         AddChild(new FrontierTerrain { Name = "Frontier" });
+        AddChild(new WaterBuilder { Name = "Water" });   // change2
         AddChild(new KingdomBuilder { Name = "Kingdoms" });
         AddChild(new HorseMount { Name = "Horse" });
         AddChild(new HorseHerd { Name = "Herd" });

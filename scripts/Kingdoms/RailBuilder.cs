@@ -148,7 +148,9 @@ public partial class RailBuilder : Node
             if (!float.IsNaN(y)) return y;
             if (!allowFallback) return float.NaN;
         }
-        return _land.Height(p.X, p.Y);
+        float hy = _land.Height(p.X, p.Y);   // change2: rails run level over water
+        float bl = WorldPlan.BridgeLevel(p.X, p.Y);
+        return float.IsNaN(bl) ? hy : Mathf.Max(hy, bl);
     }
 
     // ------------------------------------------------------------ rails

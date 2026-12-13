@@ -71,7 +71,9 @@ public partial class FrontierTerrain : Node3D
     }
 
     // final height: kingdoms get flat ground for their buildings
-    public float Height(float x, float z)
+    public float Height(float x, float z) => WorldPlan.Carve(x, z, HeightDry(x, z));   // change2
+
+    float HeightDry(float x, float z)
     {
         float h = Raw(x, z);
         var p = new Vector2(x, z);
@@ -321,6 +323,7 @@ void fragment() {
         await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         SampleEdges();
+        WorldPlan.PrepareWater(Raw);   // change2
         MakeMaterial();
         // the ring that touches the forest is built first
         int n = Mathf.RoundToInt(Home / ChunkSize);

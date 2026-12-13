@@ -29,6 +29,7 @@ public partial class KingdomMap : Node
         layer.AddChild(_big);
         _big.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         GD.Print($"[Map] kingdoms {KingdomData.All.Count}, roads {KingdomData.Roads.Count}");
+        WorldPlan.Ensure();   // change1
     }
 
     void SetBig(bool open)
@@ -265,6 +266,68 @@ public partial class KingdomMap : Node
             for (int i = 0; i < rows.Count; i++)
                 Write(new Vector2(Size.X - w2 - 4, Size.Y - h2 + 4 + i * 18f), rows[i], 12, i == 0 ? KingdomData.StyleColors[(int)k.Style] : Colors.White);
         }
+        // change1 - world plan layer: biomes, rivers, lakes, bridge sites, home forest coverage (B on the big map)
+        bool _bDown;
+        public override void _Process(double delta)
+        {
+            bool down = Input.IsKeyPressed(Key.B);
+            if (down && !_bDown && Big && Visible) { WorldPlan.ShowLayer = !WorldPlan.ShowLayer; QueueRedraw(); }
+            _bDown = down;
+        }
+
+        void DrawPlan()
+        {
+            WorldPlan.Ensure();
+            if (!WorldPlan.ShowLayer) return;
+            foreach (var rg in WorldPlan.Regions)
+            {
+                var c = WorldPlan.BiomeColors[(int)rg.Biome];
+                DrawRect(new Rect2(ToScreen(rg.Box.Position), rg.Box.Size * Zoom), new Color(c.R, c.G, c.B, Big ? 0.22f : 0.14f));
+                if (Big) Write(ToScreen(rg.Box.GetCenter()), WorldPlan.BiomeNames[(int)rg.Biome], 15, new Color(1f, 1f, 1f, 0.85f), true);
+            }
+            if (Big)
+            {
+                float h = KingdomData.HomeForestHalf, cell = WorldPlan.Cell;
+                for (int cz = 0; cz < WorldPlan.CellCount; cz++)
+                    for (int cx = 0; cx < WorldPlan.CellCount; cx++)
+                    {
+                        int n = WorldPlan.Coverage[cx, cz];
+                        var o = ToScreen(new Vector2(-h + cx * cell, -h + cz * cell));
+                        var col = n == 0 ? new Color(0.9f, 0.15f, 0.1f, 0.30f) : new Color(0.2f, 1f, 0.3f, Mathf.Min(0.45f, 0.08f + n * 0.012f));
+                        DrawRect(new Rect2(o, Vector2.One * cell * Zoom), col);
+                        DrawRect(new Rect2(o, Vector2.One * cell * Zoom), new Color(0f, 0f, 0f, 0.25f), false, 1f);
+                    }
+            }
+            var water = new Color(0.25f, 0.55f, 0.95f, 0.95f);
+            foreach (var lk in WorldPlan.Lakes)
+            {
+                var at = ToScreen(lk.Pos);
+                DrawCircle(at, lk.Radius * Zoom, water);
+                if (Big && Zoom > 0.2f) Write(at + new Vector2(0f, 4f), lk.Name, 11, Colors.White, true);
+            }
+            foreach (var rv in WorldPlan.Rivers)
+            {
+                var pts = new Vector2[rv.Points.Length];
+                for (int i = 0; i < pts.Length; i++) pts[i] = ToScreen(rv.Points[i]);
+                DrawPolyline(pts, water, Mathf.Max(2f, rv.Width * Zoom));
+                if (Big) Write(pts[pts.Length / 2] + new Vector2(10f, 0f), rv.Name, 12, Colors.White);
+            }
+            foreach (var br in WorldPlan.Bridges)
+            {
+                var at = ToScreen(br.Pos);
+                DrawRect(new Rect2(at - Vector2.One * 4f, Vector2.One * 8f), new Color(0.55f, 0.35f, 0.15f));
+                DrawRect(new Rect2(at - Vector2.One * 4f, Vector2.One * 8f), Colors.Black, false, 1f);
+            }
+            if (!Big) return;
+            float y = 300f;
+            DrawRect(new Rect2(10f, y, 300f, 116f), new Color(0f, 0f, 0f, 0.75f));
+            Write(new Vector2(20f, y + 20f), "PLAN LAYER  (B: on/off)", 13, Colors.White);
+            Write(new Vector2(20f, y + 42f), "Laal khana = home jungle khali", 12, new Color(1f, 0.5f, 0.45f));
+            Write(new Vector2(20f, y + 60f), "Hara khana = objects maujood", 12, new Color(0.5f, 1f, 0.55f));
+            Write(new Vector2(20f, y + 78f), "Neela = nadi / jheel", 12, water);
+            Write(new Vector2(20f, y + 96f), $"Bhoora = pul ki jagah ({WorldPlan.Bridges.Count})", 12, new Color(0.8f, 0.55f, 0.3f));
+        }
+
         public override void _Draw()
         {
             var screen = new Rect2(Vector2.Zero, Size);
@@ -273,6 +336,7 @@ public partial class KingdomMap : Node
             DrawRect(new Rect2(ToScreen(new Vector2(-half, -half)), Vector2.One * half * 2f * Zoom), new Color(0.20f, 0.27f, 0.16f));
             DrawRect(new Rect2(ToScreen(new Vector2(-home, -home)), Vector2.One * home * 2f * Zoom), new Color(0.10f, 0.35f, 0.18f));
 
+            DrawPlan();   // change1
             var line = new Vector2[25];
             foreach (var road in KingdomData.Roads)
             {

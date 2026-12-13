@@ -664,6 +664,7 @@ public partial class KingdomBuilder : Node3D
                     if (blocked) break;
                 }
             if (!blocked && RailBuilder.NearRail(p, 9f)) blocked = true;  // change31
+            if (!blocked && WorldPlan.NearWater(p, 6f)) blocked = true;   // change2
             if (blocked) continue;
             var at = new Vector3(p.X, Ground(p) - 0.1f, p.Y);
             trees.Add(new Transform3D(new Basis(Vector3.Up, rng.RandfRange(0, Mathf.Tau)).Scaled(Vector3.One * rng.RandfRange(0.8f, 1.2f)), at));
